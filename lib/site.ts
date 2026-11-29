@@ -4,7 +4,7 @@ export const company = {
   name: "Gulf Technical Inspection",
   short: "Gulf",
   tagline: "Inspection & Training",
-  email: "info@gulftechnicalinsp.com",
+  email: "info@gulftechnicalinspection.com",
   phones: ["+966 50 962 4697"],
   offices: "Dammam | Riyadh | Jeddah | Jubail",
   country: "Kingdom of Saudi Arabia",
