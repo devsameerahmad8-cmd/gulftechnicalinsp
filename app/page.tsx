@@ -70,8 +70,8 @@ export default function HomePage() {
               {company.phones[0]}
             </a>{" "}
             now. If that line is busy, the duty desk also answers{" "}
-            <a href={telHref(company.phones[1])} className="text-sea">
-              {company.phones[1]}
+            <a href={telHref(company.phones[0])} className="text-sea">
+              {company.phones[0]}
             </a>
             .
           </p>
