@@ -62,8 +62,8 @@ export default function TrainingPage() {
           </ol>
           <p className="mt-8 text-sm leading-7 font-light text-muted">
             Pick a program for a certificate, a site rule, or a crew that needs the same method. Call{" "}
-            <a href={telHref(company.phones[2])} className="text-sea">
-              {company.phones[2]}
+            <a href={telHref(company.phones[0])} className="text-sea">
+              {company.phones[0]}
             </a>{" "}
             for the next dates.
           </p>
