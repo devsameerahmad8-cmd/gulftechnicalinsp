@@ -69,11 +69,7 @@ export default function HomePage() {
             <a href={telHref(company.phones[0])} className="text-sea">
               {company.phones[0]}
             </a>{" "}
-            now. If that line is busy, the duty desk also answers{" "}
-            <a href={telHref(company.phones[0])} className="text-sea">
-              {company.phones[0]}
-            </a>
-            .
+      now. The duty desk answers around the clock.
           </p>
         </div>
       </section>
