@@ -5,7 +5,7 @@ export const company = {
   short: "Gulf",
   tagline: "Inspection & Training",
   email: "info@gulftechnicalinsp.com",
-  phones: ["+966 13 810 4400", "+966 11 465 2200", "+966 12 652 1180"],
+  phones: ["+966 50 962 4697"],
   offices: "Dammam | Riyadh | Jeddah | Jubail",
   country: "Kingdom of Saudi Arabia",
   summary:
