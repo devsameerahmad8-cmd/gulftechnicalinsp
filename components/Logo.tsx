@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 /** Confirmed present in the repo; no newer v2 file exists. */
-export const GTI_LOGO_SRC = "/images/GTI-Logo-Uploaded-2026-11-29.png";
+export const GTI_LOGO_SRC = "/images/GTI-Logo-Horizontal.png";
 
 type LogoProps = {
   className?: string;
@@ -21,8 +21,8 @@ export function Logo({
     <Image
       src={GTI_LOGO_SRC}
       alt="Gulf Technical Inspection"
-      width={2400}
-      height={1700}
+      width={1656}
+      height={636}
       priority={priority}
       className={`h-12 w-auto max-w-[min(100%,12rem)] shrink-0 object-contain object-left sm:h-14 sm:max-w-[15rem] lg:h-[4.25rem] lg:max-w-[18rem] ${imageClassName}`}
     />
