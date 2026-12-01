@@ -213,32 +213,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
-        <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
-        <div className="mt-8">
-          <ClientCarousel />
+      {/*
+        Layout idea only: Clients, then Reviews (quote cards), before contact.
+        Sector tiles come from ClientCarousel. Review quotes stay empty until
+        real GTI reviews are supplied — do not invent names, logos, or quotes.
+      */}
+      <section className="border-y border-navy/10 bg-sky-soft/50">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Clients</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
+          <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
+            Surveyors work with crews on energy, marine, civil, plant, and port sites across Saudi Arabia.
+          </p>
+          <div className="mt-8">
+            <ClientCarousel />
+          </div>
+
+          {clientReviews.length > 0 ? (
+            <div className="mt-14 border-t border-navy/10 pt-12">
+              <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {clientReviews.slice(0, 3).map((review) => (
+                  <article
+                    key={`${review.name}-${review.company}`}
+                    className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
+                  >
+                    <span className="text-3xl font-bold leading-none text-sky" aria-hidden="true">
+                      &ldquo;
+                    </span>
+                    <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{review.quote}</p>
+                    <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {clientReviews.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
-          <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {clientReviews.slice(0, 3).map((review) => (
-              <article
-                key={`${review.name}-${review.company}`}
-                className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
-              >
-                <p className="flex-1 text-sm leading-7 font-medium text-muted">&ldquo;{review.quote}&rdquo;</p>
-                <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
-                <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Get in touch</h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
