@@ -104,6 +104,43 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/*
+        Layout idea only (text left, arched photo right): Who We Are before Services.
+        Wording mirrors /about (“Who we are” + company overview). Figures match homepage stats.
+        Photo is GTI’s own /images/inspection.jpg — do not use third-party copy or images.
+      */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Who we are</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+              Heavy equipment, lifting gear, and the people who use them.
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-8 font-medium text-muted">
+              We inspect plant and lifting equipment, issue training records, and give technical advice.
+              The practice covers inspection and training for equipment and for the crews who run it —
+              across {stats[0].value} completed projects, {stats[1].value} offices in the Kingdom, and{" "}
+              {stats[2].value} years of experience.
+            </p>
+            <Link
+              href="/about"
+              className="mt-8 inline-flex rounded-lg bg-navy px-6 py-3.5 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-navy-deep"
+            >
+              Read more
+            </Link>
+          </div>
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden shadow-xl sm:max-w-lg [border-radius:50%_50%_1.25rem_1.25rem/26%_26%_1.25rem_1.25rem]">
+            <Image
+              src="/images/inspection.jpg"
+              alt="Gloved hands checking a crane hook"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1024px) 28rem, 90vw"
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Services</p>
         <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Six ways we support a site.</h2>
