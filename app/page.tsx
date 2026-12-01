@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ClientCarousel } from "@/components/ClientCarousel";
 import { ContactForm } from "@/components/ContactForm";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
-import { Logo } from "@/components/Logo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { company, serviceLinks, whatsAppHref } from "@/lib/site";
 
@@ -122,9 +120,6 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="min-w-0">
-              <div className="mb-5 inline-block max-w-full rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-navy/10">
-                <Logo linked={false} imageClassName="h-14 max-w-[13rem] sm:h-16 sm:max-w-[15rem]" />
-              </div>
               <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Who we are</p>
               <h2 className="mt-3 text-[1.35rem] font-extrabold tracking-tight text-balance text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
                 Industry leader in{" "}
@@ -268,44 +263,33 @@ export default function HomePage() {
       </section>
 
       {/*
-        Layout idea only: Clients, then Reviews (quote cards), before contact.
-        Sector tiles come from ClientCarousel. Review quotes stay empty until
-        real GTI reviews are supplied — do not invent names, logos, or quotes.
+        Reviews (quote cards) only — the Clients section was removed.
+        Review quotes stay empty until real GTI reviews are supplied —
+        do not invent names, logos, or quotes. No client logos are used here.
       */}
-      <section className="border-y border-navy/10 bg-sky-soft/50">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-          <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Clients</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
-          <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
-            Surveyors work with crews on energy, marine, civil, plant, and port sites across Saudi Arabia.
-          </p>
-          <div className="mt-8">
-            <ClientCarousel />
-          </div>
-
-          {clientReviews.length > 0 ? (
-            <div className="mt-14 border-t border-navy/10 pt-12">
-              <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {clientReviews.slice(0, 3).map((review) => (
-                  <article
-                    key={`${review.name}-${review.company}`}
-                    className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
-                  >
-                    <span className="text-3xl font-bold leading-none text-sky" aria-hidden="true">
-                      &ldquo;
-                    </span>
-                    <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{review.quote}</p>
-                    <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
-                    <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
-                  </article>
-                ))}
-              </div>
+      {clientReviews.length > 0 ? (
+        <section className="border-y border-navy/10 bg-sky-soft/50">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+            <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {clientReviews.slice(0, 3).map((review) => (
+                <article
+                  key={`${review.name}-${review.company}`}
+                  className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
+                >
+                  <span className="text-3xl font-bold leading-none text-sky" aria-hidden="true">
+                    &ldquo;
+                  </span>
+                  <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{review.quote}</p>
+                  <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
+                  <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+                </article>
+              ))}
             </div>
-          ) : null}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Get in touch</h2>
