@@ -57,7 +57,7 @@ export function IconBadge({
   iconClassName?: string;
 }) {
   return (
-    <span className={`grid shrink-0 place-items-center rounded-2xl border border-white/80 bg-white/60 text-sea ${className}`}>
+    <span className={`grid shrink-0 place-items-center rounded-xl border border-sky/25 bg-sky-soft text-navy ${className}`}>
       <Icon name={name} className={iconClassName} />
     </span>
   );

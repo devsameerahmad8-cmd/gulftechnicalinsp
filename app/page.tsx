@@ -20,102 +20,113 @@ const stats: { value: string; label: string; icon: IconName }[] = [
 export default function HomePage() {
   return (
     <>
-      <section className="mesh relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
-          <div>
-            <p className="text-[11px] font-light tracking-[0.22em] text-[#6d8794] uppercase sm:tracking-[0.35em]">Delivering confidence</p>
-            <h1 className="mt-4 max-w-xl text-4xl leading-[1.08] font-extralight tracking-tight text-ink sm:text-5xl lg:text-6xl">
+      <section className="relative isolate min-h-[78vh] overflow-hidden">
+        <Image
+          src="/images/hero-yard.jpg"
+          alt="A surveyor standing beside a mobile crane"
+          fill
+          priority
+          className="drift object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/92 via-navy/80 to-navy/45" />
+        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-end px-4 py-16 sm:px-6 sm:py-20 lg:items-center">
+          <div className="max-w-2xl pb-4 lg:pb-0">
+            <p className="hero-copy text-xs font-bold tracking-[0.28em] text-sky uppercase">Delivering confidence</p>
+            <h1 className="hero-copy-delay mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Precise inspection for sites across the Gulf.
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 font-light text-muted">
+            <p className="hero-copy-delay mt-6 max-w-xl text-lg leading-8 font-medium text-white/90">
               {company.name} supports energy, marine, and industrial teams in Saudi Arabia with field surveys, practical training, and calm technical advice.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="rounded-full bg-sea px-6 py-3 text-sm font-light text-white transition hover:bg-[#245862]">
+            <div className="hero-copy-delay mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="rounded-lg bg-amber px-6 py-3.5 text-sm font-bold text-navy-deep shadow-lg transition hover:bg-[#f0a048]"
+              >
                 Contact us
               </Link>
-              <Link href="/services" className="glass rounded-full px-6 py-3 text-sm font-light text-sea transition hover:bg-white/80">
+              <Link
+                href="/services"
+                className="rounded-lg border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+              >
                 View services
               </Link>
             </div>
-          </div>
-          <div className="relative">
-            <div className="relative h-72 overflow-hidden rounded-[1.5rem] shadow-[0_18px_50px_rgba(70,110,130,0.12)] sm:h-96 sm:rounded-[2rem] lg:h-[420px]">
-              <Image
-                src="/images/hero-yard.jpg"
-                alt="A surveyor standing beside a mobile crane"
-                fill
-                priority
-                className="drift object-cover"
-                sizes="(min-width: 1024px) 42vw, 100vw"
-              />
-            </div>
-            <div className="glass relative z-10 mx-4 -mt-20 rounded-[1.5rem] p-5 sm:mx-6">
-              <p className="text-[11px] font-light tracking-[0.28em] text-[#6d8794] uppercase">On call</p>
-              <a href={telHref(company.phones[0])} className="mt-2 inline-flex items-center gap-2 text-base font-light text-sea sm:text-lg">
-                <Icon name="phone" className="h-4 w-4" />
-                {company.phones[0]}
-              </a>
-            </div>
+            <a
+              href={telHref(company.phones[0])}
+              className="hero-copy-delay mt-8 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+            >
+              <Icon name="phone" className="h-4 w-4 text-sky" />
+              {company.phones[0]}
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/70 bg-white/45">
-        <div className="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 sm:py-10">
-          <h2 className="text-2xl font-extralight text-ink">We are available around the clock</h2>
-          <p className="mt-3 text-sm leading-7 font-light text-muted">
+      <section className="bg-navy-deep">
+        <div className="mx-auto max-w-4xl px-4 py-9 text-center sm:px-6 sm:py-11">
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">We are available around the clock</h2>
+          <p className="mt-3 text-sm leading-7 font-medium text-white/85 sm:text-base">
             Call{" "}
-            <a href={telHref(company.phones[0])} className="text-sea">
+            <a href={telHref(company.phones[0])} className="font-bold text-amber">
               {company.phones[0]}
             </a>{" "}
-      now. The duty desk answers around the clock.
+            now. The duty desk answers around the clock.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <p className="text-[11px] font-light tracking-[0.22em] text-[#6d8794] uppercase sm:tracking-[0.28em]">Services</p>
-        <h2 className="mt-3 max-w-xl text-3xl font-extralight tracking-tight text-ink sm:text-4xl">Six ways we support a site.</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Services</p>
+        <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Six ways we support a site.</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {serviceLinks.map((service) => (
             <ServiceCard key={service.href} {...service} />
           ))}
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2">
-        <div className="relative h-64 overflow-hidden rounded-[1.5rem] sm:h-80 sm:rounded-[2rem]">
-          <Image
-            src="/images/hero-yard.jpg"
-            alt="Heavy equipment on a yard in daylight"
-            fill
-            className="object-cover"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-          />
-        </div>
-        <div>
-          <h2 className="text-3xl font-extralight tracking-tight text-ink sm:text-4xl">Working toward safer equipment and a report you can use.</h2>
-          <p className="mt-4 text-sm leading-7 font-light text-muted">
-            Gulf Technical Inspection surveys heavy equipment, lifting tools, and cranes for teams in Saudi Arabia. The work follows a quality system and the inspection method our clients already expect.
-          </p>
-          <p className="mt-3 text-sm leading-7 font-light text-muted">
-            Surveyors have spent years on these machines. The point of the visit is equipment that runs safely and still meets the rule that applies to that site.
-          </p>
-          <p className="mt-3 text-sm leading-7 font-light text-muted">
-            You can hand the file to a maintenance lead and know the photos, the limits, and the next action are in one place.
-          </p>
-          <Link href="/about" className="mt-6 inline-flex rounded-full bg-sea px-5 py-2.5 text-sm font-light text-white">
-            Explore more
-          </Link>
+      <section className="bg-sky-soft/60">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2">
+          <div className="relative h-72 overflow-hidden rounded-2xl shadow-xl sm:h-96">
+            <Image
+              src="/images/iso.jpg"
+              alt="Inspectors reviewing technical documents together"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Why GTI</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+              Working toward safer equipment and a report you can use.
+            </h2>
+            <p className="mt-4 text-base leading-8 font-medium text-muted">
+              Gulf Technical Inspection surveys heavy equipment, lifting tools, and cranes for teams in Saudi Arabia. The work follows a quality system and the inspection method our clients already expect.
+            </p>
+            <p className="mt-3 text-base leading-8 font-medium text-muted">
+              Surveyors have spent years on these machines. The point of the visit is equipment that runs safely and still meets the rule that applies to that site.
+            </p>
+            <p className="mt-3 text-base leading-8 font-medium text-muted">
+              You can hand the file to a maintenance lead and know the photos, the limits, and the next action are in one place.
+            </p>
+            <Link
+              href="/about"
+              className="mt-7 inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
+            >
+              Explore more
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="rounded-[1.5rem] bg-white/60 px-5 py-6 text-center sm:rounded-[2rem] sm:px-8 sm:py-8">
-          <p className="text-sm leading-7 font-light text-ink">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div className="rounded-2xl border border-amber/30 bg-amber-soft px-5 py-6 text-center sm:px-8 sm:py-8">
+          <p className="text-base leading-8 font-medium text-navy">
             For immediate help, call{" "}
-            <a href={telHref(company.phones[0])} className="text-sea">
+            <a href={telHref(company.phones[0])} className="font-bold text-amber">
               {company.phones[0]}
             </a>
             . Complaints, feedback, and ordinary questions all come to the same desk.
@@ -123,23 +134,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <p className="text-[11px] font-light tracking-[0.28em] text-[#6d8794] uppercase">How a visit works</p>
-            <h2 className="mt-3 text-3xl font-extralight tracking-tight text-ink sm:text-4xl">Quiet on site. Clear on paper.</h2>
-            <p className="mt-4 text-sm leading-7 font-light text-muted">
+            <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">How a visit works</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Quiet on site. Clear on paper.</h2>
+            <p className="mt-4 text-base leading-8 font-medium text-muted">
               Surveyors arrive with the scope already agreed, stay out of the way of the lift, and leave a record your supervisors can file.
             </p>
+            <div className="relative mt-8 h-56 overflow-hidden rounded-2xl sm:h-64">
+              <Image
+                src="/images/training.jpg"
+                alt="Inspectors reviewing drawings in a briefing room"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+            </div>
           </div>
           <ol className="grid gap-4">
             {steps.map((step, index) => (
-              <li key={step.title} className="glass flex gap-4 rounded-[1.5rem] p-5">
+              <li key={step.title} className="flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-sm">
                 <IconBadge name={step.icon} />
                 <div>
-                  <p className="text-[11px] font-light tracking-[0.22em] text-sand uppercase">0{index + 1}</p>
-                  <h3 className="text-lg font-light text-ink">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-6 font-light text-muted">{step.copy}</p>
+                  <p className="text-xs font-bold tracking-[0.22em] text-amber uppercase">0{index + 1}</p>
+                  <h3 className="text-lg font-bold text-navy">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 font-medium text-muted">{step.copy}</p>
                 </div>
               </li>
             ))}
@@ -147,55 +167,64 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-        <div className="glass grid gap-6 rounded-[1.5rem] px-5 py-6 sm:grid-cols-3 sm:rounded-[2rem] sm:px-8 sm:py-8">
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
+        <div className="grid gap-6 rounded-2xl bg-navy px-5 py-8 sm:grid-cols-3 sm:px-8 sm:py-10">
           {stats.map((stat) => (
             <div key={stat.label} className="flex items-start gap-4">
-              <IconBadge name={stat.icon} />
+              <IconBadge name={stat.icon} className="h-11 w-11 border-sky/30 bg-white/10 text-sky" />
               <div>
-                <p className="text-3xl font-extralight text-sea sm:text-4xl">{stat.value}</p>
-                <p className="mt-1 text-sm font-light text-muted">{stat.label}</p>
+                <p className="text-3xl font-extrabold text-white sm:text-4xl">{stat.value}</p>
+                <p className="mt-1 text-sm font-medium text-white/75">{stat.label}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
-        <h2 className="text-3xl font-extralight tracking-tight text-ink sm:text-4xl">Get in touch</h2>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="glass rounded-[2rem] p-6 sm:p-8">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
+        <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Get in touch</h2>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
             <ContactForm />
           </div>
           <div className="grid gap-4">
-            <div className="glass rounded-[1.5rem] p-6">
-              <h3 className="flex items-center gap-2 text-lg font-light text-ink">
-                <Icon name="phone" className="h-4 w-4 text-sea" />
+            <div className="relative h-48 overflow-hidden rounded-2xl">
+              <Image
+                src="/images/contact-desk.jpg"
+                alt="Duty desk ready to take a call"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 30vw, 100vw"
+              />
+            </div>
+            <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-navy">
+                <Icon name="phone" className="h-4 w-4 text-sky" />
                 Contact
               </h3>
-              <p className="mt-3 text-sm font-light text-muted">
+              <p className="mt-3 text-sm font-medium text-muted">
                 Email:{" "}
-                <a href={`mailto:${company.email}`} className="text-sea">
+                <a href={`mailto:${company.email}`} className="font-semibold text-sky">
                   {company.email}
                 </a>
               </p>
               <ul className="mt-3 space-y-1">
                 {company.phones.map((phone) => (
                   <li key={phone}>
-                    <a href={telHref(phone)} className="text-sm font-light text-ink hover:text-sea">
+                    <a href={telHref(phone)} className="text-sm font-semibold text-navy hover:text-sky">
                       Mobile: {phone}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="glass rounded-[1.5rem] p-6">
-              <h3 className="flex items-center gap-2 text-lg font-light text-ink">
-                <Icon name="pin" className="h-4 w-4 text-sea" />
+            <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-navy">
+                <Icon name="pin" className="h-4 w-4 text-sky" />
                 Head office
               </h3>
-              <p className="mt-3 text-sm leading-7 font-light text-muted">{company.offices}</p>
-              <p className="mt-1 text-sm font-light text-muted">{company.country}</p>
+              <p className="mt-3 text-sm leading-7 font-medium text-muted">{company.offices}</p>
+              <p className="mt-1 text-sm font-medium text-muted">{company.country}</p>
             </div>
           </div>
         </div>

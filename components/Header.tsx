@@ -2,97 +2,65 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { aboutLinks, overviewLinks, serviceLinks } from "@/lib/site";
+import { useState } from "react";
+import { aboutLinks, company, mainNav, serviceLinks, telHref } from "@/lib/site";
+import { Icon } from "./Icons";
 import { Logo } from "./Logo";
-import { SocialLinks } from "./SocialLinks";
 
 function isCurrent(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const path = href.split("#")[0];
+  if (path === "/") return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const closeMenu = () => setOpen(false);
 
   const linkClass = (href: string) =>
-    `text-sm font-light tracking-wide transition ${
-      isCurrent(pathname, href)
-        ? "text-sea underline decoration-sand decoration-1 underline-offset-8"
-        : "text-[#3d5562] hover:text-sea"
+    `text-[13px] font-semibold tracking-wide transition whitespace-nowrap ${
+      isCurrent(pathname, href) ? "text-sky" : "text-navy/80 hover:text-navy"
     }`;
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="border-b border-white/60 bg-white/40 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl justify-end px-4 py-2 sm:px-6">
-          <SocialLinks />
+      <div className="bg-navy text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm sm:px-6">
+          <a href={telHref(company.phones[0])} className="inline-flex items-center gap-2 font-medium text-white/95 transition hover:text-sky">
+            <Icon name="phone" className="h-3.5 w-3.5 text-sky" />
+            {company.phones[0]}
+          </a>
+          <a
+            href={`mailto:${company.email}`}
+            className="inline-flex max-w-full items-center gap-2 break-all font-medium text-white/95 transition hover:text-sky"
+          >
+            <Icon name="mail" className="h-3.5 w-3.5 shrink-0 text-sky" />
+            {company.email}
+          </a>
         </div>
       </div>
-      <div className="border-b border-white/70 bg-white/55 backdrop-blur-2xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4">
+
+      <div className="border-b border-navy/10 bg-white/95 shadow-[0_8px_30px_rgba(11,42,74,0.06)] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
           <Logo />
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
-            <Link href="/" className={linkClass("/")}>
-              Home
-            </Link>
-            <div className="group relative">
-              <Link href="/about" className={linkClass("/about")}>
-                About Us
-                <span className="ml-1 text-[10px] text-sand">▾</span>
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
+            {mainNav.map((item) => (
+              <Link key={item.href} href={item.href} className={linkClass(item.href)}>
+                {item.label}
               </Link>
-              <div className="invisible absolute top-full left-1/2 z-20 w-48 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <div className="glass rounded-2xl p-2">
-                  {aboutLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-light text-[#3d5562] hover:bg-white/70 hover:text-sea"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="group relative">
-              <Link href="/services" className={linkClass("/services")}>
-                Services
-                <span className="ml-1 text-[10px] text-sand">▾</span>
-              </Link>
-              <div className="invisible absolute top-full left-1/2 z-20 w-64 -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <div className="glass rounded-2xl p-2">
-                  {serviceLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-light text-[#3d5562] hover:bg-white/70 hover:text-sea"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <Link href="/contact" className={linkClass("/contact")}>
-              Contact Us
-            </Link>
+            ))}
           </nav>
           <div className="flex items-center gap-3">
             <Link
               href="/verification"
-              className="hidden rounded-full border border-white/80 bg-white/70 px-5 py-2 text-sm font-light text-sea shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white lg:inline-flex"
+              className="hidden rounded-lg bg-sky px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#2f96c4] sm:inline-flex"
             >
-              Verification
+              Verify a Certificate
             </Link>
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/80 bg-white/70 text-sea transition hover:bg-white lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
@@ -101,23 +69,36 @@ export function Header() {
             </button>
           </div>
         </div>
+
         {open ? (
-          <nav className="menu-panel border-t border-white/60 bg-white/70 px-4 py-4 backdrop-blur-2xl sm:px-6 lg:hidden" aria-label="Mobile">
-            <div className="mx-auto flex max-w-6xl flex-col gap-1">
-              {overviewLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-sm font-light text-ink hover:bg-white/80">
+          <nav className="menu-panel border-t border-navy/10 bg-white px-4 py-4 sm:px-6 xl:hidden" aria-label="Mobile">
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {mainNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-3 text-sm font-semibold text-navy hover:bg-sky-soft"
+                >
                   {item.label}
                 </Link>
               ))}
-              <p className="mt-3 px-3 text-[10px] font-light tracking-[0.28em] text-[#7d93a0] uppercase">About</p>
+              <Link
+                href="/verification"
+                onClick={closeMenu}
+                className="mt-2 rounded-lg bg-sky px-3 py-3 text-center text-sm font-bold text-white"
+              >
+                Verify a Certificate
+              </Link>
+              <p className="mt-4 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">About</p>
               {aboutLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-sm font-light text-[#3d5562] hover:bg-white/80">
+                <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">
                   {item.label}
                 </Link>
               ))}
-              <p className="mt-3 px-3 text-[10px] font-light tracking-[0.28em] text-[#7d93a0] uppercase">Services</p>
+              <p className="mt-3 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">All services</p>
               {serviceLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="rounded-xl px-3 py-3 text-sm font-light text-[#3d5562] hover:bg-white/80">
+                <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">
                   {item.label}
                 </Link>
               ))}

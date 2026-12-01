@@ -30,10 +30,15 @@ const points = [
 export default function VerificationPage() {
   return (
     <>
-      <PageHero title="Verification" kicker="Certificate desk" />
+      <PageHero
+        title="Verification"
+        kicker="Certificate desk"
+        image="/images/certificate-verification.jpg"
+        imageAlt="Certificate verification at the GTI desk"
+      />
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <h2 className="text-3xl font-extralight tracking-tight text-ink sm:text-4xl">Testing Certificate Verification</h2>
-        <p className="mt-4 max-w-2xl text-sm leading-7 font-light text-muted">
+        <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Testing Certificate Verification</h2>
+        <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
           Bring a testing certificate from this office or from another laboratory. We compare it with the item and say whether the site can still rely on that record.
         </p>
         <div className="mt-8">
@@ -41,13 +46,16 @@ export default function VerificationPage() {
         </div>
         <div className="mt-8 space-y-4">
           {points.map((point) => (
-            <p key={point.title} className="text-sm leading-7 font-light text-muted">
-              <span className="font-normal text-ink">{point.title}: </span>
+            <p key={point.title} className="text-sm leading-7 font-medium text-muted">
+              <span className="font-bold text-navy">{point.title}: </span>
               {point.copy}
             </p>
           ))}
         </div>
-        <Link href="/contact" className="mt-8 inline-flex rounded-full bg-sea px-5 py-2.5 text-sm font-light text-white">
+        <Link
+          href="/contact"
+          className="mt-8 inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
+        >
           Ask the duty desk
         </Link>
       </section>

@@ -29,6 +29,8 @@ export default function IsoPage() {
     <ServiceDetail
       title="ISO Certification"
       active="/services/iso"
+      image="/images/iso.jpg"
+      imageAlt="Three people reviewing a quality manual at a table"
       lede="We prepare the management system and stay with you through the audit. The certificate itself is issued by the accredited body, once the system holds up."
       points={points}
     />

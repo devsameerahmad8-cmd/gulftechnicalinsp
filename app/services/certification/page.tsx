@@ -29,6 +29,8 @@ export default function CertificationPage() {
     <ServiceDetail
       title="Personal Certification"
       active="/services/certification"
+      image="/images/certification.jpg"
+      imageAlt="An assessor watching a rigger work beside a crane hook"
       lede="Personal certification is a named record of competence. It sits with the individual, so a new contract or a new site can see what that person is cleared to do."
       points={points}
     />

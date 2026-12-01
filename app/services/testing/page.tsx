@@ -29,6 +29,8 @@ export default function TestingPage() {
     <ServiceDetail
       title="Testing"
       active="/services/testing"
+      image="/images/testing.jpg"
+      imageAlt="A surveyor checking a weld with dye penetrant"
       lede="Testing is the measured part of a visit: welds, materials, and loads. It sits next to the inspection so the report has both what was seen and what was measured."
       points={points}
     />

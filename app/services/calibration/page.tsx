@@ -29,6 +29,8 @@ export default function CalibrationPage() {
     <ServiceDetail
       title="Calibration"
       active="/services/calibration"
+      image="/images/calibration.jpg"
+      imageAlt="Gloved hands calibrating a torque tool beside a pressure gauge"
       lede="Calibration is a measured comparison, not a visual check. The certificate is the record that the tool still reads what it claims to read."
       points={points}
     />
