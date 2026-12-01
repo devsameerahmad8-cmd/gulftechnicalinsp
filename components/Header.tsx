@@ -68,8 +68,11 @@ export function Header() {
         </div>
 
         {open ? (
-          <nav className="menu-panel border-t border-navy/10 bg-white px-4 py-4 sm:px-6 xl:hidden" aria-label="Mobile">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <nav
+            className="menu-panel max-h-[calc(100dvh-9.5rem)] overflow-y-auto overscroll-contain border-t border-navy/10 bg-white px-4 py-4 sm:px-6 xl:hidden"
+            aria-label="Mobile"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-2">
               {mainNav.map((item) => (
                 <Link
                   key={item.href}
