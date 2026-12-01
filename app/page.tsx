@@ -21,19 +21,39 @@ const stats: { value: string; label: string; icon: IconName }[] = [
 type ClientReview = {
   quote: string;
   name: string;
-  company: string;
+  company?: string;
 };
 
 /*
- * Homepage reviews: ready for up to 3 verified GTI client reviews.
- * Real reviews must be supplied before this section shows quotes.
- * Do not invent names, companies, star ratings, or testimonial text.
- * While clientReviews stays empty, the live page renders no testimonials.
+ * Homepage reviews: the 4 reviews Sameer supplied on 2026-12-01.
+ * Sameer confirmed Times United is also their company group, so these
+ * reviews may be used on the GTI site. ONE CHANGE ONLY was made to the
+ * supplied wording: "Times United" was replaced with
+ * "Gulf Technical Inspection" in each quote, so the reviews read as GTI
+ * reviews on this site. No reviewer company was supplied, so none is shown.
+ * Do not invent companies, roles, star ratings, or testimonial text.
  */
 const clientReviews: ClientReview[] = [
-  // Slot 1 — add a verified { quote, name, company } when available
-  // Slot 2 — add a verified { quote, name, company } when available
-  // Slot 3 — add a verified { quote, name, company } when available
+  {
+    quote:
+      "We engaged Gulf Technical Inspection for training sessions, and the experience was exceptional. The trainers demonstrated a deep understanding of our industry, and the customized programs were both engaging and informative. Our team gained valuable skills and knowledge, contributing significantly to our overall performance. Kudos to Gulf Technical Inspection for their commitment to excellence in training.",
+    name: "Yair Farooq",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection's consulting services were instrumental in helping us navigate complex challenges. Their team of experts offered practical solutions tailored to our specific needs. The strategic advice provided not only addressed our immediate concerns but also positioned us for long-term success. We appreciate their collaborative approach and highly recommend their consulting services.",
+    name: "Mosab Mohamed Mosbah",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we meet industry standards. The insightful reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
+    name: "Zafar Iqbal",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection conducted a comprehensive audit of our processes, and the results were invaluable. Their auditors were thorough, meticulous, and provided clear recommendations for improvement. The audit not only ensured compliance with regulations but also identified areas for optimization. We are impressed with the professionalism and competence displayed by Gulf Technical Inspection during the auditing process.",
+    name: "Faheem Ahmad",
+  },
 ];
 
 /*
@@ -314,9 +334,9 @@ export default function HomePage() {
             <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {clientReviews.slice(0, 3).map((review) => (
+              {clientReviews.slice(0, 4).map((review) => (
                 <article
-                  key={`${review.name}-${review.company}`}
+                  key={review.name}
                   className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
                 >
                   <span className="text-3xl font-bold leading-none text-sky" aria-hidden="true">
@@ -324,7 +344,9 @@ export default function HomePage() {
                   </span>
                   <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{review.quote}</p>
                   <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
-                  <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+                  {review.company ? (
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+                  ) : null}
                 </article>
               ))}
             </div>
