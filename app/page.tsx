@@ -18,6 +18,24 @@ const stats: { value: string; label: string; icon: IconName }[] = [
   { value: "18", label: "Years of experience", icon: "clock" },
 ];
 
+type ClientReview = {
+  quote: string;
+  name: string;
+  company: string;
+};
+
+/*
+ * Homepage reviews: ready for up to 3 verified GTI client reviews.
+ * Real reviews must be supplied before this section shows quotes.
+ * Do not invent names, companies, star ratings, or testimonial text.
+ * While clientReviews stays empty, the live page renders no testimonials.
+ */
+const clientReviews: ClientReview[] = [
+  // Slot 1 — add a verified { quote, name, company } when available
+  // Slot 2 — add a verified { quote, name, company } when available
+  // Slot 3 — add a verified { quote, name, company } when available
+];
+
 export default function HomePage() {
   return (
     <>
@@ -201,6 +219,24 @@ export default function HomePage() {
           <ClientCarousel />
         </div>
       </section>
+
+      {clientReviews.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
+          <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {clientReviews.slice(0, 3).map((review) => (
+              <article
+                key={`${review.name}-${review.company}`}
+                className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
+              >
+                <p className="flex-1 text-sm leading-7 font-medium text-muted">&ldquo;{review.quote}&rdquo;</p>
+                <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
+                <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
         <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Get in touch</h2>
