@@ -51,23 +51,15 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/verification"
-              className="hidden rounded-lg bg-sky px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#2f96c4] sm:inline-flex"
-            >
-              Verify a Certificate
-            </Link>
-            <button
-              type="button"
-              className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
-              aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <span className="text-lg leading-none">{open ? "×" : "☰"}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="text-lg leading-none">{open ? "×" : "☰"}</span>
+          </button>
         </div>
 
         {open ? (
@@ -83,13 +75,6 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/verification"
-                onClick={closeMenu}
-                className="mt-2 rounded-lg bg-sky px-3 py-3 text-center text-sm font-bold text-white"
-              >
-                Verify a Certificate
-              </Link>
               <p className="mt-4 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">About</p>
               {aboutLinks.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">
