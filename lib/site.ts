@@ -18,7 +18,7 @@ export const mainNav = [
   { href: "/services", label: "Services" },
   { href: "/services/iso", label: "ISO Certification" },
   { href: "/services/calibration", label: "Calibration" },
-  { href: "/verification", label: "Certificates" },
+  { href: "/verification", label: "Verification" },
   { href: "/contact#complaints", label: "Complaints" },
   { href: "/contact", label: "Contact Us" },
 ];

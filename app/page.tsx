@@ -70,7 +70,7 @@ export default function HomePage() {
               href={whatsAppHref(company.phones[0])}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-copy-delay mt-8 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57] sm:px-5"
+              className="hero-copy-delay mt-8 hidden max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57] sm:px-5 lg:inline-flex"
             >
               <Icon name="whatsapp" className="h-4 w-4 shrink-0" />
               <span>WhatsApp</span>

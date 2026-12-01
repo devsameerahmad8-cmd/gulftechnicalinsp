@@ -43,7 +43,7 @@ const footerBadges = [
   { src: "/images/badges/vision-2030.svg", alt: "Vision 2030", width: 120, height: 44 },
   { src: "/images/badges/iso-14001-2015.svg", alt: "ISO 14001:2015", width: 120, height: 54 },
   { src: "/images/badges/iso-45001-2018.svg", alt: "ISO 45001:2018", width: 120, height: 54 },
-  { src: "/images/badges/iso-9001-2015.svg", alt: "ISO 9001:2015", width: 120, height: 54 },
+  { src: "/images/badges/iso-9001-2018.svg", alt: "ISO 9001:2018", width: 120, height: 54 },
 ] as const;
 
 export function Footer() {

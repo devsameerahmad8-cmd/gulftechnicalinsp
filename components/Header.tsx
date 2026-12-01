@@ -50,11 +50,21 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
           <Logo priority className="min-w-0 flex-1" />
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
-            {mainNav.map((item) => (
-              <Link key={item.href} href={item.href} className={linkClass(item.href)}>
-                {item.label}
-              </Link>
-            ))}
+            {mainNav.map((item) =>
+              item.href === "/verification" ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center rounded-lg bg-navy px-4 py-2 text-[13px] font-bold tracking-wide whitespace-nowrap text-white transition hover:bg-navy-deep"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <Link key={item.href} href={item.href} className={linkClass(item.href)}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <button
             type="button"
@@ -73,16 +83,27 @@ export function Header() {
             aria-label="Mobile"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-2">
-              {mainNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="rounded-lg px-3 py-3 text-sm font-semibold text-navy hover:bg-sky-soft"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {mainNav.map((item) =>
+                item.href === "/verification" ? (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="mt-1 inline-flex items-center justify-center rounded-lg bg-navy px-4 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="rounded-lg px-3 py-3 text-sm font-semibold text-navy hover:bg-sky-soft"
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
               <p className="mt-4 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">About</p>
               {aboutLinks.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">
