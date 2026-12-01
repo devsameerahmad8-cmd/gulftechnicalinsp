@@ -36,6 +36,21 @@ const clientReviews: ClientReview[] = [
   // Slot 3 — add a verified { quote, name, company } when available
 ];
 
+/*
+ * Homepage client logos: only the 8 logos Sameer supplied on 2026-12-01.
+ * No other client names or logos. No review text is added here.
+ */
+const clientLogos = [
+  { src: "/images/clients/roshn.png", alt: "Roshn" },
+  { src: "/images/clients/saudi-binladin-group.png", alt: "Saudi Binladin Group" },
+  { src: "/images/clients/riyadh-metro-operator.png", alt: "Riyadh Metro Operator" },
+  { src: "/images/clients/pepsi-al-jomaih.png", alt: "Pepsi — Al Jomaih Bottling Plant" },
+  { src: "/images/clients/ge.png", alt: "GE" },
+  { src: "/images/clients/coca-cola.png", alt: "The Coca-Cola Company" },
+  { src: "/images/clients/jotun.png", alt: "Jotun" },
+  { src: "/images/clients/abb.png", alt: "ABB" },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -263,10 +278,36 @@ export default function HomePage() {
       </section>
 
       {/*
-        Reviews (quote cards) only — the Clients section was removed.
-        Review quotes stay empty until real GTI reviews are supplied —
-        do not invent names, logos, or quotes. No client logos are used here.
+        Clients — restored with only the 8 client logos Sameer supplied.
+        Reviews (quote cards) stay gated below: no quotes render until
+        real GTI reviews are supplied — do not invent names, logos, or quotes.
       */}
+      <section className="border-y border-navy/10 bg-sky-soft/50">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Clients</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
+          <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
+            Surveyors work with crews on energy, marine, civil, plant, and port sites across Saudi Arabia.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {clientLogos.map((logo) => (
+              <div
+                key={logo.src}
+                className="grid h-28 place-items-center rounded-2xl border border-navy/10 bg-white px-3 shadow-sm sm:h-32"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={250}
+                  height={250}
+                  className="max-h-20 w-auto max-w-full object-contain sm:max-h-24"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {clientReviews.length > 0 ? (
         <section className="border-y border-navy/10 bg-sky-soft/50">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
