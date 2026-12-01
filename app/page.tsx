@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ClientCarousel } from "@/components/ClientCarousel";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -191,6 +192,13 @@ export default function HomePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
+        <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
+        <div className="mt-8">
+          <ClientCarousel />
         </div>
       </section>
 
