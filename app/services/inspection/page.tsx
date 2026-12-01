@@ -53,7 +53,7 @@ export default function InspectionPage() {
               The same desk also handles the electrical side of a site: fixed wiring and the portable equipment people plug in. Clients in oil and gas, construction, marine, manufacturing, healthcare, and logistics use the same visit pattern.
             </p>
             <p>
-              The inspection is independent of the company that owns or hires the machine. The inspector is there to look, test, and write down what was found.
+              The inspection is independent of the company that owns or hires the machine. The surveyor is there to look, test, and write down what was found.
             </p>
             <p className="font-semibold text-navy">The work covers these disciplines:</p>
           </div>
