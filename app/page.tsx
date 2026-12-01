@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
 import { ServiceCard } from "@/components/ServiceCard";
-import { company, serviceLinks, telHref } from "@/lib/site";
+import { company, serviceLinks, whatsAppHref } from "@/lib/site";
 
 const steps: { title: string; copy: string; icon: IconName }[] = [
   { title: "Call the desk", copy: "Tell us the site, the equipment, and the date you need someone there.", icon: "phone" },
@@ -54,11 +54,14 @@ export default function HomePage() {
               </Link>
             </div>
             <a
-              href={telHref(company.phones[0])}
-              className="hero-copy-delay mt-8 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              href={whatsAppHref(company.phones[0])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-copy-delay mt-8 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57]"
             >
-              <Icon name="phone" className="h-4 w-4 text-sky" />
-              {company.phones[0]}
+              <Icon name="whatsapp" className="h-4 w-4" />
+              <span>WhatsApp</span>
+              <span>{company.phones[0]}</span>
             </a>
           </div>
         </div>
@@ -69,7 +72,12 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-white sm:text-3xl">We are available around the clock</h2>
           <p className="mt-3 text-sm leading-7 font-medium text-white/85 sm:text-base">
             Call{" "}
-            <a href={telHref(company.phones[0])} className="font-bold text-amber">
+            <a
+              href={whatsAppHref(company.phones[0])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-amber"
+            >
               {company.phones[0]}
             </a>{" "}
             now. The duty desk answers around the clock.
@@ -126,7 +134,12 @@ export default function HomePage() {
         <div className="rounded-2xl border border-amber/30 bg-amber-soft px-5 py-6 text-center sm:px-8 sm:py-8">
           <p className="text-base leading-8 font-medium text-navy">
             For immediate help, call{" "}
-            <a href={telHref(company.phones[0])} className="font-bold text-amber">
+            <a
+              href={whatsAppHref(company.phones[0])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-amber"
+            >
               {company.phones[0]}
             </a>
             . Complaints, feedback, and ordinary questions all come to the same desk.
@@ -199,7 +212,7 @@ export default function HomePage() {
             </div>
             <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
               <h3 className="flex items-center gap-2 text-lg font-bold text-navy">
-                <Icon name="phone" className="h-4 w-4 text-sky" />
+                <Icon name="whatsapp" className="h-4 w-4 text-sky" />
                 Contact
               </h3>
               <p className="mt-3 text-sm font-medium text-muted">
@@ -211,7 +224,12 @@ export default function HomePage() {
               <ul className="mt-3 space-y-1">
                 {company.phones.map((phone) => (
                   <li key={phone}>
-                    <a href={telHref(phone)} className="text-sm font-semibold text-navy hover:text-sky">
+                    <a
+                      href={whatsAppHref(phone)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-navy hover:text-sky"
+                    >
                       Mobile: {phone}
                     </a>
                   </li>

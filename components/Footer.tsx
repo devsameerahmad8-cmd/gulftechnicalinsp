@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, mainNav, overviewLinks, serviceLinks, telHref } from "@/lib/site";
+import { company, mainNav, overviewLinks, serviceLinks, whatsAppHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -50,8 +50,13 @@ export function Footer() {
               </li>
               {company.phones.map((phone) => (
                 <li key={phone}>
-                  <a href={telHref(phone)} className="inline-flex items-center gap-3 transition hover:text-sky">
-                    <Icon name="phone" className="h-4 w-4 shrink-0 text-sky" />
+                  <a
+                    href={whatsAppHref(phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 transition hover:text-sky"
+                  >
+                    <Icon name="whatsapp" className="h-4 w-4 shrink-0 text-sky" />
                     {phone}
                   </a>
                 </li>

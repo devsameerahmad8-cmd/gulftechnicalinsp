@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { aboutLinks, company, mainNav, serviceLinks, telHref } from "@/lib/site";
+import { aboutLinks, company, mainNav, serviceLinks, whatsAppHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -27,8 +27,13 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <div className="bg-navy text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm sm:px-6">
-          <a href={telHref(company.phones[0])} className="inline-flex items-center gap-2 font-medium text-white/95 transition hover:text-sky">
-            <Icon name="phone" className="h-3.5 w-3.5 text-sky" />
+          <a
+            href={whatsAppHref(company.phones[0])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-white/95 transition hover:text-sky"
+          >
+            <Icon name="whatsapp" className="h-3.5 w-3.5 text-sky" />
             {company.phones[0]}
           </a>
           <a

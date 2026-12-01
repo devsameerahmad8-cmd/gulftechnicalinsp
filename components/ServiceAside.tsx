@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { company, serviceLinks, telHref } from "@/lib/site";
+import { company, serviceLinks, whatsAppHref } from "@/lib/site";
 
 export function ServiceAside({ active }: { active: string }) {
   return (
@@ -46,7 +46,12 @@ export function ServiceAside({ active }: { active: string }) {
         <ul className="mt-1 space-y-1">
           {company.phones.slice(0, 2).map((phone) => (
             <li key={phone}>
-              <a href={telHref(phone)} className="text-sm font-semibold text-amber underline decoration-amber/40 underline-offset-4">
+              <a
+                href={whatsAppHref(phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-amber underline decoration-amber/40 underline-offset-4"
+              >
                 {phone}
               </a>
             </li>

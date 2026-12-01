@@ -94,6 +94,8 @@ export const serviceLinks: {
   },
 ];
 
-export function telHref(phone: string) {
-  return `tel:${phone.replace(/\s/g, "")}`;
+/** WhatsApp chat link for a displayed phone number (opens wa.me). */
+export function whatsAppHref(phone: string = company.phones[0]) {
+  const digits = phone.replace(/\D/g, "");
+  return `https://wa.me/${digits}`;
 }
