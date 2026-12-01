@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { aboutLinks, company, mainNav, serviceLinks, whatsAppHref } from "@/lib/site";
+import { aboutLinks, company, mainNav, serviceLinks, verificationNav, whatsAppHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -56,6 +56,17 @@ export function Header() {
               </Link>
             ))}
           </nav>
+          {/* Verification: standalone button at the far right side of the header, separate from the menu links. */}
+          <div className="ml-auto hidden items-center gap-3 xl:flex">
+            <span className="h-6 w-px bg-navy/15" aria-hidden="true" />
+            <Link
+              href={verificationNav.href}
+              className="inline-flex items-center gap-2 rounded-lg bg-amber px-5 py-2.5 text-[13px] font-bold tracking-wide whitespace-nowrap text-navy-deep shadow-md shadow-amber/30 transition hover:bg-[#f0a048]"
+            >
+              <Icon name="shield" className="h-4 w-4 shrink-0" />
+              {verificationNav.label}
+            </Link>
+          </div>
           <button
             type="button"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
@@ -73,6 +84,16 @@ export function Header() {
             aria-label="Mobile"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-2">
+              {/* Verification: clear standalone button at the top of the mobile menu, not buried among links. */}
+              <Link
+                href={verificationNav.href}
+                onClick={closeMenu}
+                className="mb-2 inline-flex items-center justify-center gap-2 rounded-lg bg-amber px-4 py-3 text-sm font-bold text-navy-deep shadow-md shadow-amber/30 transition hover:bg-[#f0a048]"
+              >
+                <Icon name="shield" className="h-4 w-4 shrink-0" />
+                {verificationNav.label}
+              </Link>
+              <span className="mb-2 h-px bg-navy/10" aria-hidden="true" />
               {mainNav.map((item) => (
                 <Link
                   key={item.href}

@@ -18,10 +18,16 @@ export const mainNav = [
   { href: "/services", label: "Services" },
   { href: "/services/iso", label: "ISO Certification" },
   { href: "/services/calibration", label: "Calibration" },
-  { href: "/verification", label: "Certificates" },
   { href: "/contact#complaints", label: "Complaints" },
   { href: "/contact", label: "Contact Us" },
 ];
+
+/*
+ * Verification is NOT in mainNav: it is a standalone button at the far
+ * right side of the header (desktop) / at the top of the mobile menu,
+ * separate from the menu links. Same /verification page and link.
+ */
+export const verificationNav = { href: "/verification", label: "Verification" };
 
 export const overviewLinks = [
   { href: "/", label: "Home" },
@@ -98,4 +104,10 @@ export const serviceLinks: {
 export function whatsAppHref(phone: string = company.phones[0]) {
   const digits = phone.replace(/\D/g, "");
   return `https://wa.me/${digits}`;
+}
+
+/** Phone call link for a displayed phone number (tel:). */
+export function telHref(phone: string = company.phones[0]) {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:+${digits}`;
 }

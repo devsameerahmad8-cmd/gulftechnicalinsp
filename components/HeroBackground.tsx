@@ -1,24 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 /**
  * Homepage hero media — GTI's own hero videos, in order, looping forever.
  *
  * 01-welding.mp4 -> 02-inspection.mp4 -> 03-testing.mp4 -> back to 01.
  * Muted, autoplay, no controls, no sound. Restarts from the first video
- * on every visit. The colourful hero photo stays underneath as the
- * poster/fallback, so if a video cannot play (for example on mobile)
- * the photo shows instead and the white hero text stays readable.
+ * on every visit. No hero photo in this section — the videos play over a
+ * solid navy base, so the white hero text stays readable even if a video
+ * cannot play.
  */
 const HERO_VIDEOS = [
   "/videos/hero/01-welding.mp4",
   "/videos/hero/02-inspection.mp4",
   "/videos/hero/03-testing.mp4",
 ] as const;
-
-const HERO_PHOTO = "/images/hero-yard.jpg";
 
 export function HeroBackground() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -42,7 +39,7 @@ export function HeroBackground() {
   const handleError = useCallback(() => {
     failedRef.current.add(index);
     if (failedRef.current.size >= HERO_VIDEOS.length) {
-      // Every video failed — leave the hero photo showing.
+      // Every video failed — leave the navy base showing.
       setVideoFailed(true);
       return;
     }
@@ -51,15 +48,8 @@ export function HeroBackground() {
 
   return (
     <>
-      {/* Colourful photo fallback — always present while videos load / if they cannot play */}
-      <Image
-        src={HERO_PHOTO}
-        alt="A surveyor standing beside a mobile crane"
-        fill
-        priority
-        className="object-cover brightness-[1.05] contrast-[1.05] saturate-[1.08]"
-        sizes="100vw"
-      />
+      {/* Solid navy base — no hero photo in this section; the videos play over it */}
+      <div className="absolute inset-0 bg-navy-deep" />
 
       {!videoFailed ? (
         <video
@@ -70,7 +60,6 @@ export function HeroBackground() {
           muted
           playsInline
           preload="auto"
-          poster={HERO_PHOTO}
           aria-hidden="true"
           onEnded={playNext}
           onError={handleError}

@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ClientCarousel } from "@/components/ClientCarousel";
 import { ContactForm } from "@/components/ContactForm";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
-import { Logo } from "@/components/Logo";
 import { ServiceCard } from "@/components/ServiceCard";
-import { company, serviceLinks, whatsAppHref } from "@/lib/site";
+import { company, serviceLinks, telHref, whatsAppHref } from "@/lib/site";
 
 const steps: { title: string; copy: string; icon: IconName }[] = [
   { title: "Call the desk", copy: "Tell us the site, the equipment, and the date you need someone there.", icon: "phone" },
@@ -23,19 +21,54 @@ const stats: { value: string; label: string; icon: IconName }[] = [
 type ClientReview = {
   quote: string;
   name: string;
-  company: string;
+  company?: string;
 };
 
 /*
- * Homepage reviews: ready for up to 3 verified GTI client reviews.
- * Real reviews must be supplied before this section shows quotes.
- * Do not invent names, companies, star ratings, or testimonial text.
- * While clientReviews stays empty, the live page renders no testimonials.
+ * Homepage reviews: the 4 reviews Sameer supplied on 2026-12-01.
+ * Sameer confirmed Times United is also their company group, so these
+ * reviews may be used on the GTI site. ONE CHANGE ONLY was made to the
+ * supplied wording: "Times United" was replaced with
+ * "Gulf Technical Inspection" in each quote, so the reviews read as GTI
+ * reviews on this site. No reviewer company was supplied, so none is shown.
+ * Do not invent companies, roles, star ratings, or testimonial text.
  */
 const clientReviews: ClientReview[] = [
-  // Slot 1 — add a verified { quote, name, company } when available
-  // Slot 2 — add a verified { quote, name, company } when available
-  // Slot 3 — add a verified { quote, name, company } when available
+  {
+    quote:
+      "We engaged Gulf Technical Inspection for training sessions, and the experience was exceptional. The trainers demonstrated a deep understanding of our industry, and the customized programs were both engaging and informative. Our team gained valuable skills and knowledge, contributing significantly to our overall performance. Kudos to Gulf Technical Inspection for their commitment to excellence in training.",
+    name: "Yair Farooq",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection's consulting services were instrumental in helping us navigate complex challenges. Their team of experts offered practical solutions tailored to our specific needs. The strategic advice provided not only addressed our immediate concerns but also positioned us for long-term success. We appreciate their collaborative approach and highly recommend their consulting services.",
+    name: "Mosab Mohamed Mosbah",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we meet industry standards. The insightful reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
+    name: "Zafar Iqbal",
+  },
+  {
+    quote:
+      "Gulf Technical Inspection conducted a comprehensive audit of our processes, and the results were invaluable. Their auditors were thorough, meticulous, and provided clear recommendations for improvement. The audit not only ensured compliance with regulations but also identified areas for optimization. We are impressed with the professionalism and competence displayed by Gulf Technical Inspection during the auditing process.",
+    name: "Faheem Ahmad",
+  },
+];
+
+/*
+ * Homepage client logos: only the 8 logos Sameer supplied on 2026-12-01.
+ * No other client names or logos. No review text is added here.
+ */
+const clientLogos = [
+  { src: "/images/clients/roshn.png", alt: "Roshn", name: "Roshn" },
+  { src: "/images/clients/saudi-binladin-group.png", alt: "Saudi Binladin Group", name: "Saudi Binladin Group", tone: "brightness-[0.8] contrast-[1.35]" },
+  { src: "/images/clients/riyadh-metro-operator.png", alt: "Riyadh Metro Operator", name: "Riyadh Metro Operator" },
+  { src: "/images/clients/pepsi-al-jomaih.png", alt: "Pepsi — Al Jomaih Bottling Plant", name: "Pepsi — Al Jomaih" },
+  { src: "/images/clients/ge.png", alt: "GE", name: "GE" },
+  { src: "/images/clients/coca-cola.png", alt: "The Coca-Cola Company", name: "Coca-Cola" },
+  { src: "/images/clients/jotun.png", alt: "Jotun", name: "Jotun" },
+  { src: "/images/clients/abb.png", alt: "ABB", name: "ABB" },
 ];
 
 export default function HomePage() {
@@ -67,13 +100,11 @@ export default function HomePage() {
               </Link>
             </div>
             <a
-              href={whatsAppHref(company.phones[0])}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-copy-delay mt-8 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57] sm:px-5"
+              href={telHref(company.phones[0])}
+              className="hero-copy-delay mt-8 hidden max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-navy px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-navy-deep sm:px-5 lg:inline-flex"
             >
-              <Icon name="whatsapp" className="h-4 w-4 shrink-0" />
-              <span>WhatsApp</span>
+              <Icon name="phone" className="h-4 w-4 shrink-0" />
+              <span>Call</span>
               <span className="whitespace-nowrap">{company.phones[0]}</span>
             </a>
             <div className="hero-copy-delay mt-10 grid max-w-xl grid-cols-3 gap-3 sm:gap-5">
@@ -122,9 +153,6 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="min-w-0">
-              <div className="mb-5 inline-block max-w-full rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-navy/10">
-                <Logo linked={false} imageClassName="h-14 max-w-[13rem] sm:h-16 sm:max-w-[15rem]" />
-              </div>
               <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Who we are</p>
               <h2 className="mt-3 text-[1.35rem] font-extrabold tracking-tight text-balance text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
                 Industry leader in{" "}
@@ -268,44 +296,96 @@ export default function HomePage() {
       </section>
 
       {/*
-        Layout idea only: Clients, then Reviews (quote cards), before contact.
-        Sector tiles come from ClientCarousel. Review quotes stay empty until
-        real GTI reviews are supplied — do not invent names, logos, or quotes.
+        Clients — GTI's own design (deep navy band, white logo tiles with a
+        named caption under each logo). Only the 8 logos Sameer supplied.
+        The Binladin mark is light grey lines on a transparent file, so it
+        gets a contrast boost to stay readable on a white tile.
       */}
-      <section className="border-y border-navy/10 bg-sky-soft/50">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-          <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Clients</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Clients</h2>
-          <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
+      <section className="relative overflow-hidden bg-navy">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-sky/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-32 -right-16 h-64 w-64 rounded-full bg-amber/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 sm:py-20">
+          <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Clients</p>
+          <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">
+            Our Clients
+          </h2>
+          <div className="mx-auto mt-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-amber via-sky to-white/70" aria-hidden="true" />
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 font-medium text-white/80">
             Surveyors work with crews on energy, marine, civil, plant, and port sites across Saudi Arabia.
           </p>
-          <div className="mt-8">
-            <ClientCarousel />
-          </div>
-
-          {clientReviews.length > 0 ? (
-            <div className="mt-14 border-t border-navy/10 pt-12">
-              <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">What our clients say</h2>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {clientReviews.slice(0, 3).map((review) => (
-                  <article
-                    key={`${review.name}-${review.company}`}
-                    className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm"
-                  >
-                    <span className="text-3xl font-bold leading-none text-sky" aria-hidden="true">
-                      &ldquo;
-                    </span>
-                    <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{review.quote}</p>
-                    <p className="mt-5 text-sm font-bold text-navy">{review.name}</p>
-                    <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
-                  </article>
-                ))}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {clientLogos.map((logo) => (
+              <div
+                key={logo.src}
+                className="group flex flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl bg-white px-3 pt-6 pb-4 shadow-lg shadow-navy-deep/40 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:ring-amber/60"
+              >
+                <span className="block h-1 w-10 rounded-full bg-gradient-to-r from-amber to-sky opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true" />
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={250}
+                  height={250}
+                  className={`max-h-16 w-auto max-w-full object-contain sm:max-h-20 ${"tone" in logo && logo.tone ? logo.tone : ""}`}
+                />
+                <p className="text-center text-xs leading-5 font-bold tracking-wide text-navy/80">{logo.name}</p>
               </div>
-            </div>
-          ) : null}
+            ))}
+          </div>
         </div>
       </section>
+
+      {clientReviews.length > 0 ? (
+        <section className="relative overflow-hidden bg-gradient-to-b from-sky-soft via-white to-amber-soft/50">
+          <div
+            className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-sky/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+            <div className="text-center">
+              <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Reviews</p>
+              <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight text-balance text-navy sm:text-4xl">
+                What our clients say
+              </h2>
+              <div className="mx-auto mt-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-navy via-sky to-amber" aria-hidden="true" />
+              <p className="mx-auto mt-5 max-w-xl text-base leading-8 font-medium text-muted">
+                Four teams, in their own words.
+              </p>
+            </div>
+            <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:gap-6 lg:grid-cols-2">
+              {clientReviews.slice(0, 4).map((review) => (
+                <article
+                  key={review.name}
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 shadow-md shadow-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 sm:p-8"
+                >
+                  <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-sky to-amber" aria-hidden="true" />
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-navy text-2xl font-extrabold text-amber shadow-md" aria-hidden="true">
+                    &ldquo;
+                  </span>
+                  <p className="mt-5 flex-1 text-[15px] leading-8 font-medium text-navy/80">{review.quote}</p>
+                  <footer className="mt-7 flex items-center gap-3 border-t border-navy/10 pt-5">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sky-soft text-base font-extrabold text-navy ring-2 ring-sky/40" aria-hidden="true">
+                      {review.name.charAt(0)}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-bold text-navy">{review.name}</span>
+                      <span className="mt-0.5 block text-xs font-semibold tracking-wide text-sky uppercase">Client review</span>
+                    </span>
+                  </footer>
+                  {review.company ? (
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Get in touch</h2>
