@@ -14,11 +14,18 @@ export function PageHero({
   return (
     <section className="relative isolate min-h-[280px] overflow-hidden sm:min-h-[360px]">
       {image ? (
-        <Image src={image} alt={imageAlt} fill priority className="drift object-cover" sizes="100vw" />
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          priority
+          className="drift object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08]"
+          sizes="100vw"
+        />
       ) : (
         <div className="mesh absolute inset-0 bg-navy" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/88 via-navy/78 to-navy/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/72 via-navy/52 to-navy/28" />
       <div className="relative mx-auto flex min-h-[260px] max-w-7xl flex-col justify-end px-4 py-14 sm:min-h-[340px] sm:px-6 sm:py-16">
         <div className="max-w-3xl">
           {kicker ? (

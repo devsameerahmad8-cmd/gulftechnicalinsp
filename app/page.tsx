@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClientCarousel } from "@/components/ClientCarousel";
 import { ContactForm } from "@/components/ContactForm";
+import { HeroBackground } from "@/components/HeroBackground";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
+import { Logo } from "@/components/Logo";
 import { ServiceCard } from "@/components/ServiceCard";
 import { company, serviceLinks, whatsAppHref } from "@/lib/site";
 
@@ -40,15 +42,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate min-h-[78vh] overflow-hidden">
-        <Image
-          src="/images/hero-yard.jpg"
-          alt="A surveyor standing beside a mobile crane"
-          fill
-          priority
-          className="drift object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/92 via-navy/80 to-navy/45" />
+        <HeroBackground />
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-end px-4 py-16 sm:px-6 sm:py-20 lg:items-center">
           <div className="max-w-2xl pb-4 lg:pb-0">
             <p className="hero-copy text-xs font-bold tracking-[0.28em] text-sky uppercase">Delivering confidence</p>
@@ -61,13 +55,13 @@ export default function HomePage() {
             <div className="hero-copy-delay mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-lg bg-amber px-6 py-3.5 text-sm font-bold text-navy-deep shadow-lg transition hover:bg-[#f0a048]"
+                className="inline-flex min-h-11 items-center rounded-lg bg-amber px-5 py-3.5 text-sm font-bold text-navy-deep shadow-lg transition hover:bg-[#f0a048] sm:px-6"
               >
                 Contact us
               </Link>
               <Link
                 href="/services"
-                className="rounded-lg border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
+                className="inline-flex min-h-11 items-center rounded-lg border border-white/35 bg-white/10 px-5 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20 sm:px-6"
               >
                 View services
               </Link>
@@ -76,12 +70,20 @@ export default function HomePage() {
               href={whatsAppHref(company.phones[0])}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-copy-delay mt-8 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57]"
+              className="hero-copy-delay mt-8 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57] sm:px-5"
             >
-              <Icon name="whatsapp" className="h-4 w-4" />
+              <Icon name="whatsapp" className="h-4 w-4 shrink-0" />
               <span>WhatsApp</span>
-              <span>{company.phones[0]}</span>
+              <span className="whitespace-nowrap">{company.phones[0]}</span>
             </a>
+            <div className="hero-copy-delay mt-10 grid max-w-xl grid-cols-3 gap-3 sm:gap-5">
+              {stats.map((stat) => (
+                <div key={stat.label} className="min-w-0 rounded-xl border border-white/20 bg-white/10 px-2 py-3 backdrop-blur-sm sm:px-3 sm:py-4">
+                  <p className="text-xl font-extrabold text-amber sm:text-2xl">{stat.value}</p>
+                  <p className="mt-1 text-[10px] leading-4 font-medium text-white/85 sm:text-xs sm:leading-5">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -119,15 +121,18 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            <div>
+            <div className="min-w-0">
+              <div className="mb-5 inline-block max-w-full rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-navy/10">
+                <Logo linked={false} imageClassName="h-14 max-w-[13rem] sm:h-16 sm:max-w-[15rem]" />
+              </div>
               <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Who we are</p>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
+              <h2 className="mt-3 text-[1.35rem] font-extrabold tracking-tight text-balance text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
                 Industry leader in{" "}
                 <span className="text-sky">inspection, testing, calibration, certification &amp; training</span>{" "}
                 services
               </h2>
               <div className="mt-4 h-1.5 w-20 rounded-full bg-gradient-to-r from-amber via-sky to-navy" aria-hidden="true" />
-              <p className="mt-5 max-w-xl text-base leading-8 font-medium text-navy/80">
+              <p className="mt-5 max-w-xl text-sm leading-7 font-medium text-navy/80 sm:text-base sm:leading-8">
                 Gulf Technical Inspection is a quality service provider offering third-party inspection,
                 testing, calibration, and management-systems auditing, plus certifications and training,
                 for government, semi-government, and private-sector clients — with quality control and
@@ -135,7 +140,7 @@ export default function HomePage() {
               </p>
               <Link
                 href="/about"
-                className="mt-8 inline-flex rounded-lg bg-navy px-7 py-3.5 text-sm font-bold tracking-[0.14em] text-white uppercase shadow-md shadow-navy/20 transition hover:bg-sky"
+                className="mt-8 inline-flex min-h-11 items-center rounded-lg bg-navy px-6 py-3.5 text-sm font-bold tracking-[0.14em] text-white uppercase shadow-md shadow-navy/20 transition hover:bg-sky sm:px-7"
               >
                 Read more
               </Link>
@@ -145,7 +150,7 @@ export default function HomePage() {
                 src="/images/inspection.jpg"
                 alt="Gloved hands checking a crane hook"
                 fill
-                className="object-cover"
+                className="object-cover brightness-[1.06] contrast-[1.04] saturate-[1.1]"
                 sizes="(min-width: 1024px) 28rem, 90vw"
               />
             </div>
@@ -170,7 +175,7 @@ export default function HomePage() {
               src="/images/iso.jpg"
               alt="Inspectors reviewing technical documents together"
               fill
-              className="object-cover"
+              className="object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08]"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
@@ -228,7 +233,7 @@ export default function HomePage() {
                 src="/images/training.jpg"
                 alt="Inspectors reviewing drawings in a briefing room"
                 fill
-                className="object-cover"
+                className="object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08]"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </div>
@@ -249,11 +254,11 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-        <div className="grid gap-6 rounded-2xl bg-navy px-5 py-8 sm:grid-cols-3 sm:px-8 sm:py-10">
+        <div className="grid gap-5 rounded-2xl bg-navy px-5 py-8 sm:grid-cols-3 sm:gap-6 sm:px-8 sm:py-10">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex items-start gap-4">
-              <IconBadge name={stat.icon} className="h-11 w-11 border-sky/30 bg-white/10 text-sky" />
-              <div>
+            <div key={stat.label} className="flex min-w-0 items-start gap-3 sm:gap-4">
+              <IconBadge name={stat.icon} className="h-11 w-11 shrink-0 border-sky/30 bg-white/10 text-sky" />
+              <div className="min-w-0">
                 <p className="text-3xl font-extrabold text-white sm:text-4xl">{stat.value}</p>
                 <p className="mt-1 text-sm font-medium text-white/75">{stat.label}</p>
               </div>
@@ -314,7 +319,7 @@ export default function HomePage() {
                 src="/images/contact-desk.jpg"
                 alt="Duty desk ready to take a call"
                 fill
-                className="object-cover"
+                className="object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08]"
                 sizes="(min-width: 1024px) 30vw, 100vw"
               />
             </div>

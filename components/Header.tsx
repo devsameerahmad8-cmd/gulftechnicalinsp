@@ -48,7 +48,7 @@ export function Header() {
 
       <div className="border-b border-navy/10 bg-white/95 shadow-[0_8px_30px_rgba(11,42,74,0.06)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
-          <Logo />
+          <Logo priority className="min-w-0 flex-1" />
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
             {mainNav.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass(item.href)}>
@@ -58,7 +58,7 @@ export function Header() {
           </nav>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
