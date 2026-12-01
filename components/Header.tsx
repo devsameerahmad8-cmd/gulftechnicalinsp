@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { aboutLinks, company, mainNav, serviceLinks, whatsAppHref } from "@/lib/site";
+import { aboutLinks, company, mainNav, serviceLinks, verificationNav, whatsAppHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -50,22 +50,23 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
           <Logo priority className="min-w-0 flex-1" />
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
-            {mainNav.map((item) =>
-              item.href === "/verification" ? (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="inline-flex items-center rounded-lg bg-navy px-4 py-2 text-[13px] font-bold tracking-wide whitespace-nowrap text-white transition hover:bg-navy-deep"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <Link key={item.href} href={item.href} className={linkClass(item.href)}>
-                  {item.label}
-                </Link>
-              ),
-            )}
+            {mainNav.map((item) => (
+              <Link key={item.href} href={item.href} className={linkClass(item.href)}>
+                {item.label}
+              </Link>
+            ))}
           </nav>
+          {/* Verification: standalone button at the far right side of the header, separate from the menu links. */}
+          <div className="ml-auto hidden items-center gap-3 xl:flex">
+            <span className="h-6 w-px bg-navy/15" aria-hidden="true" />
+            <Link
+              href={verificationNav.href}
+              className="inline-flex items-center gap-2 rounded-lg bg-amber px-5 py-2.5 text-[13px] font-bold tracking-wide whitespace-nowrap text-navy-deep shadow-md shadow-amber/30 transition hover:bg-[#f0a048]"
+            >
+              <Icon name="shield" className="h-4 w-4 shrink-0" />
+              {verificationNav.label}
+            </Link>
+          </div>
           <button
             type="button"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
@@ -83,27 +84,26 @@ export function Header() {
             aria-label="Mobile"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-2">
-              {mainNav.map((item) =>
-                item.href === "/verification" ? (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="mt-1 inline-flex items-center justify-center rounded-lg bg-navy px-4 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="rounded-lg px-3 py-3 text-sm font-semibold text-navy hover:bg-sky-soft"
-                  >
-                    {item.label}
-                  </Link>
-                ),
-              )}
+              {/* Verification: clear standalone button at the top of the mobile menu, not buried among links. */}
+              <Link
+                href={verificationNav.href}
+                onClick={closeMenu}
+                className="mb-2 inline-flex items-center justify-center gap-2 rounded-lg bg-amber px-4 py-3 text-sm font-bold text-navy-deep shadow-md shadow-amber/30 transition hover:bg-[#f0a048]"
+              >
+                <Icon name="shield" className="h-4 w-4 shrink-0" />
+                {verificationNav.label}
+              </Link>
+              <span className="mb-2 h-px bg-navy/10" aria-hidden="true" />
+              {mainNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="rounded-lg px-3 py-3 text-sm font-semibold text-navy hover:bg-sky-soft"
+                >
+                  {item.label}
+                </Link>
+              ))}
               <p className="mt-4 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">About</p>
               {aboutLinks.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">
