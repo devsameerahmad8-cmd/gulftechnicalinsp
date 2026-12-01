@@ -106,37 +106,49 @@ export default function HomePage() {
 
       {/*
         Layout idea only (text left, arched photo right): Who We Are before Services.
-        Wording mirrors /about (“Who we are” + company overview). Figures match homepage stats.
-        Photo is GTI’s own /images/inspection.jpg — do not use third-party copy or images.
+        GTI wording and branding only — do not use third-party company names, copy, or photos.
       */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Who we are</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-              Heavy equipment, lifting gear, and the people who use them.
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-8 font-medium text-muted">
-              We inspect plant and lifting equipment, issue training records, and give technical advice.
-              The practice covers inspection and training for equipment and for the crews who run it —
-              across {stats[0].value} completed projects, {stats[1].value} offices in the Kingdom, and{" "}
-              {stats[2].value} years of experience.
-            </p>
-            <Link
-              href="/about"
-              className="mt-8 inline-flex rounded-lg bg-navy px-6 py-3.5 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-navy-deep"
-            >
-              Read more
-            </Link>
-          </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden shadow-xl sm:max-w-lg [border-radius:50%_50%_1.25rem_1.25rem/26%_26%_1.25rem_1.25rem]">
-            <Image
-              src="/images/inspection.jpg"
-              alt="Gloved hands checking a crane hook"
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 28rem, 90vw"
-            />
+      <section className="relative overflow-hidden border-y border-sky/20 bg-gradient-to-br from-sky-soft via-white to-amber-soft/40">
+        <div
+          className="pointer-events-none absolute -left-16 top-10 h-56 w-56 rounded-full bg-sky/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-10 bottom-0 h-48 w-48 rounded-full bg-amber/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Who we are</p>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
+                Industry leader in{" "}
+                <span className="text-sky">inspection, testing, calibration, certification &amp; training</span>{" "}
+                services
+              </h2>
+              <div className="mt-4 h-1.5 w-20 rounded-full bg-gradient-to-r from-amber via-sky to-navy" aria-hidden="true" />
+              <p className="mt-5 max-w-xl text-base leading-8 font-medium text-navy/80">
+                Gulf Technical Inspection is a quality service provider offering third-party inspection,
+                testing, calibration, and management-systems auditing, plus certifications and training,
+                for government, semi-government, and private-sector clients — with quality control and
+                quality assurance aligned to international standards.
+              </p>
+              <Link
+                href="/about"
+                className="mt-8 inline-flex rounded-lg bg-navy px-7 py-3.5 text-sm font-bold tracking-[0.14em] text-white uppercase shadow-md shadow-navy/20 transition hover:bg-sky"
+              >
+                Read more
+              </Link>
+            </div>
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden shadow-xl ring-4 ring-sky/25 sm:max-w-lg [border-radius:50%_50%_1.25rem_1.25rem/26%_26%_1.25rem_1.25rem]">
+              <Image
+                src="/images/inspection.jpg"
+                alt="Gloved hands checking a crane hook"
+                fill
+                className="object-cover"
+                sizes="(min-width: 1024px) 28rem, 90vw"
+              />
+            </div>
           </div>
         </div>
       </section>
