@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icons";
 
 export const company = {
   name: "Gulf Technical Inspection",
-  short: "Gulf",
+  short: "GTI",
   tagline: "Inspection & Training",
   email: "info@gulftechnicalinspection.com",
   phones: ["+966 50 962 4697"],
@@ -12,11 +12,23 @@ export const company = {
     "We inspect lifting equipment and industrial plant, train the crews who use them, and advise teams who need a clear technical opinion. Surveyors are based across Saudi Arabia and write reports people can act on the same day.",
 };
 
+export const mainNav = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/services/iso", label: "ISO Certification" },
+  { href: "/services/calibration", label: "Calibration" },
+  { href: "/verification", label: "Certificates" },
+  { href: "/contact#complaints", label: "Complaints" },
+  { href: "/contact", label: "Contact Us" },
+];
+
 export const overviewLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact Us" },
-  { href: "/verification", label: "Verification" },
+  { href: "/verification", label: "Certificates" },
+  { href: "/contact#complaints", label: "Complaints" },
 ];
 
 export const aboutLinks = [

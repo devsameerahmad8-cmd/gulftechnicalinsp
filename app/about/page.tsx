@@ -55,37 +55,37 @@ export default function AboutPage() {
   return (
     <>
       <PageHero title="About Us" kicker="The practice" image="/images/training.jpg" imageAlt="The team reviewing a drawing" />
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-4 md:grid-cols-3">
           {pillars.map((item) => (
-            <article key={item.title} className="glass rounded-[1.5rem] p-6">
-              <h2 className="text-2xl font-extralight text-ink">{item.title}</h2>
-              <p className="mt-3 text-sm leading-7 font-light text-muted">{item.copy}</p>
+            <article key={item.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+              <h2 className="text-2xl font-bold text-navy">{item.title}</h2>
+              <p className="mt-3 text-sm leading-7 font-medium text-muted">{item.copy}</p>
             </article>
           ))}
         </div>
 
         <div className="mt-8 grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="glass rounded-[2rem] p-8 sm:p-10">
-            <p className="text-[11px] font-light tracking-[0.28em] text-[#6d8794] uppercase">Company overview</p>
-            <h2 className="mt-3 text-3xl font-extralight text-ink">Heavy equipment, lifting gear, and the people who use them.</h2>
-            <p className="mt-4 text-sm leading-7 font-light text-muted">
+          <div className="rounded-2xl border border-navy/10 bg-sky-soft p-8 sm:p-10">
+            <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Company overview</p>
+            <h2 className="mt-3 text-3xl font-bold text-navy">Heavy equipment, lifting gear, and the people who use them.</h2>
+            <p className="mt-4 text-base leading-8 font-medium text-muted">
               The practice covers inspection and training for equipment and for the crews who run it. Performance, dependability, and safety are the three questions on every visit.
             </p>
           </div>
-          <div className="relative min-h-[280px] overflow-hidden rounded-[2rem]">
+          <div className="relative min-h-[280px] overflow-hidden rounded-2xl shadow-lg">
             <Image src="/images/hero-yard.jpg" alt="A surveyor on an equipment yard" fill className="object-cover" sizes="40vw" />
           </div>
         </div>
 
         <div className="mt-12">
-          <h2 className="text-3xl font-extralight text-ink">Core values</h2>
+          <h2 className="text-3xl font-bold text-navy">Core values</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {values.map((value) => (
-              <article key={value.title} className="glass rounded-[1.5rem] p-6">
+              <article key={value.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
                 <IconBadge name={value.icon} />
-                <h3 className="mt-4 text-xl font-light text-ink">{value.title}</h3>
-                <p className="mt-2 text-sm leading-7 font-light text-muted">{value.copy}</p>
+                <h3 className="mt-4 text-xl font-bold text-navy">{value.title}</h3>
+                <p className="mt-2 text-sm leading-7 font-medium text-muted">{value.copy}</p>
               </article>
             ))}
           </div>

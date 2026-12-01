@@ -1,24 +1,25 @@
 import Link from "next/link";
-import { company, overviewLinks, serviceLinks, telHref } from "@/lib/site";
+import { company, mainNav, overviewLinks, serviceLinks, telHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
-import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
-    <footer className="mt-16 w-full border-t border-white/70 bg-white/55 backdrop-blur-xl">
-      <div className="w-full px-4 py-10 sm:px-8 sm:py-12 lg:px-16">
-        <div className="grid w-full gap-8 sm:grid-cols-2 xl:grid-cols-4">
+    <footer className="mt-16 w-full border-t border-navy/10 bg-navy text-white">
+      <div className="w-full px-4 py-12 sm:px-8 sm:py-14 lg:px-16">
+        <div className="grid w-full gap-10 sm:grid-cols-2 xl:grid-cols-4">
           <div>
-            <Logo />
-            <p className="mt-5 max-w-sm text-sm leading-7 font-light text-muted">{company.summary}</p>
+            <div className="rounded-xl bg-white/95 p-3 inline-block">
+              <Logo />
+            </div>
+            <p className="mt-5 max-w-sm text-sm leading-7 font-medium text-white/80">{company.summary}</p>
           </div>
           <div>
-            <h2 className="text-sm font-light tracking-[0.22em] text-ink uppercase">Overview</h2>
+            <h2 className="text-sm font-bold tracking-[0.18em] text-sky uppercase">Overview</h2>
             <ul className="mt-4 space-y-2">
               {overviewLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm font-light text-muted transition hover:text-sea">
+                  <Link href={item.href} className="text-sm font-medium text-white/80 transition hover:text-sky">
                     {item.label}
                   </Link>
                 </li>
@@ -26,11 +27,11 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-light tracking-[0.22em] text-ink uppercase">Services</h2>
+            <h2 className="text-sm font-bold tracking-[0.18em] text-sky uppercase">Services</h2>
             <ul className="mt-4 space-y-2">
               {serviceLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm font-light text-muted transition hover:text-sea">
+                  <Link href={item.href} className="text-sm font-medium text-white/80 transition hover:text-sky">
                     {item.label}
                   </Link>
                 </li>
@@ -38,10 +39,10 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-light tracking-[0.22em] text-ink uppercase">Contacts</h2>
-            <ul className="mt-4 space-y-3 text-sm font-light text-muted">
+            <h2 className="text-sm font-bold tracking-[0.18em] text-sky uppercase">Contacts</h2>
+            <ul className="mt-4 space-y-3 text-sm font-medium text-white/80">
               <li className="flex gap-3">
-                <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-sea" />
+                <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-sky" />
                 <span>
                   {company.offices}
                   <span className="mt-1 block">{company.country}</span>
@@ -49,35 +50,54 @@ export function Footer() {
               </li>
               {company.phones.map((phone) => (
                 <li key={phone}>
-                  <a href={telHref(phone)} className="inline-flex items-center gap-3 transition hover:text-sea">
-                    <Icon name="phone" className="h-4 w-4 shrink-0 text-sea" />
+                  <a href={telHref(phone)} className="inline-flex items-center gap-3 transition hover:text-sky">
+                    <Icon name="phone" className="h-4 w-4 shrink-0 text-sky" />
                     {phone}
                   </a>
                 </li>
               ))}
               <li>
-                <a href={`mailto:${company.email}`} className="inline-flex max-w-full items-center gap-3 break-all transition hover:text-sea">
-                  <Icon name="mail" className="h-4 w-4 shrink-0 text-sea" />
+                <a href={`mailto:${company.email}`} className="inline-flex max-w-full items-center gap-3 break-all transition hover:text-sky">
+                  <Icon name="mail" className="h-4 w-4 shrink-0 text-sky" />
                   {company.email}
                 </a>
               </li>
             </ul>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {mainNav
+                .filter((item) => item.href !== "/")
+                .slice(0, 4)
+                .map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white/85 transition hover:border-sky hover:text-sky"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+            </div>
           </div>
         </div>
-        <div className="mt-10 flex flex-col items-start gap-6 border-t border-white/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <SocialLinks />
+        <div className="mt-10 flex flex-col items-start gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {["ISO 9001", "ISO 14001", "ISO 45001"].map((mark) => (
               <span
                 key={mark}
-                className="rounded-full border border-white/80 bg-white/40 px-3 py-1 text-[11px] font-light tracking-[0.18em] text-sea uppercase"
+                className="rounded-md border border-sky/40 bg-sky/10 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-sky uppercase"
               >
                 {mark}
               </span>
             ))}
           </div>
+          <Link
+            href="/contact"
+            className="rounded-lg bg-amber px-5 py-2.5 text-sm font-bold text-navy-deep transition hover:bg-[#f0a048]"
+          >
+            Contact us
+          </Link>
         </div>
-        <p className="mt-6 text-center text-xs font-light tracking-wide text-[#7d93a0]">
+        <p className="mt-6 text-center text-xs font-medium tracking-wide text-white/55">
           Copyright © 2026 Gulf Technical Inspection. All rights reserved.
         </p>
       </div>

@@ -63,12 +63,12 @@ const records: Record<
 };
 
 const fieldClass =
-  "w-full rounded-2xl border border-white/80 bg-white/60 px-4 py-3.5 text-sm font-light text-ink outline-none placeholder:text-[#8aa0ab] focus:border-sea/40";
+  "w-full rounded-xl border border-navy/15 bg-mist px-4 py-3.5 text-sm font-medium text-navy outline-none placeholder:text-[#8aa0ab] focus:border-sky focus:bg-white";
 
 function Label({ icon, children }: { icon: IconName; children: string }) {
   return (
-    <span className="mb-2 flex items-center gap-2 text-sm font-light text-ink">
-      <Icon name={icon} className="h-4 w-4 text-sea" />
+    <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+      <Icon name={icon} className="h-4 w-4 text-sky" />
       {children}
     </span>
   );
@@ -98,14 +98,14 @@ export function CertificateVerifyForm() {
   }
 
   return (
-    <div className="glass rounded-[1.5rem] p-6 sm:p-8">
-      <h3 className="text-2xl font-extralight tracking-tight text-ink">Certificate verification</h3>
-      <p className="mt-2 text-sm leading-7 font-light text-muted">
+    <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
+      <h3 className="text-2xl font-bold tracking-tight text-navy">Certificate verification</h3>
+      <p className="mt-2 text-sm leading-7 font-medium text-muted">
         Choose the certificate type, then enter the number printed on the card and the sticker.
       </p>
       <form onSubmit={onSubmit} className="mt-6 space-y-6">
         <fieldset>
-          <legend className="text-sm font-light text-ink">Certificate type</legend>
+          <legend className="text-sm font-semibold text-navy">Certificate type</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {types.map((type) => {
               const selected = kind === type.id;
@@ -118,10 +118,10 @@ export function CertificateVerifyForm() {
                     setKind(type.id);
                     setResult("idle");
                   }}
-                  className={`rounded-xl border px-4 py-2.5 text-sm font-light transition ${
+                  className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
                     selected
-                      ? "border-sea bg-white text-sea shadow-sm"
-                      : "border-[#c5d5dc] bg-white/80 text-[#3d5562] hover:border-sea/40 hover:text-sea"
+                      ? "border-sky bg-sky-soft text-navy shadow-sm"
+                      : "border-navy/15 bg-mist text-navy/80 hover:border-sky/40 hover:text-navy"
                   }`}
                 >
                   {type.label}
@@ -153,52 +153,52 @@ export function CertificateVerifyForm() {
         </div>
         <button
           type="submit"
-          className="rounded-2xl bg-sea px-6 py-3 text-sm font-light text-white transition hover:bg-[#245862]"
+          className="rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
         >
           Verify
         </button>
       </form>
-      <p className="mt-4 text-xs font-light text-[#7d93a0]">
+      <p className="mt-4 text-xs font-medium text-muted">
         This desk is a demonstration. For {types.find((type) => type.id === kind)?.label}, try {sample.card} and sticker{" "}
         {sample.sticker}.
       </p>
       {result === "found" ? (
-        <dl className="mt-6 grid gap-4 rounded-[1.5rem] border border-white/80 bg-white/50 p-6 sm:grid-cols-2">
+        <dl className="mt-6 grid gap-4 rounded-2xl border border-sky/20 bg-sky-soft p-6 sm:grid-cols-2">
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Certificate</dt>
-            <dd className="mt-1 font-light text-ink">{sample.card}</dd>
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Certificate</dt>
+            <dd className="mt-1 font-semibold text-navy">{sample.card}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Status</dt>
-            <dd className="mt-1 font-light text-sea">{sample.status}</dd>
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Status</dt>
+            <dd className="mt-1 font-semibold text-amber">{sample.status}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Sticker</dt>
-            <dd className="mt-1 font-light text-ink">{sample.sticker}</dd>
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Sticker</dt>
+            <dd className="mt-1 font-semibold text-navy">{sample.sticker}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Holder</dt>
-            <dd className="mt-1 font-light text-ink">{sample.holder}</dd>
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Holder</dt>
+            <dd className="mt-1 font-semibold text-navy">{sample.holder}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Scope</dt>
-            <dd className="mt-1 font-light text-ink">{sample.scope}</dd>
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Scope</dt>
+            <dd className="mt-1 font-semibold text-navy">{sample.scope}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-light tracking-[0.22em] text-[#7d93a0] uppercase">Issued</dt>
-            <dd className="mt-1 font-light text-ink">
+            <dt className="text-[11px] font-bold tracking-[0.22em] text-sky uppercase">Issued</dt>
+            <dd className="mt-1 font-semibold text-navy">
               {sample.issued}, {sample.office}
             </dd>
           </div>
         </dl>
       ) : null}
       {result === "sticker" ? (
-        <p className="mt-6 rounded-[1.5rem] border border-white/80 bg-white/45 px-5 py-4 text-sm font-light text-muted">
+        <p className="mt-6 rounded-2xl border border-amber/30 bg-amber-soft px-5 py-4 text-sm font-medium text-muted">
           The card number is on file, and the sticker number does not match it.
         </p>
       ) : null}
       {result === "missing" ? (
-        <p className="mt-6 rounded-[1.5rem] border border-white/80 bg-white/45 px-5 py-4 text-sm font-light text-muted">
+        <p className="mt-6 rounded-2xl border border-navy/10 bg-mist px-5 py-4 text-sm font-medium text-muted">
           No record matches that number for this certificate type. Check the characters and try again.
         </p>
       ) : null}
