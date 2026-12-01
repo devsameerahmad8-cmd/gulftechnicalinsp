@@ -42,7 +42,9 @@ export function ServiceCard({
         <IconBadge name={icon} />
         <Title className="mt-5 text-2xl font-bold text-navy">{label}</Title>
         <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{copy}</p>
-        <span className="mt-6 text-sm font-bold text-sky">{action} →</span>
+        <span className="mt-6 inline-flex w-fit rounded-lg bg-navy px-5 py-2.5 text-sm font-bold tracking-wide text-white transition group-hover:bg-navy-deep">
+          {action}
+        </span>
       </div>
     </Link>
   );
