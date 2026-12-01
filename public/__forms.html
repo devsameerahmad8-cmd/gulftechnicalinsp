@@ -6,10 +6,9 @@
   </head>
   <body>
     <!--
-      Static form skeleton for Netlify deploy-time detection.
-      Submissions are posted here via AJAX from components/ContactForm.tsx.
-      After deploy: enable form detection, then add an email notification to
-      info@gulftechnicalinspection.com under Forms → Submission notifications.
+      Legacy Netlify deploy-time detection skeleton. No longer used:
+      ContactForm now posts to FormSubmit (works on Vercel and Netlify).
+      Kept only so a future Netlify deploy still detects the form.
     -->
     <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contact" />
