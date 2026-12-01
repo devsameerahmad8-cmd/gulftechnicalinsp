@@ -21,12 +21,44 @@ function Field({
   );
 }
 
+function encodeForm(formData: FormData) {
+  const params = new URLSearchParams();
+  for (const [key, value] of formData.entries()) {
+    params.append(key, String(value));
+  }
+  return params.toString();
+}
+
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
+    setError(false);
+    setSubmitting(true);
+
+    try {
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encodeForm(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      setSent(true);
+      form.reset();
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (sent) {
@@ -38,7 +70,10 @@ export function ContactForm() {
         </p>
         <button
           type="button"
-          onClick={() => setSent(false)}
+          onClick={() => {
+            setSent(false);
+            setError(false);
+          }}
           className="mt-6 text-sm font-bold text-sky underline decoration-amber underline-offset-4"
         >
           Send another note
@@ -48,7 +83,14 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form name="contact" method="POST" onSubmit={onSubmit} className="space-y-4">
+      <input type="hidden" name="form-name" value="contact" />
+      <p className="hidden" aria-hidden="true">
+        <label>
+          Don’t fill this out if you’re human:
+          <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <Field icon="user">
         <span className="sr-only">Name</span>
         <input name="name" required placeholder="Name *" className={fieldClass} />
@@ -76,9 +118,15 @@ export function ContactForm() {
         <input type="checkbox" required className="h-4 w-4 accent-[#0b2a4a]" />
         I am not a robot
       </label>
+      {error ? (
+        <p className="text-sm font-medium text-[#b42318]" role="alert">
+          Could not send the message. Please try again or call the duty desk.
+        </p>
+      ) : null}
       <button
         type="submit"
-        className="rounded-lg bg-navy px-6 py-3 text-sm font-bold tracking-wide text-white transition hover:bg-navy-deep"
+        disabled={submitting}
+        className="rounded-lg bg-navy px-6 py-3 text-sm font-bold tracking-wide text-white transition hover:bg-navy-deep disabled:cursor-wait disabled:opacity-80"
       >
         Send Message
       </button>

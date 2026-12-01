@@ -33,16 +33,18 @@ export function ServiceCard({
           src={image}
           alt={alt}
           fill
-          className="object-cover transition duration-700 group-hover:scale-[1.04]"
+          className="object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08] transition duration-700 group-hover:scale-[1.04]"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/12 to-transparent" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <IconBadge name={icon} />
         <Title className="mt-5 text-2xl font-bold text-navy">{label}</Title>
         <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{copy}</p>
-        <span className="mt-6 text-sm font-bold text-sky">{action} →</span>
+        <span className="mt-6 inline-flex w-fit rounded-lg bg-navy px-5 py-2.5 text-sm font-bold tracking-wide text-white transition group-hover:bg-navy-deep">
+          {action}
+        </span>
       </div>
     </Link>
   );

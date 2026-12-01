@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { ServiceAside } from "@/components/ServiceAside";
-import { company, telHref } from "@/lib/site";
+import { company, whatsAppHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Training Service",
@@ -72,7 +72,12 @@ export default function TrainingPage() {
           </ol>
           <p className="mt-8 text-base leading-8 font-medium text-muted">
             Pick a program for a certificate, a site rule, or a crew that needs the same method. Call{" "}
-            <a href={telHref(company.phones[0])} className="font-bold text-sky">
+            <a
+              href={whatsAppHref(company.phones[0])}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-sky"
+            >
               {company.phones[0]}
             </a>{" "}
             for the next dates.

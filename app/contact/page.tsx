@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
-import { company, telHref } from "@/lib/site";
+import { company, whatsAppHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -20,7 +20,12 @@ export default function ContactPage() {
       />
       <p className="mx-auto max-w-3xl px-4 py-10 text-center text-base leading-8 font-medium text-navy sm:px-6 sm:py-12 sm:text-lg">
         Need a surveyor on site today? Call the duty desk at{" "}
-        <a href={telHref(company.phones[0])} className="font-bold text-sky">
+        <a
+          href={whatsAppHref(company.phones[0])}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-sky"
+        >
           {company.phones[0]}
         </a>{" "}
         and we will connect you with the nearest office.
@@ -65,8 +70,13 @@ export default function ContactPage() {
           <ul className="mt-4 space-y-2">
             {company.phones.map((phone) => (
               <li key={phone}>
-                <a href={telHref(phone)} className="inline-flex items-center gap-2 text-sm font-semibold text-navy transition hover:text-sky">
-                  <Icon name="phone" className="h-4 w-4 text-sky" />
+                <a
+                  href={whatsAppHref(phone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-navy transition hover:text-sky"
+                >
+                  <Icon name="whatsapp" className="h-4 w-4 text-sky" />
                   {phone}
                 </a>
               </li>
@@ -94,7 +104,12 @@ export default function ContactPage() {
             </p>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
               Call{" "}
-              <a href={telHref(company.phones[0])} className="font-bold text-sky">
+              <a
+                href={whatsAppHref(company.phones[0])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-sky"
+              >
                 {company.phones[0]}
               </a>{" "}
               or email{" "}

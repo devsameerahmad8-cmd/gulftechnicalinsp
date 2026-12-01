@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { aboutLinks, company, mainNav, serviceLinks, telHref } from "@/lib/site";
+import { aboutLinks, company, mainNav, serviceLinks, whatsAppHref } from "@/lib/site";
 import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -27,8 +27,13 @@ export function Header() {
     <header className="sticky top-0 z-40">
       <div className="bg-navy text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 text-sm sm:px-6">
-          <a href={telHref(company.phones[0])} className="inline-flex items-center gap-2 font-medium text-white/95 transition hover:text-sky">
-            <Icon name="phone" className="h-3.5 w-3.5 text-sky" />
+          <a
+            href={whatsAppHref(company.phones[0])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-white/95 transition hover:text-sky"
+          >
+            <Icon name="whatsapp" className="h-3.5 w-3.5 text-sky" />
             {company.phones[0]}
           </a>
           <a
@@ -43,7 +48,7 @@ export function Header() {
 
       <div className="border-b border-navy/10 bg-white/95 shadow-[0_8px_30px_rgba(11,42,74,0.06)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
-          <Logo />
+          <Logo priority className="min-w-0 flex-1" />
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
             {mainNav.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass(item.href)}>
@@ -51,28 +56,23 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/verification"
-              className="hidden rounded-lg bg-sky px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#2f96c4] sm:inline-flex"
-            >
-              Verify a Certificate
-            </Link>
-            <button
-              type="button"
-              className="grid h-10 w-10 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
-              aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <span className="text-lg leading-none">{open ? "×" : "☰"}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-navy/15 bg-sky-soft text-navy transition hover:bg-white xl:hidden"
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="text-lg leading-none">{open ? "×" : "☰"}</span>
+          </button>
         </div>
 
         {open ? (
-          <nav className="menu-panel border-t border-navy/10 bg-white px-4 py-4 sm:px-6 xl:hidden" aria-label="Mobile">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <nav
+            className="menu-panel max-h-[calc(100dvh-9.5rem)] overflow-y-auto overscroll-contain border-t border-navy/10 bg-white px-4 py-4 sm:px-6 xl:hidden"
+            aria-label="Mobile"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1 pb-2">
               {mainNav.map((item) => (
                 <Link
                   key={item.href}
@@ -83,13 +83,6 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/verification"
-                onClick={closeMenu}
-                className="mt-2 rounded-lg bg-sky px-3 py-3 text-center text-sm font-bold text-white"
-              >
-                Verify a Certificate
-              </Link>
               <p className="mt-4 px-3 text-[11px] font-bold tracking-[0.22em] text-muted uppercase">About</p>
               {aboutLinks.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-medium text-navy/80 hover:bg-sky-soft">

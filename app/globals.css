@@ -150,10 +150,19 @@ li.glass:hover,
 
 .hero-copy {
   animation: hero-fade 0.9s ease both;
+  /* White hero text must stay readable over bright video frames
+     (pale sky and sand in the inspection video, welding arc flash),
+     so every hero line carries a dark shadow as well as the overlay. */
+  text-shadow:
+    0 2px 14px rgb(2 12 28 / 0.75),
+    0 1px 3px rgb(2 12 28 / 0.9);
 }
 
 .hero-copy-delay {
   animation: hero-fade 1s ease 0.12s both;
+  text-shadow:
+    0 2px 14px rgb(2 12 28 / 0.75),
+    0 1px 3px rgb(2 12 28 / 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {

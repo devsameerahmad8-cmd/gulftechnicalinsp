@@ -7,7 +7,7 @@ const types = [
   { id: "equipment", label: "Equipment Certification" },
   { id: "operator", label: "Operator Certification" },
   { id: "training", label: "Training Certification" },
-  { id: "ndt", label: "NDT and TUV certificate Verification" },
+  { id: "ndt", label: "NDT and GTI certificate Verification" },
 ] as const;
 
 type Kind = (typeof types)[number]["id"];
@@ -55,7 +55,7 @@ const records: Record<
     card: "GTI-NDT-312",
     sticker: "ST-4410",
     holder: "Sample Fabrication",
-    scope: "NDT and TUV certificate review",
+    scope: "NDT and GTI certificate review",
     issued: "2 March 2026",
     office: "Dammam",
     status: "Valid",
