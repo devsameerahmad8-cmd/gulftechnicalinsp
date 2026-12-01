@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
 import { ServiceCard } from "@/components/ServiceCard";
-import { company, serviceLinks, whatsAppHref } from "@/lib/site";
+import { company, serviceLinks, telHref, whatsAppHref } from "@/lib/site";
 
 const steps: { title: string; copy: string; icon: IconName }[] = [
   { title: "Call the desk", copy: "Tell us the site, the equipment, and the date you need someone there.", icon: "phone" },
@@ -100,13 +100,11 @@ export default function HomePage() {
               </Link>
             </div>
             <a
-              href={whatsAppHref(company.phones[0])}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-copy-delay mt-8 hidden max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1ebe57] sm:px-5 lg:inline-flex"
+              href={telHref(company.phones[0])}
+              className="hero-copy-delay mt-8 hidden max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-navy px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-navy-deep sm:px-5 lg:inline-flex"
             >
-              <Icon name="whatsapp" className="h-4 w-4 shrink-0" />
-              <span>WhatsApp</span>
+              <Icon name="phone" className="h-4 w-4 shrink-0" />
+              <span>Call</span>
               <span className="whitespace-nowrap">{company.phones[0]}</span>
             </a>
             <div className="hero-copy-delay mt-10 grid max-w-xl grid-cols-3 gap-3 sm:gap-5">

@@ -99,3 +99,9 @@ export function whatsAppHref(phone: string = company.phones[0]) {
   const digits = phone.replace(/\D/g, "");
   return `https://wa.me/${digits}`;
 }
+
+/** Phone call link for a displayed phone number (tel:). */
+export function telHref(phone: string = company.phones[0]) {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:+${digits}`;
+}
