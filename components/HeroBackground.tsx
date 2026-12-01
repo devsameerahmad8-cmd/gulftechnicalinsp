@@ -26,13 +26,6 @@ export function HeroBackground() {
   const [videoFailed, setVideoFailed] = useState(false);
   const failedRef = useRef(new Set<number>());
 
-  // Restart from the first video on every visit.
-  useEffect(() => {
-    setIndex(0);
-    failedRef.current = new Set();
-    setVideoFailed(false);
-  }, []);
-
   // (Re)start playback whenever the active video changes.
   useEffect(() => {
     const video = videoRef.current;
