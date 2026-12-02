@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 const points = [
   {
     title: "Instruments",
-    copy: "Torque wrenches, pressure gauges, load cells, and the measuring tools a workshop uses to decide if a part is still in tolerance.",
+    copy: "Torque wrenches, pressure gauges, load cells, and the measuring tools a workshop uses to decide whether a part is still in tolerance.",
   },
   {
     title: "The reading",
@@ -16,11 +16,11 @@ const points = [
   },
   {
     title: "The interval",
-    copy: "We mark the next due date on the certificate and on the instrument tag, so a tool is not still in the box after it has gone out of date.",
+    copy: "We mark the next due date on the certificate and on the instrument tag, so a tool is not still in use after its calibration has expired.",
   },
   {
     title: "Where it happens",
-    copy: "Small tools can come to the office. Fixed gauges and load equipment are calibrated on site, so the machine does not have to travel.",
+    copy: "Small tools can be brought to the office. Fixed gauges and load equipment are calibrated on site, so the machine does not have to travel.",
   },
 ];
 

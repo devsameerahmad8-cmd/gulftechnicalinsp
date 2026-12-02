@@ -28,11 +28,9 @@ export default function ClientsPage() {
         </div>
         <ClientCarousel />
         <div className="mx-auto mt-10 max-w-3xl space-y-4 text-base leading-8 font-medium text-muted">
-          <p>We work with engineering and contracting teams based in Saudi Arabia.</p>
           <p>
-            Those organisations run plants, ports, and builds. The surveys and courses we deliver sit inside their own safety and maintenance plans.
+            We work with engineering and contracting teams across Saudi Arabia, supporting organisations that operate plants, ports, and buildings. Our inspections and training complement each client&apos;s safety and maintenance plans. We build long-term working relationships by delivering consistent, reliable reports at every site.
           </p>
-          <p>The list grows when a new site asks for the same standard of report. We would rather keep a few long relationships than collect names.</p>
         </div>
       </section>
     </>

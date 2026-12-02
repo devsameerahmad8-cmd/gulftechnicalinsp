@@ -13,7 +13,7 @@ const courses = [
   "IADC drilling programs",
   "OSHA-aligned safety programs",
   "IOSH-style health and safety programs",
-  "Medic first aid",
+  "Medic First Aid",
   "Operator training and certification",
   "Rigger and scaffolding training",
   "Fire warden training",
@@ -27,9 +27,9 @@ const courses = [
   "Hazard communication awareness",
   "Hazardous waste operations awareness",
   "Project management",
-  "HACCP, level 1 to level 4",
-  "Food safety, level 1 to level 4",
-  "Health and safety, level 1 to level 4",
+  "HACCP, Levels 1 to 4",
+  "Food Safety, Levels 1 to 4",
+  "Health and Safety, Levels 1 to 4",
   "Fire safety courses",
   "First aid, CPR, and AED",
   "Auditing and inspections",
@@ -37,9 +37,9 @@ const courses = [
   "Customer service",
   "Risk assessment",
   "COSHH, manual handling, and work at height",
-  "ISO 9001 lead auditor",
-  "ISO 14001 lead auditor",
-  "ISO 45001 lead auditor",
+  "ISO 9001 Lead Auditor",
+  "ISO 14001 Lead Auditor",
+  "ISO 45001 Lead Auditor",
 ];
 
 export default function TrainingPage() {
@@ -58,7 +58,7 @@ export default function TrainingPage() {
               sizes="(min-width: 1024px) 60vw, 100vw"
             />
           </div>
-          <h2 className="text-3xl font-bold text-navy">Gulf training services</h2>
+          <h2 className="text-3xl font-bold text-navy">Training services</h2>
           <p className="mt-4 text-base leading-8 font-medium text-muted">
             Courses are built for people who inspect, supervise, or operate equipment. Trainers work through practical exercises and short case studies, and each program ends with a record of what the group covered.
           </p>
@@ -71,7 +71,7 @@ export default function TrainingPage() {
             ))}
           </ol>
           <p className="mt-8 text-base leading-8 font-medium text-muted">
-            Pick a program for a certificate, a site rule, or a crew that needs the same method. Call{" "}
+            Choose a programme for a certificate, a site rule, or a crew that needs the same method. Call{" "}
             <a
               href={whatsAppHref(company.phones[0])}
               target="_blank"

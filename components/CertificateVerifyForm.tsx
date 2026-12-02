@@ -101,7 +101,7 @@ export function CertificateVerifyForm() {
     <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
       <h3 className="text-2xl font-bold tracking-tight text-navy">Certificate verification</h3>
       <p className="mt-2 text-sm leading-7 font-medium text-muted">
-        Choose the certificate type, then enter the number printed on the card and the sticker.
+        Choose the certificate type, then enter the number printed on the card and the sticker number.
       </p>
       <form onSubmit={onSubmit} className="mt-6 space-y-6">
         <fieldset>
@@ -159,7 +159,7 @@ export function CertificateVerifyForm() {
         </button>
       </form>
       <p className="mt-4 text-xs font-medium text-muted">
-        This desk is a demonstration. For {types.find((type) => type.id === kind)?.label}, try {sample.card} and sticker{" "}
+        This is a demonstration. For {types.find((type) => type.id === kind)?.label}, try {sample.card} and sticker{" "}
         {sample.sticker}.
       </p>
       {result === "found" ? (

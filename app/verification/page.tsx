@@ -19,11 +19,11 @@ const points = [
   },
   {
     title: "Whether it is still current",
-    copy: "We check the interval the specification or the issuer set. A certificate that has run past that date, or that covers a different scope, is reported as such.",
+    copy: "We check the validity period set by the specification or the issuer. A certificate that has run past that date, or that covers a different scope, is reported as such.",
   },
   {
     title: "What you receive",
-    copy: "A short note: accepted, accepted with a limit, or not accepted, with the reason. A certificate issued by this office can be looked up in the form on this page.",
+    copy: "A short note — accepted, accepted with a limit, or not accepted — with the reason. A certificate issued by this office can be checked using the form on this page.",
   },
 ];
 

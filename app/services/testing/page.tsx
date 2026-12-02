@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 const points = [
   {
     title: "Welds and parent metal",
-    copy: "Visual checks, dye penetrant, and hardness readings where the specification calls for them. The result is tied to the joint, not filed as a loose note.",
+    copy: "Visual checks, dye penetrant testing, and hardness readings where the specification calls for them. The result is tied to the joint, not filed as a loose note.",
   },
   {
     title: "Materials",
@@ -20,7 +20,7 @@ const points = [
   },
   {
     title: "The record",
-    copy: "You receive the method, the acceptance limit, and the result. A fail is written as plainly as a pass.",
+    copy: "You receive the method, the acceptance limit, and the result. A failure is written as plainly as a pass.",
   },
 ];
 
@@ -31,7 +31,7 @@ export default function TestingPage() {
       active="/services/testing"
       image="/images/testing.jpg"
       imageAlt="A surveyor checking a weld with dye penetrant"
-      lede="Testing is the measured part of a visit: welds, materials, and loads. It sits next to the inspection so the report has both what was seen and what was measured."
+      lede="Testing is the measured part of a visit: welds, materials, and loads. It runs alongside the inspection so the report has both what was seen and what was measured."
       points={points}
     />
   );
