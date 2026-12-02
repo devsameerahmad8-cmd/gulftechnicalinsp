@@ -46,12 +46,12 @@ const clientReviews: ClientReview[] = [
   },
   {
     quote:
-      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we meet industry standards. The insightful reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
+      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we met industry standards. The detailed reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
     name: "Zafar Iqbal",
   },
   {
     quote:
-      "Gulf Technical Inspection conducted a comprehensive audit of our processes, and the results were invaluable. Their auditors were thorough, meticulous, and provided clear recommendations for improvement. The audit not only ensured compliance with regulations but also identified areas for optimization. We are impressed with the professionalism and competence displayed by Gulf Technical Inspection during the auditing process.",
+      "Gulf Technical Inspection conducted a comprehensive audit of our processes, and the results were invaluable. Their auditors were thorough and meticulous, and they provided clear recommendations for improvement. The audit not only ensured compliance with regulations but also identified areas for optimization. We are impressed with the professionalism and competence displayed by Gulf Technical Inspection during the auditing process.",
     name: "Faheem Ahmad",
   },
 ];
@@ -83,7 +83,7 @@ export default function HomePage() {
               Precise inspection for sites across the Gulf.
             </h1>
             <p className="hero-copy-delay mt-6 max-w-xl text-lg leading-8 font-medium text-white/90">
-              {company.name} supports energy, marine, and industrial teams in Saudi Arabia with field surveys, practical training, and calm technical advice.
+              {company.name} supports energy, marine, and industrial teams in Saudi Arabia with field surveys, practical training, and clear technical advice.
             </p>
             <div className="hero-copy-delay mt-8 flex flex-wrap gap-3">
               <Link
@@ -216,7 +216,7 @@ export default function HomePage() {
               Gulf Technical Inspection surveys heavy equipment, lifting tools, and cranes for teams in Saudi Arabia. The work follows a quality system and the inspection method our clients already expect.
             </p>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
-              Surveyors have spent years on these machines. The point of the visit is equipment that runs safely and still meets the rule that applies to that site.
+              Surveyors have spent years on these machines. The point of the visit is to make sure equipment runs safely and still meets the rule that applies to that site.
             </p>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
               You can hand the file to a maintenance lead and know the photos, the limits, and the next action are in one place.

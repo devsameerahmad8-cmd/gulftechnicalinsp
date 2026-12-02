@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 const reasons = [
-  "Surveyors who know the rule that applies to the equipment in front of them, including SASO, ASME, LOLER, and PUWER where the specification asks for them.",
-  "A planning desk that covers Dammam, Riyadh, Jeddah, and Jubail, so a visit can be set without a long chain of calls.",
+  "Surveyors who know the rule that applies to the equipment in front of them, including SASO, ASME, LOLER, and PUWER where the specification requires them.",
+  "A planning desk that covers Dammam, Riyadh, Jeddah, and Jubail, so a visit can be arranged without a long chain of calls.",
   "A written report, and a record that can be checked later on the verification page.",
   "A mobile-plant team for equipment that is on hire and moves from one site to the next.",
 ];
@@ -47,13 +47,13 @@ export default function InspectionPage() {
 
           <div className="space-y-4 text-base leading-8 font-medium text-muted">
             <p>
-              Surveyors work across Saudi Arabia. The findings are written against the standard named in the scope, so a maintenance lead can act without translating a pile of jargon.
+              Surveyors work across Saudi Arabia. The findings are recorded against the standard named in the scope, so a maintenance lead can act without having to wade through a pile of jargon.
             </p>
             <p>
-              The same desk also handles the electrical side of a site: fixed wiring and the portable equipment people plug in. Clients in oil and gas, construction, marine, manufacturing, healthcare, and logistics use the same visit pattern.
+              The same desk also handles the electrical side of a site: fixed wiring and the portable equipment people plug in. Clients in oil and gas, construction, marine, manufacturing, healthcare, and logistics follow the same visit pattern.
             </p>
             <p>
-              The inspection is independent of the company that owns or hires the machine. The surveyor is there to look, test, and write down what was found.
+              The inspection is independent of the company that owns or hires the machine. The inspector is there to look, test, and write down what was found.
             </p>
             <p className="font-semibold text-navy">The work covers these disciplines:</p>
           </div>
@@ -78,7 +78,7 @@ export default function InspectionPage() {
           </div>
 
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-navy">Why us?</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-navy">Why choose us?</h2>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
               What a lifting-equipment client can expect from Gulf Technical Inspection:
             </p>

@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 const points = [
   {
     title: "Who it is for",
-    copy: "Inspectors, riggers, welders, scaffolders, and supervisors who need a record in their own name, not only a company certificate on the wall.",
+    copy: "For inspectors, riggers, welders, scaffolders, and supervisors who need a record in their own name, not only a company certificate on the wall.",
   },
   {
     title: "How it is judged",
-    copy: "A written paper and a practical task on the equipment the person actually uses. The assessor watches the work, not a slide deck.",
+    copy: "You sit a written paper and complete a practical task on the equipment you actually use. The assessor watches the work, not a slide deck.",
   },
   {
     title: "What you receive",
@@ -31,7 +31,7 @@ export default function CertificationPage() {
       active="/services/certification"
       image="/images/certification.jpg"
       imageAlt="An assessor watching a rigger work beside a crane hook"
-      lede="Personal certification is a named record of competence. It sits with the individual, so a new contract or a new site can see what that person is cleared to do."
+      lede="Personal certification is a named record of competence. It stays with the individual, so a new contract or a new site can see what that person is cleared to do."
       points={points}
     />
   );

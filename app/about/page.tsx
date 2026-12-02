@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 const pillars = [
   {
     title: "Who we are",
-    copy: "We inspect plant and lifting equipment, issue training records, and give technical advice. The aim is the same on every job: your operation stays inside the rules that apply to it.",
+    copy: "We inspect plant and lifting equipment, issue training records, and give technical advice. The aim is the same on every job: stays within the rules that apply to it.",
   },
   {
     title: "Our mission",
-    copy: "Offer inspection that keeps people safe, helps the work move, and meets what the client asked for. Accuracy and a steady standard of reporting come before speed.",
+    copy: "We offer inspection that keeps people safe, keeps the work moving, and meets the client's requirements. Accuracy and a steady standard of reporting come before speed.",
   },
   {
     title: "Our vision",
-    copy: "Be the desk teams in the Gulf call when an asset has to be safe, reliable, and documented. New tools are welcome when they make the finding clearer.",
+    copy: "To be the desk teams in the Gulf call when an asset has to be safe, reliable, and documented. New tools are welcome when they make the findings clearer.",
   },
 ];
 
@@ -31,7 +31,7 @@ const values: { title: string; copy: string; icon: IconName }[] = [
   },
   {
     title: "Excellence",
-    copy: "Reports are checked before they leave. Detail and a habit of improving the method sit behind that.",
+    copy: "Reports are checked before they leave. Careful detail and a habit of improving the method are behind that.",
     icon: "check",
   },
   {
@@ -41,7 +41,7 @@ const values: { title: string; copy: string; icon: IconName }[] = [
   },
   {
     title: "Reliability",
-    copy: "You get a report you can file and a time you were told. The numbers and the photos match.",
+    copy: "You get a report you can file, at the time you were told. The numbers and the photos match.",
     icon: "file",
   },
   {
@@ -70,7 +70,7 @@ export default function AboutPage() {
             <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Company overview</p>
             <h2 className="mt-3 text-3xl font-bold text-navy">Heavy equipment, lifting gear, and the people who use them.</h2>
             <p className="mt-4 text-base leading-8 font-medium text-muted">
-              The practice covers inspection and training for equipment and for the crews who run it. Performance, dependability, and safety are the three questions on every visit.
+              The practice covers inspection and training for equipment and for the crews who run it. Performance, dependability, and safety are the three checks on every visit.
             </p>
           </div>
           <div className="relative min-h-[280px] overflow-hidden rounded-2xl shadow-lg">

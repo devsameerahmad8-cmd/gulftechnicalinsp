@@ -93,7 +93,7 @@ export const serviceLinks: {
   {
     href: "/services/testing",
     label: "Testing",
-    copy: "Material and weld checks that sit beside the inspection: hardness, penetrant, and the samples the specification asks for.",
+    copy: "Material and weld checks that sit beside the inspection: hardness, penetrant testing, and the samples the specification asks for.",
     icon: "flask",
     image: "/images/testing.jpg",
     alt: "A surveyor checking a weld with dye penetrant",

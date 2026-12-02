@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 const points = [
   {
     title: "The standards we prepare",
-    copy: "ISO 9001 for quality, ISO 14001 for the environment, and ISO 45001 for occupational health and safety. A company can take one, or line them up together.",
+    copy: "ISO 9001 for quality, ISO 14001 for the environment, and ISO 45001 for occupational health and safety. A company can take one, or take them together.",
   },
   {
     title: "Gap review",
@@ -20,7 +20,7 @@ const points = [
   },
   {
     title: "Audit day",
-    copy: "An internal audit comes first. We then sit with your team while the certification body walks the system, and we help close the findings.",
+    copy: "An internal audit comes first. We then sit with your team while the certification body audits the system, and we help you close out the findings.",
   },
 ];
 
@@ -31,7 +31,7 @@ export default function IsoPage() {
       active="/services/iso"
       image="/images/iso.jpg"
       imageAlt="Three people reviewing a quality manual at a table"
-      lede="We prepare the management system and stay with you through the audit. The certificate itself is issued by the accredited body, once the system holds up."
+      lede="We prepare the management system and stay with you through the audit. The certificate itself is issued by the accredited body, once the system meets the requirements."
       points={points}
     />
   );

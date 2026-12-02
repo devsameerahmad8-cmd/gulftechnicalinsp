@@ -233,7 +233,7 @@ export const inspectionTopics: InspectionTopic[] = [
         title: "What the visit includes",
         items: [
           "A visual assessment for wear, corrosion, and obvious defects.",
-          "Thickness readings where the specification asks for them.",
+          "Thickness readings where the specification requires them.",
           "A surface check for cracks on ferrous parts.",
           "A function check of safety valves.",
           "Help gathering the papers the authority expects.",
