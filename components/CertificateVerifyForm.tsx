@@ -35,8 +35,9 @@ type OperatorRecord = {
 type Result = "idle" | "loading" | "found" | "sticker" | "missing" | "error" | "not-configured";
 
 // Dashboard certificate view (signed-in dashboard) for a record, used when
-// no uploaded PDF file is available to open directly.
-const DASHBOARD_URL = "https://gti-dashboard-flax.vercel.app";
+// no uploaded PDF file is available to open directly. The dashboard now
+// lives on this same site at /dashboard.
+const DASHBOARD_URL = "/dashboard";
 
 function fmtDate(iso: string) {
   if (!iso) return "—";
