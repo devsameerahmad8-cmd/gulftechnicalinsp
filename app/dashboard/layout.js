@@ -82,10 +82,8 @@ async function DashboardShell({ children }) {
         <div className="shell">
           <aside className="sidebar">
             <div className="brand">
-              <div className="brand-mark">GTI</div>
-              <div>
-                <div className="brand-name">Gulf Technical</div>
-                <div className="brand-sub">Inspection</div>
+              <div className="brand-logo-panel">
+                <img src="/images/GTI-Logo-Horizontal.png" alt="Gulf Technical Inspection" className="brand-logo" />
               </div>
             </div>
             <nav>
