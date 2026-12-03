@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { CertificateVerifyForm } from "@/components/CertificateVerifyForm";
 import { PageHero } from "@/components/PageHero";
 
@@ -42,7 +43,15 @@ export default function VerificationPage() {
           Bring a testing certificate from this office or from another laboratory. We compare it with the item and say whether the site can still rely on that record.
         </p>
         <div className="mt-8">
-          <CertificateVerifyForm />
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
+                <p className="text-sm font-medium text-muted">Loading verification form…</p>
+              </div>
+            }
+          >
+            <CertificateVerifyForm />
+          </Suspense>
         </div>
         <div className="mt-8 space-y-4">
           {points.map((point) => (
