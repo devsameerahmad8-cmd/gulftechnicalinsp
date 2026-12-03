@@ -46,6 +46,7 @@ const GROUPS = [
       { href: '/dashboard/expired', label: 'Expired Inspections' },
       { href: '/dashboard/search', label: 'Search' },
       { href: '/dashboard/new', label: 'New Entry' },
+      { href: '/dashboard/welder/new', label: 'New Welder Entry' },
     ],
   },
 ];

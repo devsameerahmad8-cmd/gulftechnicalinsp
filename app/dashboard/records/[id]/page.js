@@ -2,8 +2,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { useSearchParams, useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
-import { loadRecords, updateRecord, deleteRecord, fmtDate, verificationCode, verificationUrl } from '../../../../lib/dashboard/store';
-import { CardView, CardBackView, CardPrint, CertificateView } from '../../../../components/dashboard/Outputs';
+import { loadRecords, updateRecord, deleteRecord, fmtDate, verificationCode, verificationUrl, isWelder } from '../../../../lib/dashboard/store';
+import { CardView, CardBackView, CardPrint, CertificateView, WelderCardView, WelderCertificateView } from '../../../../components/dashboard/Outputs';
 
 export default function RecordPage() {
   const params = useParams();
@@ -133,7 +133,9 @@ export default function RecordPage() {
           {msg && <p style={{ marginTop: 10 }}>{msg}</p>}
         </div>
 
-        {view === 'card' ? <CardView rec={rec} /> : <CertificateView rec={rec} />}
+        {view === 'card'
+          ? (isWelder(rec) ? <WelderCardView rec={rec} /> : <CardView rec={rec} />)
+          : (isWelder(rec) ? <WelderCertificateView rec={rec} /> : <CertificateView rec={rec} />)}
         {view === 'card' && (
           <div style={{ marginTop: 16 }}>
             <h2 style={{ fontSize: 17, margin: '0 0 8px' }}>Back of the card</h2>
