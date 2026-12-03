@@ -82,9 +82,7 @@ async function DashboardShell({ children }) {
         <div className="shell">
           <aside className="sidebar">
             <div className="brand">
-              <div className="brand-logo-panel">
-                <img src="/card-logos/gti-shield.png" alt="GTI shield" className="brand-logo brand-logo-shield" />
-              </div>
+              <img src="/card-logos/gti-shield-white.png" alt="GTI shield" className="brand-logo brand-logo-shield" />
             </div>
             <nav>
               {GROUPS.map((g, i) => (
