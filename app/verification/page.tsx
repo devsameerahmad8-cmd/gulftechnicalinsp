@@ -21,8 +21,8 @@ export default function VerificationPage() {
       <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         <h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Certificate Verification</h2>
         <p className="mt-4 max-w-2xl text-base leading-8 font-medium text-muted">
-          Scan the QR code on a GTI card or certificate, or enter the number below, to see the verified
-          certificate — who it was issued to, what it covers, and when it expires.
+          Scan the QR code on a GTI card or certificate to open this page, then enter the number below to see
+          the verified certificate — who it was issued to, what it covers, and when it expires.
         </p>
         <div className="mt-8">
           <Suspense
