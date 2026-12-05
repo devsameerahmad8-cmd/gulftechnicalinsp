@@ -1,13 +1,21 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { FormEvent, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db, firebaseConfigured } from "@/lib/firebase";
 import { Icon } from "@/components/Icons";
 import { VerificationCertificate, type VerificationRecord } from "@/components/VerificationCertificate";
 
 type Result = "idle" | "loading" | "found" | "missing" | "error" | "not-configured";
+
+const types = [
+  { id: "equipment", label: "Equipment Certification" },
+  { id: "operator", label: "Operator Certification" },
+  { id: "training", label: "Training Certification" },
+  { id: "ndt", label: "NDT and GTI certificate Verification" },
+] as const;
+
+type Kind = (typeof types)[number]["id"];
 
 function normalize(input: string) {
   // Accept GTI-IRC2633456 or IRC2633456, case-insensitive.
@@ -18,11 +26,12 @@ const fieldClass =
   "w-full rounded-xl border border-navy/15 bg-mist px-4 py-3.5 text-sm font-medium text-navy outline-none placeholder:text-[#8aa0ab] focus:border-sky focus:bg-white";
 
 export function CertificateVerifyForm() {
-  const searchParams = useSearchParams();
+  // Certificate-type selector only — a label, it does not filter the
+  // live Firebase lookup. Default: Operator Certification.
+  const [kind, setKind] = useState<Kind>("operator");
   const [code, setCode] = useState("");
   const [result, setResult] = useState<Result>("idle");
   const [record, setRecord] = useState<VerificationRecord | null>(null);
-  const deepLinkHandled = useRef(false);
 
   async function lookup(input: string) {
     const key = normalize(input);
@@ -59,30 +68,43 @@ export function CertificateVerifyForm() {
     void lookup(code);
   }
 
-  // Deep link: /verification?code=GTI-IRC2633456 (&type=operator) pre-fills
-  // and auto-runs the lookup, so a QR scan lands straight on the result —
-  // no extra Validate click needed.
-  useEffect(() => {
-    if (deepLinkHandled.current) return;
-    const codeParam = searchParams.get("code");
-    if (!codeParam) return;
-    deepLinkHandled.current = true;
-    setCode(codeParam);
-    void lookup(codeParam);
-    // Run once on mount for the deep link only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  // No deep link: opening /verification (with or without ?code=) shows an
+  // empty form. Nothing is looked up until the person types the number
+  // and taps Validate.
 
   return (
     <div>
       <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
         <h3 className="text-2xl font-bold tracking-tight text-navy">Certificate verification</h3>
         <p className="mt-2 text-sm leading-7 font-medium text-muted">
-          Scan the QR code on a GTI card or certificate, or enter the certificate or sticker number below. This
-          is a live lookup against the GTI card and certificate register — no login needed.
+          Scan the QR code on a GTI card or certificate to open this page, then enter the certificate or sticker
+          number below. This is a live lookup against the GTI card and certificate register — no login needed.
         </p>
         <form onSubmit={onSubmit} className="mt-6">
-          <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+          <fieldset>
+            <legend className="text-sm font-semibold text-navy">Certificate type</legend>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {types.map((type) => {
+                const selected = kind === type.id;
+                return (
+                  <button
+                    key={type.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setKind(type.id)}
+                    className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
+                      selected
+                        ? "border-sky bg-sky-soft text-navy shadow-sm"
+                        : "border-navy/15 bg-mist text-navy/80 hover:border-sky/40 hover:text-navy"
+                    }`}
+                  >
+                    {type.label}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <label className="mb-2 mt-6 flex items-center gap-2 text-sm font-semibold text-navy">
             <Icon name="file" className="h-4 w-4 text-sky" />
             Enter Certificate Number or Sticker Number:
           </label>
