@@ -30,12 +30,14 @@ export function CertificateVerifyForm() {
   // live Firebase lookup. Default: Operator Certification.
   const [kind, setKind] = useState<Kind>("operator");
   const [code, setCode] = useState("");
+  const [sticker, setSticker] = useState("");
   const [result, setResult] = useState<Result>("idle");
   const [record, setRecord] = useState<VerificationRecord | null>(null);
 
-  async function lookup(input: string) {
-    const key = normalize(input);
-    if (!key) {
+  async function lookup(certInput: string, stickerInput: string) {
+    const certKey = normalize(certInput);
+    const stickerKey = stickerInput.trim().toUpperCase();
+    if (!certKey && !stickerKey) {
       setResult("missing");
       return;
     }
@@ -48,10 +50,13 @@ export function CertificateVerifyForm() {
     try {
       const snap = await getDocs(collection(db, "records"));
       const list = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<VerificationRecord, "id">) }));
-      const found =
-        list.find((r) => normalize(String(r.certNo || "")) === key) ||
-        list.find((r) => String(r.stickerNo || "").trim().toUpperCase() === key) ||
-        null;
+      // Either field alone finds a record; if both are entered they must
+      // match the SAME record.
+      const matchesCert = (r: (typeof list)[number]) =>
+        certKey ? normalize(String(r.certNo || "")) === certKey : true;
+      const matchesSticker = (r: (typeof list)[number]) =>
+        stickerKey ? String(r.stickerNo || "").trim().toUpperCase() === stickerKey : true;
+      const found = list.find((r) => matchesCert(r) && matchesSticker(r)) || null;
       if (!found) {
         setResult("missing");
         return;
@@ -65,7 +70,7 @@ export function CertificateVerifyForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void lookup(code);
+    void lookup(code, sticker);
   }
 
   // No deep link: opening /verification (with or without ?code=) shows an
@@ -77,8 +82,9 @@ export function CertificateVerifyForm() {
       <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm sm:p-8">
         <h3 className="text-2xl font-bold tracking-tight text-navy">Certificate verification</h3>
         <p className="mt-2 text-sm leading-7 font-medium text-muted">
-          Scan the QR code on a GTI card or certificate to open this page, then enter the certificate or sticker
-          number below. This is a live lookup against the GTI card and certificate register — no login needed.
+          Scan the QR code on a GTI card or certificate to open this page, then enter the certificate number
+          and/or the sticker number below. This is a live lookup against the GTI card and certificate register —
+          no login needed.
         </p>
         <form onSubmit={onSubmit} className="mt-6">
           <fieldset>
@@ -104,18 +110,33 @@ export function CertificateVerifyForm() {
               })}
             </div>
           </fieldset>
-          <label className="mb-2 mt-6 flex items-center gap-2 text-sm font-semibold text-navy">
-            <Icon name="file" className="h-4 w-4 text-sky" />
-            Enter Certificate Number or Sticker Number:
-          </label>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <input
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              required
-              placeholder="GTI-IRC2633456"
-              className={fieldClass}
-            />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <label>
+              <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+                <Icon name="file" className="h-4 w-4 text-sky" />
+                Certification / card number
+              </span>
+              <input
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                placeholder="GTI-IRC2633456"
+                className={fieldClass}
+              />
+            </label>
+            <label>
+              <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
+                <Icon name="badge" className="h-4 w-4 text-sky" />
+                Sticker number
+              </span>
+              <input
+                value={sticker}
+                onChange={(event) => setSticker(event.target.value)}
+                placeholder="ST-1180"
+                className={fieldClass}
+              />
+            </label>
+          </div>
+          <div className="mt-4">
             <button
               type="submit"
               disabled={result === "loading"}
