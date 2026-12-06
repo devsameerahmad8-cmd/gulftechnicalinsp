@@ -102,47 +102,102 @@ function initials(name: string) {
     .join("");
 }
 
-function CardDecor({ id }: { id: string }) {
-  const light = `${id}-light`;
+function CardDecor({ id, side }: { id: string; side: "front" | "back" }) {
   const deep = `${id}-deep`;
+  const mid = `${id}-mid`;
   return (
     <svg className="oidc-decor" viewBox="0 0 1000 630" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id={light} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#6aaff2" />
-          <stop offset="100%" stopColor="#1d6ed8" />
+        <linearGradient id={mid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3d96ea" />
+          <stop offset="100%" stopColor="#1569c8" />
         </linearGradient>
-        <linearGradient id={deep} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#165dbd" />
-          <stop offset="100%" stopColor="#0a3c8c" />
+        <linearGradient id={deep} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#0a4ea6" />
+          <stop offset="50%" stopColor="#1570d4" />
+          <stop offset="100%" stopColor="#0a4ea6" />
         </linearGradient>
       </defs>
-      <path d="M620 0C730 0 770 52 870 30C940 16 975 58 1000 34V0H620Z" fill="#e7f4fd" />
-      <path d="M730 0C830 6 870 0 945 38C978 58 1000 30 1000 0H730Z" fill="#d0e7f8" />
-      <path d="M830 0C900 0 948 46 1000 28V0H830Z" fill="#b9dbf5" />
+      {/* Top-right rails: pale, mid, and deep curves hugging the corner. */}
       <path
-        d="M0 546C150 512 280 598 460 552C650 502 790 598 1000 524V630H0V546Z"
-        fill={`url(#${light})`}
+        d="M688 10C790 2 860 34 940 16C978 8 1000 22 1000 46C948 24 870 48 790 20C742 8 710 16 688 10Z"
+        fill="#e5f3fc"
       />
       <path
-        d="M0 584C190 552 370 628 580 586C770 548 890 616 1000 576V630H0V584Z"
-        fill={`url(#${deep})`}
+        d="M790 0C860 0 930 20 986 6C1000 2 1000 24 1000 36C944 20 878 36 812 12C798 6 790 2 790 0Z"
+        fill="#b7d8f6"
       />
+      <path
+        d="M888 0C940 0 984 14 1000 6L1000 28C972 16 934 20 888 4Z"
+        fill="#1b6fd4"
+      />
+      <path
+        d="M720 22C820 10 900 46 1000 24"
+        fill="none"
+        stroke="#f7fbfe"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      {side === "front" ? (
+        <>
+          <path
+            d="M0 548C140 534 250 572 400 552C560 530 700 576 860 548C930 536 980 552 1000 542L1000 630H0Z"
+            fill={`url(#${mid})`}
+          />
+          <path
+            d="M0 572C150 556 280 598 440 574C610 548 760 598 920 568C970 556 1000 566 1000 560L1000 592C900 604 760 620 610 590C440 562 280 612 150 588C70 576 20 584 0 596Z"
+            fill="#f7fbfe"
+          />
+          <path
+            d="M0 586C170 572 320 610 500 586C680 562 830 608 1000 578L1000 630H0Z"
+            fill={`url(#${deep})`}
+          />
+          <path
+            d="M0 598C190 584 350 618 530 594C710 572 850 614 1000 588"
+            fill="none"
+            stroke="#4ec6ff"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </>
+      ) : (
+        <>
+          <path
+            d="M0 572C180 558 340 592 520 568C700 546 840 590 1000 562L1000 630H0Z"
+            fill="#2f8ae4"
+          />
+          <path
+            d="M0 590C200 576 380 612 560 588C740 566 880 608 1000 582"
+            fill="none"
+            stroke="#f7fbfe"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M0 602C210 590 400 622 600 600C780 582 900 616 1000 596L1000 630H0Z"
+            fill={`url(#${deep})`}
+          />
+        </>
+      )}
     </svg>
   );
 }
 
-function MachineMark() {
+function BulldozerMark() {
   return (
-    <svg className="oidc-machine" viewBox="0 0 120 48" aria-hidden="true">
-      <g fill="none" stroke="#8ebfed" strokeWidth="2.1" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M8 22h70a9 9 0 0 1 0 18H8a9 9 0 0 1 0-18z" />
-        <circle cx="24" cy="31" r="3.1" />
-        <circle cx="42" cy="31" r="3.1" />
-        <circle cx="60" cy="31" r="3.1" />
-        <path d="M10 22 20 6h30l10 16" />
-        <path d="M4 4v20l9-6" />
-        <path d="M86 14h16v10h-9" />
+    <svg className="oidc-dozer" viewBox="0 0 124 74" aria-hidden="true">
+      <g fill="none" stroke="#9ec8ee" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M4 10h12l4 8v28l-4 8H4V10z" />
+        <path d="M16 22h14M16 38h14" />
+        <path d="M30 26h22v14H30z" />
+        <path d="M52 14h28v26H52z" />
+        <path d="M58 20h16v10H58z" />
+        <path d="M22 42h90a11 11 0 0 1 0 22H22a11 11 0 0 1 0-22z" />
+        <circle cx="40" cy="53" r="3" />
+        <circle cx="58" cy="53" r="3" />
+        <circle cx="76" cy="53" r="3" />
+        <circle cx="94" cy="53" r="3" />
+        <path d="M28 64h6M46 64h6M64 64h6M82 64h6M100 64h6" />
       </g>
     </svg>
   );
@@ -261,8 +316,8 @@ export function OperatorCardFront({ record }: { record: OperatorCardData }) {
   const longTitle = trade.length > 26;
   return (
     <article className="oidc-face" aria-label={`Front of the operator card for ${name}`}>
-      <CardDecor id="front" />
-      <MachineMark />
+      <CardDecor id="front" side="front" />
+      <BulldozerMark />
       <img className="oidc-watermark front" src="/card-logos/gti-shield.png" alt="" />
       <header className="oidc-head">
         <img className="oidc-shield" src="/card-logos/gti-shield.png" alt="GTI shield" />
@@ -317,8 +372,8 @@ export function OperatorCardBack({ record }: { record: OperatorCardData }) {
   const trade = text(record.trade).replace(/\.$/, "");
   return (
     <article className="oidc-face" aria-label={`Back of the operator card for ${text(record.name)}`}>
-      <CardDecor id="back" />
-      <MachineMark />
+      <CardDecor id="back" side="back" />
+      <BulldozerMark />
       <p className="oidc-holder">
         The holder of this card has successfully completed the training session in
         <strong>{trade}.</strong>

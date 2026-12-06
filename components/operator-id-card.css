@@ -91,13 +91,14 @@
   pointer-events: none;
 }
 
-.oidc-machine {
+.oidc-dozer {
   position: absolute;
-  left: 1.6%;
-  bottom: 0.7%;
-  width: 10.5%;
+  left: 2.2%;
+  bottom: 1.1%;
+  width: 11%;
   height: auto;
-  z-index: 2;
+  z-index: 4;
+  opacity: 0.85;
   pointer-events: none;
 }
 
@@ -118,10 +119,10 @@
 
 .oidc-watermark.back {
   left: 50%;
-  top: 66%;
-  width: 28%;
-  transform: translateX(-50%);
-  opacity: 0.12;
+  top: 50%;
+  width: 20%;
+  transform: translate(-50%, -50%);
+  opacity: 0.13;
 }
 
 .oidc-head {
