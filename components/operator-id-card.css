@@ -60,11 +60,11 @@
   aspect-ratio: 2024 / 1276;
   overflow: hidden;
   box-sizing: border-box;
-  border: 0.95cqi solid transparent;
-  border-radius: 3.3cqi;
+  border: 0.46cqi solid transparent;
+  border-radius: 2.55cqi;
   background:
-    linear-gradient(#f7fbfe, #f7fbfe) padding-box,
-    linear-gradient(180deg, #4b97ef 0%, #1d6ed6 42%, #124faf 100%) border-box;
+    linear-gradient(#f4f9fd, #f7fbfe) padding-box,
+    linear-gradient(165deg, #49a4f0 0%, #1676d8 46%, #0c5cbe 100%) border-box;
   color: #0e2a5c;
   font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, sans-serif;
   font-size: 15px;
@@ -91,17 +91,6 @@
   pointer-events: none;
 }
 
-.oidc-dozer {
-  position: absolute;
-  left: 2.2%;
-  bottom: 1.1%;
-  width: 11%;
-  height: auto;
-  z-index: 4;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
 .oidc-watermark {
   position: absolute;
   z-index: 1;
@@ -113,8 +102,11 @@
 }
 
 .oidc-watermark.front {
-  left: 52%;
-  top: 31%;
+  left: 63.5%;
+  top: 30%;
+  width: 12%;
+  opacity: 0.16;
+  filter: none;
 }
 
 .oidc-watermark.back {
@@ -127,14 +119,14 @@
 
 .oidc-head {
   position: absolute;
-  left: 4.2%;
-  right: 3.2%;
-  top: 5.4%;
-  height: 17.8%;
+  left: 3.2%;
+  right: 2.2%;
+  top: 4.5%;
+  height: 20.2%;
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 1.5cqi;
+  gap: 1.05cqi;
 }
 
 .oidc-shield {
@@ -152,31 +144,36 @@
 }
 
 .oidc-brand {
+  flex: 1;
   min-width: 0;
 }
 
 .oidc-brand-name {
   color: #0e2a5c;
-  font-size: 2.45cqi;
+  font-size: 3.55cqi;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.05;
+  letter-spacing: 0;
+  line-height: 1.02;
   white-space: nowrap;
 }
 
 .oidc-brand-sub {
-  margin-top: 0.7cqi;
+  display: block;
+  width: 100%;
+  margin-top: 0.45cqi;
   color: #0e2a5c;
-  font-size: 1.62cqi;
-  font-weight: 800;
-  letter-spacing: 0.095em;
+  font-size: 1.38cqi;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   line-height: 1;
   white-space: nowrap;
 }
 
-.oidc-brand-sub span {
-  margin: 0 0.28cqi;
-  font-weight: 700;
+.oidc-brand-sub .oidc-pipe {
+  margin: 0 0.45cqi;
+  color: #1a6fd4;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .oidc-rule {
@@ -218,11 +215,23 @@
   white-space: nowrap;
 }
 
+.oidc-namebar {
+  position: absolute;
+  left: 3.55%;
+  top: 28.4%;
+  z-index: 2;
+  width: 0.55cqi;
+  min-width: 3px;
+  height: 31.5%;
+  border-radius: 2px;
+  background: #1a6fd0;
+}
+
 .oidc-k {
   flex: 0 0 auto;
   color: #0e2a5c;
-  font-size: 2.12cqi;
-  font-weight: 700;
+  font-size: 2.05cqi;
+  font-weight: 600;
 }
 
 .oidc-v {
@@ -266,8 +275,8 @@
   height: 35.5%;
   z-index: 2;
   overflow: hidden;
-  border: 0.38cqi solid #1f6fd6;
-  border-radius: 1.15cqi;
+  border: 0.34cqi solid #1a6fd4;
+  border-radius: 1.45cqi;
   background: #d7e4f2;
 }
 
@@ -289,11 +298,15 @@
 
 .oidc-qr {
   position: absolute;
-  left: 5%;
-  top: 64.85%;
-  width: 12.05%;
+  left: 4.7%;
+  top: 63.4%;
+  width: 13.35%;
   aspect-ratio: 1;
   z-index: 2;
+  box-sizing: border-box;
+  border: 0.42cqi solid #0c4a96;
+  border-radius: 1.05cqi;
+  padding: 0.55cqi;
   background: #fff;
 }
 
@@ -316,13 +329,14 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 30%;
+  width: 26%;
   height: auto;
   transform: translate(-50%, -50%);
-  padding: 4%;
-  border-radius: 16%;
+  padding: 3%;
+  border-radius: 14%;
   background: #fff;
-  box-shadow: 0 0 0 0.35cqi #fff;
+  opacity: 0.9;
+  box-shadow: 0 0 0 0.28cqi #fff;
 }
 
 .oidc-meta {
@@ -358,17 +372,18 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .oidc-sign-mark {
   display: block;
-  height: 52%;
+  height: 70%;
   width: auto;
-  max-width: 78%;
-  margin: 0 0 0.35cqi 0.4cqi;
+  max-width: 96%;
+  margin: 0 auto 0.2cqi;
   object-fit: contain;
-  object-position: left center;
+  object-position: center bottom;
+  filter: contrast(1.45);
 }
 
 .oidc-script {

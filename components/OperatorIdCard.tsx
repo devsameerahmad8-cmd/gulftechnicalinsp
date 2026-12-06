@@ -183,26 +183,6 @@ function CardDecor({ id, side }: { id: string; side: "front" | "back" }) {
   );
 }
 
-function BulldozerMark() {
-  return (
-    <svg className="oidc-dozer" viewBox="0 0 124 74" aria-hidden="true">
-      <g fill="none" stroke="#9ec8ee" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M4 10h12l4 8v28l-4 8H4V10z" />
-        <path d="M16 22h14M16 38h14" />
-        <path d="M30 26h22v14H30z" />
-        <path d="M52 14h28v26H52z" />
-        <path d="M58 20h16v10H58z" />
-        <path d="M22 42h90a11 11 0 0 1 0 22H22a11 11 0 0 1 0-22z" />
-        <circle cx="40" cy="53" r="3" />
-        <circle cx="58" cy="53" r="3" />
-        <circle cx="76" cy="53" r="3" />
-        <circle cx="94" cy="53" r="3" />
-        <path d="M28 64h6M46 64h6M64 64h6M82 64h6M100 64h6" />
-      </g>
-    </svg>
-  );
-}
-
 function Line({
   label,
   value,
@@ -317,15 +297,19 @@ export function OperatorCardFront({ record }: { record: OperatorCardData }) {
   return (
     <article className="oidc-face" aria-label={`Front of the operator card for ${name}`}>
       <CardDecor id="front" side="front" />
-      <BulldozerMark />
       <img className="oidc-watermark front" src="/card-logos/gti-shield.png" alt="" />
+      <span className="oidc-namebar" aria-hidden="true" />
       <header className="oidc-head">
         <img className="oidc-shield" src="/card-logos/gti-shield.png" alt="GTI shield" />
         <span className="oidc-headdiv" />
         <div className="oidc-brand">
           <p className="oidc-brand-name">GULF TECHNICAL INSPECTION (GTI)</p>
           <p className="oidc-brand-sub">
-            INSPECTION <span>|</span> TRAINING <span>|</span> CERTIFICATION
+            <span>INSPECTION</span>
+            <span className="oidc-pipe">|</span>
+            <span>TRAINING</span>
+            <span className="oidc-pipe">|</span>
+            <span>CERTIFICATION</span>
           </p>
         </div>
       </header>
@@ -373,7 +357,6 @@ export function OperatorCardBack({ record }: { record: OperatorCardData }) {
   return (
     <article className="oidc-face" aria-label={`Back of the operator card for ${text(record.name)}`}>
       <CardDecor id="back" side="back" />
-      <BulldozerMark />
       <p className="oidc-holder">
         The holder of this card has successfully completed the training session in
         <strong>{trade}.</strong>
