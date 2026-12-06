@@ -35,7 +35,7 @@ export default function CardsPage() {
             <img src="/card-logos/gti-shield.png" alt="GTI shield" className="page-shield" width="44" height="44" />
             <h1>Cards</h1>
           </div>
-          <p className="lead">Operator cards — one per saved person. Open a card to print it. The signature is not on the card.</p>
+          <p className="lead">Operator cards — one per saved person. Open a card to print the front and back.</p>
         </div>
         <div className="page-head-side">
           <span className="count-pill">{records.length} {records.length === 1 ? 'card' : 'cards'}</span>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { fmtDate, verificationCode, verificationUrl, isWelder } from '../../lib/dashboard/store';
+import { OperatorCardBack, OperatorCardFront, OperatorCardSheet } from '../OperatorIdCard';
 
 export function Qr({ text, size = 120 }) {
   const [src, setSrc] = useState('');
@@ -31,49 +32,21 @@ function Silhouette() {
   );
 }
 
+/** Operator card front — the CR80 design. Welder cards use WelderCardView. */
 export function CardView({ rec }) {
-  const rows = [
-    ['CARD NO:', verificationCode(rec)],
-    ['NAME:', rec.name],
-    ['IQAMA / ID NO:', rec.iqama],
-    ['CERTIFIED:', (rec.trade || '').toUpperCase()],
-    ['ISSUED ON:', fmtDate(rec.issueDate)],
-    ['VALID UNTIL:', fmtDate(rec.expiryDate)],
-  ];
   return (
-    <div className="idcard">
-      <div className="idcard-head">
-        <LogoImg src="/card-logos/gti-shield.png" alt="GTI shield" label="GTI" className="idcard-head-shield" />
-        <div className="idcard-head-div" />
-        <span className="idcard-head-title">Gulf Technical Inspection</span>
-        <div className="idcard-head-swoosh" />
-      </div>
-      <div className="idcard-banner">OPERATOR COMPETENCY ID CARD</div>
-      <div className="idcard-body">
-        <div className="idcard-photo">
-          {rec.photo
-            ? <img src={rec.photo} alt={'Photo of ' + rec.name} />
-            : <Silhouette />}
-        </div>
-        <div className="idcard-fields">
-          {rows.map(([label, value]) => (
-            <div className="idcard-row" key={label}>
-              <span className="idcard-label">{label}</span>
-              <span className="idcard-value">{value}</span>
-            </div>
-          ))}
-        </div>
-        <div className="idcard-qr">
-          <Qr text={verificationUrl(rec)} size={104} />
-          <div className="idcard-qr-code">{verificationCode(rec)}</div>
-        </div>
-      </div>
-      <div className="idcard-foot">
-        <span>Verify this card with Gulf Technical Inspection</span>
-        <span className="idcard-foot-sep" />
-        <span><strong>Gulf Technical Inspection | GTI</strong></span>
-      </div>
-    </div>
+    <OperatorCardSheet>
+      <OperatorCardFront record={rec} />
+    </OperatorCardSheet>
+  );
+}
+
+/** Operator card back. Welder cards keep CardBackView. */
+export function OperatorCardBackView({ rec }) {
+  return (
+    <OperatorCardSheet>
+      <OperatorCardBack record={rec} />
+    </OperatorCardSheet>
   );
 }
 
@@ -150,13 +123,8 @@ function ContactIcon({ kind }) {
 }
 
 /**
- * Back of the operator card — exactly the approved v11 design:
- * white GTI shield top left in the navy header, the approved statement
- * verbatim, contacts + Vision 2030, bottom strip with IADC, IAF, IAS,
- * LEEA and the enhanced multi-colour star, navy footer
- * "Compliant with Saudi Regulation". No QR on the back — the QR lives
- * only on the front. Logos come from /card-logos/; a missing file falls
- * back to a clean text label, never a broken image.
+ * Back kept for welder cards. Operator cards use OperatorCardBackView.
+ * Logos come from /card-logos/; a missing file falls back to a text label.
  */
 export function CardBackView({ rec }) {
   return (
@@ -201,10 +169,22 @@ export function CardBackView({ rec }) {
 
 /** Front + back together, for printing the whole card. */
 export function CardPrint({ rec }) {
+  if (isWelder(rec)) {
+    return (
+      <div className="card-print">
+        <WelderCardView rec={rec} />
+        <CardBackView rec={rec} />
+      </div>
+    );
+  }
   return (
-    <div className="card-print">
-      {isWelder(rec) ? <WelderCardView rec={rec} /> : <CardView rec={rec} />}
-      <CardBackView rec={rec} />
+    <div className="card-print oidc-card-print">
+      <div className="oidc-print-face">
+        <OperatorCardFront record={rec} />
+      </div>
+      <div className="oidc-print-face">
+        <OperatorCardBack record={rec} />
+      </div>
     </div>
   );
 }

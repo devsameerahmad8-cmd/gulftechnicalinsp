@@ -1,5 +1,6 @@
 "use client";
 
+import { OperatorIdCard } from "@/components/OperatorIdCard";
 import { Qr } from "@/components/dashboard/Outputs";
 import { fmtDate, isWelder, verificationCode, verificationUrl } from "@/lib/dashboard/store";
 
@@ -12,6 +13,7 @@ export type VerificationRecord = {
   iqama: string;
   employeeNo: string;
   company: string;
+  companyShort?: string;
   trade: string;
   certNo: string;
   stickerNo: string;
@@ -76,15 +78,27 @@ function LogoImg({ src, alt, className }: { src: string; alt: string; className?
 }
 
 /**
- * Public verification result — a clean GTI certificate card, in GTI's own
- * navy/sand design. This is what a QR scan lands on: photo, name, trade,
- * certificate number, expiry, examiner signature, QR and the accreditation
- * logos. It is NOT a copy of Inspectify's validation card (different
- * layout, colours and header; GTI shield and logos throughout).
+ * Public verification result. Operator records render as the CR80 ID card
+ * (front and back). Welder records keep the qualification certificate,
+ * which carries fields the operator card does not.
  */
 export function VerificationCertificate({ record }: { record: VerificationRecord }) {
   const welder = isWelder(record);
   const status = statusOf(record);
+  if (!welder) {
+    const note =
+      status === "Valid"
+        ? "Verified"
+        : status === "Expired"
+          ? `Verified — expired ${dashDate(record.expiryDate)}`
+          : `Verified — ${status}`;
+    return (
+      <div className="oidc-result">
+        <p className={`oidc-status${status === "Valid" ? "" : " is-alert"}`}>{note}</p>
+        <OperatorIdCard record={record} />
+      </div>
+    );
+  }
   const code = verificationCode(record);
   const url = verificationUrl(record);
   const tradeLine = welder

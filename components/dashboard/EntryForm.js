@@ -35,7 +35,7 @@ const TRADES = [
  */
 export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const defaults = {
-    name: '', iqama: '', employeeNo: 'NA', company: '', trade: '',
+    name: '', iqama: '', employeeNo: 'NA', company: '', companyShort: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
     issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
     modelLevel: '', photo: null,
@@ -162,6 +162,9 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
           {companies.map((c) => <option key={c} value={c}>{c}</option>)}
           <option value="__add__">+ Add new company…</option>
         </select>
+      </label>
+      <label>Company short name
+        <input type="text" value={form.companyShort || ''} placeholder="Optional, e.g. EPTC" onChange={(e) => set('companyShort', e.target.value)} />
       </label>
       {showCompany && (
         <label>Add new company
