@@ -20,7 +20,6 @@ const GROUPS = [
     label: 'MANAGE',
     links: [
       { href: '/dashboard/cards', label: 'Cards' },
-      { href: '/dashboard/import', label: 'Import Cards data' },
       { href: '/dashboard/inspectors', label: 'Inspectors' },
       { href: '/dashboard/companies', label: 'Company' },
       { href: '/dashboard/certificates', label: 'Certificates' },
@@ -49,6 +48,70 @@ const GROUPS = [
       { href: '/dashboard/welder/new', label: 'New Welder Entry' },
     ],
   },
+  {
+    label: 'CEO',
+    links: [
+      { href: '/dashboard/ceo', label: 'CEO Dashboard' },
+    ],
+  },
+];
+
+const CEO_GROUPS = [
+  {
+    label: 'FAVOURITES',
+    links: [
+      { href: '/dashboard/new', label: 'Generate certificate' },
+      { href: '/dashboard/ceo', label: 'CEO Dashboard' },
+      { href: '/dashboard/search', label: 'Ask the portal' },
+    ],
+  },
+  {
+    label: 'ORDERS & JOBS',
+    links: [
+      { href: '/dashboard/cards', label: 'Cards' },
+      { href: '/dashboard/inspections', label: 'Inspections' },
+    ],
+  },
+  {
+    label: 'CERTIFICATES',
+    links: [
+      { href: '/dashboard/certificates', label: 'Certificates & cards' },
+      { href: '/dashboard/welder-cards', label: 'Welder cards' },
+      { href: '/dashboard/expired', label: 'Expired inspections' },
+      { href: '/dashboard/import', label: 'Import Cards data' },
+    ],
+  },
+  {
+    label: 'CLIENTS',
+    links: [
+      { href: '/dashboard/companies', label: 'Companies' },
+      { href: '/dashboard/inspectors', label: 'Inspectors' },
+    ],
+  },
+  {
+    label: 'TEAM',
+    links: [
+      { href: '/dashboard/ceo#team', label: 'Team & accounts' },
+      { href: '/dashboard/todos', label: 'Todo List' },
+    ],
+  },
+  {
+    label: 'CITIES',
+    links: [
+      { href: '/dashboard/cities/jeddah', label: 'Jeddah' },
+      { href: '/dashboard/cities/riyadh', label: 'Riyadh' },
+      { href: '/dashboard/cities/neom', label: 'Neom' },
+      { href: '/dashboard/cities/jizan', label: 'Jizan' },
+      { href: '/dashboard/cities/dammam', label: 'Dammam' },
+      { href: '/dashboard/cities/redsea', label: 'RedSea' },
+    ],
+  },
+  {
+    label: null,
+    links: [
+      { href: '/dashboard', label: 'Employee view' },
+    ],
+  },
 ];
 
 export const metadata = { title: 'GTI Dashboard — Gulf Technical Inspection', description: 'Enter data once, get a Card and a Certificate.' };
@@ -72,11 +135,42 @@ export default function DashboardLayout({ children }) {
 async function DashboardShell({ children }) {
   const headersList = await headers();
   const pathname = headersList.get('x-pathname') || '';
+  const isCeo = pathname.startsWith('/dashboard/ceo');
   const bare = pathname === '/dashboard/login';
   const cookieStore = await cookies();
   const signedIn = Boolean(cookieStore.get('gti_session')?.value);
   if (bare) {
     return <>{children}</>;
+  }
+  if (isCeo) {
+    return (
+      <div className="ceo-scope">
+        <div className="ceo-shell">
+          <aside className="ceo-sidebar">
+            <div className="ceo-brand">
+              <img src="/card-logos/gti-shield-white.png" alt="GTI shield" />
+            </div>
+            <nav>
+              {CEO_GROUPS.map((g, i) => (
+                <div key={i} className="ceo-nav-group">
+                  {g.label && <div className="ceo-nav-group-label">{g.label}</div>}
+                  {g.links.map((n) => (
+                    <Link key={n.href} href={n.href} className={'ceo-nav-link' + (n.href === '/dashboard/ceo' ? ' active' : '')}>{n.label}</Link>
+                  ))}
+                </div>
+              ))}
+            </nav>
+            <div className="ceo-sidebar-foot">
+              <div>+966 50 962 4697</div>
+              <div>info@gulftechnicalinspection.com</div>
+              <div>Dammam · Riyadh · Jeddah · Jubail</div>
+              {signedIn && <div style={{ marginTop: 10 }}><a href="/dashboard/api/logout" style={{ color: '#7fd6bd', fontWeight: 700 }}>Sign out</a></div>}
+            </div>
+          </aside>
+          <main className="ceo-main">{children}</main>
+        </div>
+      </div>
+    );
   }
   return (
         <div className="shell">
