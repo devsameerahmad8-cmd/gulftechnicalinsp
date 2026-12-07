@@ -111,13 +111,13 @@ function Corner({ flip }: { flip?: boolean }) {
  * certificate-style validation result Sameer sent: a thin dark frame with
  * teal/dark corner accents, GTI logo centred at the top, photo, underlined
  * name, trade, certification number and expiry, two signatures at the
- * bottom (General Manager left, Cluster Director right) with the QR in
- * the centre and the accreditation logos below it.
+ * bottom with the QR in the centre and the accreditation logos below it.
  *
  * GTI branding only — GTI shield and GTI contacts throughout. It is NOT
  * a copy of Inspectify's validation card: no Inspectify name, logo or
- * watermark anywhere. Sticker No. and the GTI contact number (+966 50 962
- * 4697) stay visible in the result, as Sameer asked.
+ * watermark anywhere. The sticker number is a lookup key only and is
+ * NEVER shown in the result; the GTI contact number (+966 50 962 4697)
+ * stays visible in the result, as Sameer asked.
  */
 export function VerificationCertificate({ record }: { record: VerificationRecord }) {
   const welder = isWelder(record);
@@ -201,8 +201,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
           .
         </p>
         <p className="mt-2 text-xs font-semibold text-muted">
-          Sticker No. <span className="font-bold text-navy">{record.stickerNo || "—"}</span>
-          &nbsp;•&nbsp; GTI Contact <span className="font-bold text-navy">+966 50 962 4697</span>
+          GTI Contact <span className="font-bold text-navy">+966 50 962 4697</span>
         </p>
         {welder ? (
           <p className="mt-1 text-xs font-medium text-muted">
@@ -216,8 +215,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
           </p>
         ) : null}
 
-        {/* One signature only — the record's examiner. No second
-            General Manager / Cluster Director signature alongside it. */}
+        {/* One signature only — the record's examiner (Cluster Director). */}
         <div className="mx-auto mt-7 flex max-w-xl items-end justify-between gap-6 border-t border-navy/20 pt-5">
           <div className="text-left">
             {sigSrc ? (
@@ -232,7 +230,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
             )}
             <div className="mt-1 border-t border-navy/30 pt-1">
               <p className="text-xs font-bold text-navy">{record.examiner || "—"}</p>
-              <p className="text-[11px] font-medium text-muted">Examiner</p>
+              <p className="text-[11px] font-medium text-muted">Cluster Director</p>
             </div>
           </div>
           <div className="shrink-0 text-center">
