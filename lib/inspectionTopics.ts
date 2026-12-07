@@ -22,7 +22,7 @@ export type InspectionTopic = {
 export const inspectionTopics: InspectionTopic[] = [
   {
     slug: "lifting",
-    title: "Lifting equipment examinations",
+    title: "LOLER and PUWER Thorough Examinations",
     icon: "forklift",
     image: "/images/lifting-exam.jpg",
     alt: "A surveyor checking a crane hook and chain",
@@ -90,7 +90,7 @@ export const inspectionTopics: InspectionTopic[] = [
   },
   {
     slug: "scaffolding",
-    title: "Scaffolding inspections",
+    title: "Scaffolding Inspections",
     icon: "scaffold",
     image: "/images/scaffolding.jpg",
     alt: "A worker on a scaffold beside a building",
@@ -130,7 +130,7 @@ export const inspectionTopics: InspectionTopic[] = [
   },
   {
     slug: "height-safety",
-    title: "Height safety testing",
+    title: "Height Safety Testing & Inspection",
     icon: "harness",
     image: "/images/height-safety.jpg",
     alt: "A technician clipping a harness line to a roof anchor",
@@ -179,7 +179,7 @@ export const inspectionTopics: InspectionTopic[] = [
   },
   {
     slug: "elevators",
-    title: "Elevator and escalator inspection",
+    title: "Elevator & Escalator Inspection",
     icon: "elevator",
     image: "/images/elevator.jpg",
     alt: "An inspector at an open elevator",
@@ -213,7 +213,7 @@ export const inspectionTopics: InspectionTopic[] = [
   },
   {
     slug: "pressure-vessels",
-    title: "Pressure vessel inspections",
+    title: "Pressure Vessel Inspections",
     icon: "vessel",
     image: "/images/pressure-vessel.jpg",
     alt: "A surveyor checking a fitting on a pressure vessel",
@@ -254,7 +254,7 @@ export const inspectionTopics: InspectionTopic[] = [
   },
   {
     slug: "containers",
-    title: "Shipping container inspections",
+    title: "Shipping Container Inspections",
     icon: "container",
     image: "/images/container.jpg",
     alt: "A surveyor at the open door of a shipping container",

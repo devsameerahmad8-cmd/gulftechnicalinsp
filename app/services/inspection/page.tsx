@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const reasons = [
-  "Surveyors who know the rule that applies to the equipment in front of them, including SASO, ASME, LOLER, and PUWER where the specification asks for them.",
-  "A planning desk that covers Dammam, Riyadh, Jeddah, and Jubail, so a visit can be set without a long chain of calls.",
-  "A written report, and a record that can be checked later on the verification page.",
-  "A mobile-plant team for equipment that is on hire and moves from one site to the next.",
+  "Experienced team with a comprehensive understanding of the latest regulations",
+  "Expert team of qualified inspectors operating nationwide, supported by a central planning team",
+  "Innovative approach to inspections with online tools to add value including 24/7 access to inspection report verification",
+  "Mobile plant team of inspectors who specialise in the inspection of \u2018on hire\u2019 equipment to support inspections of mobile assets",
 ];
 
 export default function InspectionPage() {
@@ -51,7 +51,7 @@ export default function InspectionPage() {
               Over the years, Gulf Technical Inspection has emerged as the foremost independent inspection body in Saudi Arabia. We specialize in conducting Thorough Examinations on a diverse array of equipment, encompassing mobile, tower, and overhead cranes, lifting accessories, earthmoving machinery, elevators and escalators, access equipment, industrial doors, pressure systems, ventilation systems, fall protection systems, height safety equipment, electrical equipment and building facades.
             </p>
             <p>
-              Our team of seasoned inspectors conducts inspections across a multitude of workplace environments, ensuring compliance with health and safety standards as outlined in ASO regulations, ASME, LOLER, PUWER, ASTM and Aama.
+              Our team of seasoned inspectors conducts inspections across a multitude of workplace environments, ensuring compliance with health and safety standards as outlined in SASO regulations, ASME, LOLER, PUWER, ASTM and Aama.
             </p>
             <p>
               At the core of our mission is an unwavering commitment to customer satisfaction. The majority of our clients have chosen to avail of our services for several years, providing them with a profound sense of security. We cater to diverse industries, including oil &amp; gas, automotive, telecommunications, construction, transportation, energy, marine, manufacturing, healthcare, warehousing, logistics, and many others.
@@ -84,9 +84,9 @@ export default function InspectionPage() {
           </div>
 
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-navy">Why us?</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-navy">Why Us?</h2>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
-              What a lifting-equipment client can expect from Gulf Technical Inspection:
+              Benefits of choosing Gulf Technical Inspection for your lifting equipment inspections:
             </p>
             <ul className="mt-5 space-y-3">
               {reasons.map((reason) => (

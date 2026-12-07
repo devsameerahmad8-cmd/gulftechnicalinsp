@@ -7,7 +7,8 @@ import { ServiceAside } from "@/components/ServiceAside";
 export function ServiceDetail({
   title,
   lede,
-  points,
+  points = [],
+  pointsHeading,
   active,
   panel,
   image,
@@ -15,7 +16,8 @@ export function ServiceDetail({
 }: {
   title: string;
   lede: string;
-  points: { title: string; copy: string }[];
+  points?: { title: string; copy: string }[];
+  pointsHeading?: string;
   active: string;
   panel?: ReactNode;
   image?: string;
@@ -38,8 +40,13 @@ export function ServiceDetail({
             </div>
           ) : null}
           {panel}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {points.map((point, index) => (
+          {points.length > 0 ? (
+            <>
+              {pointsHeading ? (
+                <h3 className="text-2xl font-bold tracking-tight text-navy">{pointsHeading}</h3>
+              ) : null}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {points.map((point, index) => (
               <div key={point.title} className="relative overflow-hidden rounded-2xl border border-navy/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(11,42,74,0.10)]">
                 <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber to-sky" aria-hidden="true" />
                 <span className="text-xs font-bold tracking-[0.22em] text-amber uppercase">
@@ -48,8 +55,10 @@ export function ServiceDetail({
                 <h3 className="mt-2 text-lg font-bold text-navy">{point.title}</h3>
                 <p className="mt-2 text-sm leading-7 font-medium text-muted">{point.copy}</p>
               </div>
-            ))}
-          </div>
+                ))}
+              </div>
+            </>
+          ) : null}
           <Link
             href="/contact"
             className="inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white shadow-md shadow-navy/20 transition hover:bg-amber hover:text-navy-deep"

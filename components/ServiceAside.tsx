@@ -1,11 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 import { company, serviceLinks, whatsAppHref } from "@/lib/site";
 
 export function ServiceAside({ active }: { active: string }) {
   return (
     <aside className="space-y-4 lg:sticky lg:top-36 lg:self-start">
-      <nav className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm" aria-label="Services">
+      <nav className="relative overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm" aria-label="Services">
+        <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber via-sky to-navy" aria-hidden="true" />
+        <p className="border-b border-navy/10 bg-navy px-5 py-3.5 text-xs font-bold tracking-[0.22em] text-white uppercase">
+          Our Services
+        </p>
         {serviceLinks.map((link) => {
           const current = link.href === active;
           return (
@@ -13,10 +18,13 @@ export function ServiceAside({ active }: { active: string }) {
               key={link.href}
               href={link.href}
               aria-current={current ? "page" : undefined}
-              className={`block border-l-4 px-5 py-4 text-sm font-semibold transition ${
-                current ? "border-sky bg-sky-soft text-navy" : "border-transparent text-navy/80 hover:bg-mist"
+              className={`flex items-center gap-3 border-l-4 px-5 py-4 text-sm font-semibold transition ${
+                current
+                  ? "border-amber bg-navy text-white"
+                  : "border-transparent text-navy/80 hover:border-sky hover:bg-sky-soft hover:text-navy"
               }`}
             >
+              <Icon name={link.icon} className={`h-4 w-4 shrink-0 ${current ? "text-amber" : "text-sky"}`} />
               {link.label.replace(" Service", "")}
             </Link>
           );
