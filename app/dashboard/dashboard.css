@@ -101,7 +101,7 @@
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.dash-scope .ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.05mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
+.dash-scope .ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; min-height: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.05mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
 .dash-scope .ih-shield { height: 13.15mm; width: 11.7mm; flex-shrink: 0; position: relative; z-index: 1; margin-top: -0.3mm; margin-right: 1.28mm; } /* 2026-12-07: ref shield ink is 11.14 x 12.64mm at x 5.67..16.81, y 0.48..13.12 (nearly full header height); the 11.7mm img rendered ink only 10.91 x 11.17mm starting 1.95mm down. File ink fills 0.024..0.976 x, 0.033..0.994 y of the PNG, so img 11.7 x 13.15mm at margin-top -0.3mm lands the ink exactly on the ref box; -0.3mm only clips transparent PNG top (header overflow hidden). */
 .dash-scope .ih-head-div { width: 0.25mm; height: 8.0mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.95mm; margin-right: 0.95mm; } /* 2026-12-07: ref divider spans y 3.28..11.27mm (8.0mm), not 2.65..13.15; margin-right 1.85 -> 0.95 so the title glyph lands at 19.68mm like the ref (was 20.64mm). */
 .dash-scope .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 3.8mm; } /* 2026-12-07: title top was 0.2mm low in Chrome (4.85 vs ref 4.65mm); -0.2mm here, sub margin +0.2mm below so the sub stays put. */
@@ -111,7 +111,7 @@
 .dash-scope .ih-topwave { position: absolute; left: 46mm; top: 0; width: 39.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
-.dash-scope .ih-body { position: relative; flex: 0 0 19.8mm; /* 2026-12-07: ref body is 20.02mm tall (divider 13.66 to bottom border 33.68); was 19.2mm, then 18.55mm in a first attempt that fixed the banner top but left the expiry row 1.6mm above the banner. 19.8mm + bottom 11.4mm matches the ref's section heights and keeps the photo's ~1mm clearance. */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
+.dash-scope .ih-body { position: relative; flex: 0 0 19.8mm; min-height: 0; /* 2026-12-07: ref body is 20.02mm tall (divider 13.66 to bottom border 33.68); was 19.2mm, then 18.55mm in a first attempt that fixed the banner top but left the expiry row 1.6mm above the banner. 19.8mm + bottom 11.4mm matches the ref's section heights and keeps the photo's ~1mm clearance. */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
 .dash-scope .ih-watermark { position: absolute; left: 55.25mm; top: 10.6mm; width: 13.1mm; height: 13.7mm; transform: translate(-50%, -50%); opacity: .22; z-index: 0; pointer-events: none; }
 .dash-scope .ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.5mm solid #0f5ce8; padding: 2.3mm 0 0 1.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.1mm; }
 .dash-scope .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
@@ -132,20 +132,21 @@
 .dash-scope .ih-photo img, .dash-scope .ih-photo svg { width: 100%; height: 100%; object-fit: cover; }
 
 /* Front bottom row: QR left, certificate dates middle, examiner right. */
-.dash-scope .ih-bottom { flex: 0 0 11.4mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; } /* 2026-12-07: ref bottom row is 11.41mm tall (border 33.68 to banner top 45.09); was 12.6mm. Content needs only ~10.6mm (QR 10.6mm, cert rows 10.6mm), so 11.4mm fits and lands the expiry row 0.07mm above the banner like the ref. */
+.dash-scope .ih-bottom { flex: 0 0 11.4mm; flex-shrink: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; } /* 2026-12-07: ref bottom row is 11.41mm tall (border 33.68 to banner top 45.09); was 12.6mm. Content needs only ~10.6mm (QR 10.6mm, cert rows 10.6mm), so 11.4mm fits and lands the expiry row 0.07mm above the banner like the ref. */
 .dash-scope .ih-qr { flex-shrink: 0; border: 0.3mm solid #0a63d0; border-radius: 1.2mm; background: #fff; overflow: hidden; }
 .dash-scope .ih-qr-wrap { position: relative; width: 11.3mm; height: 10.6mm; }
 .dash-scope .ih-qr-wrap > img { width: 100%; height: 100%; object-fit: fill; }
 .dash-scope .ih-qr-missing { display: flex; align-items: center; justify-content: center; font-size: 6pt; color: #666; background: #eee; width: 100%; height: 100%; }
 .dash-scope .ih-qr-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 4.4mm; height: 4.4mm; background: #fff; border-radius: 0.8mm; display: flex; align-items: center; justify-content: center; }
 .dash-scope .ih-qr-centre img { width: 3.8mm; height: auto; }
+.dash-scope .ih-cert .ih-field, .dash-scope .ih-cert .ih-label, .dash-scope .ih-cert .ih-value { line-height: 1.1; }
 .dash-scope .ih-cert { flex: 1 1 auto; min-width: 30.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.85mm; align-self: stretch; padding-top: 1.3mm; } /* 2026-12-07: cert no./dates must never truncate — column guaranteed 30.5mm (label 15.1 + gap 1.5 + value 13.6) */
 .dash-scope .ih-cert .ih-label { font-size: 6pt; }
 .dash-scope .ih-cert .ih-value { font-size: 6.6pt; overflow: visible; text-overflow: clip; }
 .dash-scope .ih-cert .ih-value.ih-value-date { font-size: 7.2pt; }
 .dash-scope .ih-value-date { color: #1c46a2; }
-.dash-scope .ih-examiner { flex: 0 0 25mm; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.2mm; padding-top: 1.5mm; } /* 2026-12-07: was expanding to 35.1mm (nowrap long examiner name) and squeezing the cert column; now clamped, long names wrap */
-.dash-scope .ih-examiner-signature { width: 20mm; height: auto; max-height: 5.0mm; object-fit: contain; } /* 2026-12-07: ref signature ink is 4.8mm tall; 7mm rendered it oversize */
+.dash-scope .ih-examiner { flex: 0 0 25mm; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.2mm; padding-top: 1.2mm; } /* 2026-12-07: was expanding to 35.1mm (nowrap long examiner name) and squeezing the cert column; now clamped, long names wrap */
+.dash-scope .ih-examiner-signature { width: 20mm; height: auto; max-height: 4.8mm; object-fit: contain; } /* 2026-12-07: ref signature ink is 4.8mm tall; 7mm rendered it oversize */
 .dash-scope .ih-examiner-script { font-family: Georgia, serif; font-style: italic; font-size: 7pt; color: #0f2440; line-height: 1.1; }
 .dash-scope .ih-examiner-label { width: 25mm; font-size: 7.0pt; font-weight: 800; color: #080808; line-height: 1.0; white-space: normal; } /* 2026-12-07: explicit 25mm width (same as the examiner column) so long examiner names wrap inside the column in every renderer — width:100% did not work: WeasyPrint sized the flex item to max-content and the label ran off the card */
 .dash-scope .ih-examiner-label span { color: #132860; }
@@ -157,6 +158,14 @@
    Wave: traced per column from the photos; front and back differ. */
 .dash-scope .ih-trade { flex: 0 0 4.3mm; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10pt; font-weight: 900; letter-spacing: .075em; overflow: hidden; }
 .dash-scope .ih-trade-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* 2026-12-07: banner + bottom wave PINNED to the card bottom (front only).
+   The bottom row used to grow when the examiner name wrapped (cert rows
+   inherited line-height normal, ~13.5mm in an 11.4mm row), pushing the
+   banner to ~49mm and squashing the wave to a sliver in Chrome print.
+   Absolute positions can never move, whatever the examiner name does. */
+.dash-scope .idcard-haris-front .ih-trade { position: absolute; left: 0; right: 0; top: 44.74mm; height: 4.3mm; flex: none; margin: 0; }
+.dash-scope .idcard-haris-front .ih-wave { position: absolute; left: 0; right: 0; top: 49.04mm; height: 3.4mm; flex: none; margin: 0; }
+
 .dash-scope .ih-trade-text { position: relative; z-index: 1; }
 .dash-scope .ih-wave { flex: 0 0 3.4mm; flex-shrink: 0; display: block; width: 100%; height: 3.4mm; margin-top: auto; }
 .dash-scope .ih-wave-back, .ih-wave-back { flex-basis: 5.5mm; height: 5.5mm; }
