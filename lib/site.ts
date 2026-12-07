@@ -12,14 +12,17 @@ export const company = {
     "Our highest priority is the reduction, if not elimination, of risks. By upholding rigorous standards, we aim to elevate industry benchmarks and offer the best possible service to our valued customers.",
 };
 
+/* Main header menu — same items and order as Times United (tuvinsp.com):
+ * Home, Inspection, Certifications, Calibration, Testing, Trainings, About Us.
+ * GTI logo and colours, linking to GTI's own pages. */
 export const mainNav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/services/iso", label: "ISO Certification" },
+  { href: "/services/inspection", label: "Inspection" },
+  { href: "/services/certification", label: "Certifications" },
   { href: "/services/calibration", label: "Calibration" },
-  { href: "/contact#complaints", label: "Complaints" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/services/testing", label: "Testing" },
+  { href: "/services/training", label: "Trainings" },
+  { href: "/about", label: "About Us" },
 ];
 
 /*
