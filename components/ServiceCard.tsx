@@ -9,6 +9,7 @@ export function ServiceCard({
   icon,
   image,
   alt,
+  items,
   level = "h3",
   action = "Read more",
 }: {
@@ -18,6 +19,7 @@ export function ServiceCard({
   icon: IconName;
   image: string;
   alt: string;
+  items?: string[];
   level?: "h2" | "h3";
   action?: string;
 }) {
@@ -41,7 +43,19 @@ export function ServiceCard({
       <div className="flex flex-1 flex-col p-6">
         <IconBadge name={icon} />
         <Title className="mt-5 text-2xl font-bold text-navy">{label}</Title>
-        <p className="mt-3 flex-1 text-sm leading-7 font-medium text-muted">{copy}</p>
+        <p className="mt-3 text-sm leading-7 font-medium text-muted">{copy}</p>
+        {items && items.length > 0 ? (
+          <ul className="mt-4 flex-1 space-y-1.5">
+            {items.map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm leading-6 font-medium text-navy/80">
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <span className="flex-1" aria-hidden="true" />
+        )}
         <span className="mt-6 inline-flex w-fit rounded-lg bg-navy px-5 py-2.5 text-sm font-bold tracking-wide text-white transition group-hover:bg-navy-deep">
           {action}
         </span>

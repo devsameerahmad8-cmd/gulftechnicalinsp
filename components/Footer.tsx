@@ -5,14 +5,11 @@ import { Icon } from "./Icons";
 import { Logo } from "./Logo";
 
 const industries = [
-  "Energy",
-  "Marine",
-  "Civil",
-  "Plants",
-  "Ports",
-  "Utilities",
-  "Infrastructure",
-  "Maintenance",
+  "Oil & Gas",
+  "Building & Infrastructure",
+  "Health care",
+  "Automotive",
+  "Marine & Off Shore",
 ];
 
 const solutions = [

@@ -9,7 +9,7 @@ export const company = {
   offices: "Dammam | Riyadh | Jeddah | Jubail",
   country: "Kingdom of Saudi Arabia",
   summary:
-    "We inspect lifting equipment and industrial plant, train the crews who use them, and advise teams who need a clear technical opinion. Surveyors are based across Saudi Arabia and write reports people can act on the same day.",
+    "Our highest priority is the reduction, if not elimination, of risks. By upholding rigorous standards, we aim to elevate industry benchmarks and offer the best possible service to our valued customers.",
 };
 
 export const mainNav = [
@@ -49,11 +49,20 @@ export const serviceLinks: {
   icon: IconName;
   image: string;
   alt: string;
+  items?: string[];
 }[] = [
   {
     href: "/services/inspection",
     label: "Inspection",
-    copy: "Cranes, lifting gear, pressure systems, and welded plant, checked on site and written up so a maintenance lead can act.",
+    copy: "Unlocking Potential, Ensuring Excellence: Your Trusted Partner in Inspection Services.",
+    items: [
+      "Loler & Puwer",
+      "Scaffolding Inspections",
+      "Height Safety Testing & Inspection",
+      "Elevator & Escalator Inspection",
+      "Pressure Vessel Inspections",
+      "Shipping Container Inspections",
+    ],
     icon: "clipboard",
     image: "/images/inspection.jpg",
     alt: "Gloved hands checking a crane hook",
@@ -61,7 +70,19 @@ export const serviceLinks: {
   {
     href: "/services/training",
     label: "Training",
-    copy: "Courses for riggers, supervisors, and inspectors, held at your yard or in one of our offices.",
+    copy: "Empowering Excellence: Comprehensive Training Solutions for Health and Safety Professionals.",
+    items: [
+      "Health & Safety",
+      "Equipment & Machine Operator",
+      "Rigging & Scaffolding",
+      "Lifting Operations",
+      "First Aid",
+      "Fire Safety",
+      "Lead Auditor",
+      "Train the Trainer",
+      "Environmental Management Control",
+      "Work at Heights & Rescue",
+    ],
     icon: "users",
     image: "/images/training.jpg",
     alt: "A crew reviewing an equipment drawing",
@@ -69,7 +90,17 @@ export const serviceLinks: {
   {
     href: "/services/certification",
     label: "Personal Certification",
-    copy: "A named record for the person who inspects, rigs, welds, or supervises, after a practical check and a written paper.",
+    copy: "Elevate Your Expertise: Gain global recognition, Enhanced credibility and increased opportunities.",
+    items: [
+      "Lifting Equipment Operator",
+      "Earthmoving Equipment Operator",
+      "MEWPs Opeators",
+      "FLT and Telehandler Operator",
+      "Scaffolding Crew",
+      "Rigger Level I, II, III",
+      "Underground Construction Equipment Operator",
+      "Woodworking Machine Operator",
+    ],
     icon: "badge",
     image: "/images/certification.jpg",
     alt: "An assessor watching a rigger work beside a crane hook",
@@ -77,7 +108,15 @@ export const serviceLinks: {
   {
     href: "/services/iso",
     label: "ISO Certification",
-    copy: "Help preparing a quality, environment, or safety system for ISO 9001, 14001, or 45001, through to the audit day.",
+    copy: "ISO Certification Services: Your Path to Quality, Compliance, and Global Recognition.",
+    items: [
+      "ISO 9001:2015 Quality Management System",
+      "ISO 45001:2018 Health and Safety Management System",
+      "ISO 14001:2015 Environmental Management System",
+      "ISO 27001:2013 Information Security Management System",
+      "ISO 22000:2018 Food Safety Management System",
+      "ISO 50001:2018 Energy Management System",
+    ],
     icon: "shield",
     image: "/images/iso.jpg",
     alt: "Three people reviewing a quality manual at a table",
@@ -85,7 +124,15 @@ export const serviceLinks: {
   {
     href: "/services/calibration",
     label: "Calibration",
-    copy: "Torque tools, pressure gauges, and load instruments read against a known standard, with the figures written on the certificate.",
+    copy: "Precision Assured: Calibration Services for Reliable and Accurate Measurements.",
+    items: [
+      "Dimensional Calibration",
+      "Pressure Calibration",
+      "Force Calibration",
+      "Torque Calibration",
+      "Temperature Calibration",
+      "Mass Calibration",
+    ],
     icon: "gauge",
     image: "/images/calibration.jpg",
     alt: "Gloved hands calibrating a torque tool beside a pressure gauge",
@@ -93,7 +140,15 @@ export const serviceLinks: {
   {
     href: "/services/testing",
     label: "Testing",
-    copy: "Material and weld checks that sit beside the inspection: hardness, penetrant, and the samples the specification asks for.",
+    copy: "Strength in Accuracy: Materials Testing Services for Reliable Performance and Quality Assurance.",
+    items: [
+      "Construction Material Testing",
+      "Non-Destructive Testing",
+      "Façade / AAMA Testing",
+      "Pull Out Load Testing",
+      "PAT / Electrical Safety Testing",
+      "Painting/Coating Thickness Testing",
+    ],
     icon: "flask",
     image: "/images/testing.jpg",
     alt: "A surveyor checking a weld with dye penetrant",

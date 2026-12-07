@@ -102,17 +102,21 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
         ["WPS No.", record.wpsNo || "—"],
         ["Electrode Class", record.electrodeClass || "—"],
         ["Reference ID", record.referenceId || "—"],
+        ["Sticker No.", record.stickerNo || "—"],
         ["Date of Issue", fmtDate(record.issueDate)],
         ["Expiry Date", fmtDate(record.expiryDate)],
+        ["GTI Contact Number", "+966 50 962 4697"],
       ]
     : [
         ["Company", record.company],
         ["ID / Iqama No.", record.iqama],
         ["Employee No.", record.employeeNo || "—"],
         ["Reference ID", record.referenceId || "—"],
+        ["Sticker No.", record.stickerNo || "—"],
         ["Date of Issue", fmtDate(record.issueDate)],
         ["Expiry Date", fmtDate(record.expiryDate)],
         ["Examiner", record.examiner || "—"],
+        ["GTI Contact Number", "+966 50 962 4697"],
       ];
 
   return (

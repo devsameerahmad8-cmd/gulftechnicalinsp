@@ -25,7 +25,7 @@ type ClientReview = {
 };
 
 /*
- * Homepage reviews: the 4 reviews Sameer supplied on 2026-12-01.
+ * Homepage reviews: the 6 reviews from Times United, word for word.
  * Sameer confirmed Times United is also their company group, so these
  * reviews may be used on the GTI site. ONE CHANGE ONLY was made to the
  * supplied wording: "Times United" was replaced with
@@ -54,6 +54,16 @@ const clientReviews: ClientReview[] = [
       "Gulf Technical Inspection conducted a comprehensive audit of our processes, and the results were invaluable. Their auditors were thorough, meticulous, and provided clear recommendations for improvement. The audit not only ensured compliance with regulations but also identified areas for optimization. We are impressed with the professionalism and competence displayed by Gulf Technical Inspection during the auditing process.",
     name: "Faheem Ahmad",
   },
+  {
+    quote:
+      "Gulf Technical Inspection's commitment to training excellence is truly commendable. The trainers demonstrated a deep understanding of our industry's nuances, creating a program that resonated with our team. The interactive sessions, coupled with real-world examples, made the learning experience both enjoyable and insightful. Our team members left the training sessions equipped with practical skills and a renewed sense of enthusiasm. We look forward to engaging with Gulf Technical Inspection for future training needs.",
+    name: "Arun Raveendra",
+  },
+  {
+    quote:
+      "We engaged Gulf Technical Inspection for a critical inspection project, and their performance exceeded our high expectations. The inspection team displayed a high level of professionalism, ensuring that every aspect of our processes was thoroughly examined. Their meticulous approach not only identified existing issues but also provided proactive recommendations for improvement. The detailed inspection report was presented in a clear and accessible manner, making it easy for our team to implement necessary changes. Gulf Technical Inspection's dedication to quality and precision in their inspection services sets them apart as a reliable partner in maintaining operational excellence.",
+    name: "M Khan",
+  },
 ];
 
 /*
@@ -78,13 +88,10 @@ export default function HomePage() {
         <HeroBackground />
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl items-end px-4 py-16 sm:px-6 sm:py-20 lg:items-center">
           <div className="max-w-2xl pb-4 lg:pb-0">
-            <p className="hero-copy text-xs font-bold tracking-[0.28em] text-sky uppercase">Delivering confidence</p>
             <h1 className="hero-copy-delay mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Precise inspection for sites across the Gulf.
+              Elevate Confidence, Ensure Excellence: Your Trusted Partner in Third-Party Inspection, Testing, &amp;
+              Certification in KSA.
             </h1>
-            <p className="hero-copy-delay mt-6 max-w-xl text-lg leading-8 font-medium text-white/90">
-              {company.name} supports energy, marine, and industrial teams in Saudi Arabia with field surveys, practical training, and calm technical advice.
-            </p>
             <div className="hero-copy-delay mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact"
@@ -155,16 +162,16 @@ export default function HomePage() {
             <div className="min-w-0">
               <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Who we are</p>
               <h2 className="mt-3 text-[1.35rem] font-extrabold tracking-tight text-balance text-navy uppercase sm:text-3xl lg:text-[2.05rem] lg:leading-snug">
-                Industry leader in{" "}
-                <span className="text-sky">inspection, testing, calibration, certification &amp; training</span>{" "}
-                services
+                Industry leader in inspection, testing, calibration, certification &amp; training services
               </h2>
               <div className="mt-4 h-1.5 w-20 rounded-full bg-gradient-to-r from-amber via-sky to-navy" aria-hidden="true" />
               <p className="mt-5 max-w-xl text-sm leading-7 font-medium text-navy/80 sm:text-base sm:leading-8">
-                Gulf Technical Inspection is a quality service provider offering third-party inspection,
-                testing, calibration, and management-systems auditing, plus certifications and training,
-                for government, semi-government, and private-sector clients — with quality control and
-                quality assurance aligned to international standards.
+                Gulf Technical Inspection has consistently maintained its position among the region&rsquo;s
+                prominent quality service providers for Third Party Inspection, Testing, Calibration and
+                Management Systems Auditing, Certifications and Trainings to Government, Semi-Government
+                entities as well as the private sector along with individuals who seek top-notch Quality
+                Control and Quality Assurance compliance according to international standards in different
+                fields.
               </p>
               <Link
                 href="/about"
@@ -187,8 +194,8 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Services</p>
-        <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Six ways we support a site.</h2>
+        <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">What we do</p>
+        <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Services</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {serviceLinks.map((service) => (
             <ServiceCard key={service.href} {...service} />
@@ -208,19 +215,48 @@ export default function HomePage() {
             />
           </div>
           <div>
-            <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Why GTI</p>
+            <p className="text-xs font-bold tracking-[0.28em] text-amber uppercase">Why Choose Us ?</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              Working toward safer equipment and a report you can use.
+              Benefits of choosing Gulf Technical Inspection for your lifting equipment inspections
             </h2>
-            <p className="mt-4 text-base leading-8 font-medium text-muted">
-              Gulf Technical Inspection surveys heavy equipment, lifting tools, and cranes for teams in Saudi Arabia. The work follows a quality system and the inspection method our clients already expect.
-            </p>
-            <p className="mt-3 text-base leading-8 font-medium text-muted">
-              Surveyors have spent years on these machines. The point of the visit is equipment that runs safely and still meets the rule that applies to that site.
-            </p>
-            <p className="mt-3 text-base leading-8 font-medium text-muted">
-              You can hand the file to a maintenance lead and know the photos, the limits, and the next action are in one place.
-            </p>
+            <ul className="mt-6 space-y-5">
+              <li>
+                <h3 className="text-base font-bold text-navy">Tailored Solutions</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  We understand that each individual and industry is unique. Our services are customizable to suit the unique requirements of your industry and assets.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-base font-bold text-navy">Cutting-edge Technology</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  We employ state-of-the-art technology and advanced equipment and methodologies for accurate and reliable results.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-base font-bold text-navy">Experience and Expertise</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  Experienced team with a comprehensive understanding of the latest regulations, operating nationwide, supported by a central planning team.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-base font-bold text-navy">Compliance Assurance</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  Ensure adherence to international standards and local regulations with our meticulous inspection, testing and certification processes.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-base font-bold text-navy">Timely and Efficient</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  We prioritize swift turnaround times without compromising the quality of our services. The company is known for its efficient service delivery.
+                </p>
+              </li>
+              <li>
+                <h3 className="text-base font-bold text-navy">Unique Approach</h3>
+                <p className="mt-1 text-base leading-8 font-medium text-muted">
+                  Innovative approach to inspections with online tools to add value including 24/7 access to inspection reports
+                </p>
+              </li>
+            </ul>
             <Link
               href="/about"
               className="mt-7 inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
@@ -317,7 +353,8 @@ export default function HomePage() {
           </h2>
           <div className="mx-auto mt-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-amber via-sky to-white/70" aria-hidden="true" />
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 font-medium text-white/80">
-            Surveyors work with crews on energy, marine, civil, plant, and port sites across Saudi Arabia.
+            As a trusted partner we offers innovative solutions that go beyond simple compliance to regulations
+            and standards thereby reducing risk, improving performance and maintaining the integrity of assets.
           </p>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {clientLogos.map((logo) => (
@@ -354,11 +391,11 @@ export default function HomePage() {
               </h2>
               <div className="mx-auto mt-5 h-1.5 w-20 rounded-full bg-gradient-to-r from-navy via-sky to-amber" aria-hidden="true" />
               <p className="mx-auto mt-5 max-w-xl text-base leading-8 font-medium text-muted">
-                Four teams, in their own words.
+                Six teams, in their own words.
               </p>
             </div>
             <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:gap-6 lg:grid-cols-2">
-              {clientReviews.slice(0, 4).map((review) => (
+              {clientReviews.map((review) => (
                 <article
                   key={review.name}
                   className="group relative flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 shadow-md shadow-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 sm:p-8"
