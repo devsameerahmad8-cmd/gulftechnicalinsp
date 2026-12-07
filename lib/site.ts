@@ -73,9 +73,7 @@ export const serviceLinks: {
     copy: "Empowering Excellence: Comprehensive Training Solutions for Health and Safety Professionals.",
     items: [
       "Health & Safety",
-      "Equipment & Machine Operator",
       "Rigging & Scaffolding",
-      "Lifting Operations",
       "First Aid",
       "Fire Safety",
       "Lead Auditor",

@@ -36,6 +36,11 @@ type ClientReview = {
 const clientReviews: ClientReview[] = [
   {
     quote:
+      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we meet industry standards. The insightful reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
+    name: "Zafar Iqbal",
+  },
+  {
+    quote:
       "We engaged Gulf Technical Inspection for training sessions, and the experience was exceptional. The trainers demonstrated a deep understanding of our industry, and the customized programs were both engaging and informative. Our team gained valuable skills and knowledge, contributing significantly to our overall performance. Kudos to Gulf Technical Inspection for their commitment to excellence in training.",
     name: "Yair Farooq",
   },
@@ -43,11 +48,6 @@ const clientReviews: ClientReview[] = [
     quote:
       "Gulf Technical Inspection's consulting services were instrumental in helping us navigate complex challenges. Their team of experts offered practical solutions tailored to our specific needs. The strategic advice provided not only addressed our immediate concerns but also positioned us for long-term success. We appreciate their collaborative approach and highly recommend their consulting services.",
     name: "Mosab Mohamed Mosbah",
-  },
-  {
-    quote:
-      "Gulf Technical Inspection delivered top-notch inspection services that exceeded our expectations. Their attention to detail and thorough examination of our processes ensured that we meet industry standards. The insightful reports provided valuable insights, enabling us to enhance our operational efficiency. Highly recommended for their professionalism and expertise.",
-    name: "Zafar Iqbal",
   },
   {
     quote:
@@ -201,6 +201,14 @@ export default function HomePage() {
             <ServiceCard key={service.href} {...service} />
           ))}
         </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center rounded-lg bg-amber px-6 py-3.5 text-sm font-bold tracking-wide text-navy-deep shadow-md transition hover:bg-[#f0a048] sm:px-8"
+          >
+            Get a quote
+          </Link>
+        </div>
       </section>
 
       <section className="bg-sky-soft/60">
@@ -328,6 +336,14 @@ export default function HomePage() {
               </div>
             </div>
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center rounded-lg bg-amber px-6 py-3.5 text-sm font-bold tracking-wide text-navy-deep shadow-md transition hover:bg-[#f0a048] sm:px-8"
+          >
+            Get a quote
+          </Link>
         </div>
       </section>
 

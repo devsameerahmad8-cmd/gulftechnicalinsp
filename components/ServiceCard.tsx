@@ -11,7 +11,7 @@ export function ServiceCard({
   alt,
   items,
   level = "h3",
-  action = "Read more",
+  action = "Learn more",
 }: {
   href: string;
   label: string;
