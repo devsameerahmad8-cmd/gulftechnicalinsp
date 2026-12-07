@@ -80,13 +80,11 @@ body {
   }
 }
 
-@supports (animation-timeline: view()) {
-  #main > section {
-    animation: rise-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 18%;
-  }
-}
+/* Scroll-reveal removed on purpose: sections used to start at opacity 0
+   under @supports (animation-timeline: view()) and only appeared once
+   scrolled into view, so a freshly opened page (e.g. Inspection) could
+   look blank / "not opening" until the visitor scrolled. Every section
+   is visible immediately now; the hero keeps its own load fade. */
 
 a.glass,
 article.glass,

@@ -136,7 +136,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${company.email}`}
-                  className="inline-flex max-w-full items-center gap-3 break-all transition hover:text-sky"
+                  className="inline-flex max-w-full items-center gap-3 text-[13px] break-all transition hover:text-sky"
                 >
                   <Icon name="mail" className="h-4 w-4 shrink-0 text-sky" />
                   {company.email}

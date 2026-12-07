@@ -36,7 +36,7 @@ export function ServiceAside({ active }: { active: string }) {
         <p className="mt-3 text-sm leading-6 font-medium text-white/85">
           Write or call. A coordinator replies within 24 hours.
         </p>
-        <p className="mt-5 text-sm font-medium">
+        <p className="mt-5 text-[13px] leading-6 font-medium">
           Email:{" "}
           <a href={`mailto:${company.email}`} className="break-all text-sky underline decoration-sky/40 underline-offset-4">
             {company.email}

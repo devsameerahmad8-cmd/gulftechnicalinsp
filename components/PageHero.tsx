@@ -19,13 +19,13 @@ export function PageHero({
           alt={imageAlt}
           fill
           priority
-          className="drift object-cover brightness-[1.05] contrast-[1.04] saturate-[1.08]"
+          className="drift object-cover"
           sizes="100vw"
         />
       ) : (
         <div className="mesh absolute inset-0 bg-navy" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/72 via-navy/52 to-navy/28" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/85 via-navy/65 to-navy/30" />
       <div className="relative mx-auto flex min-h-[260px] max-w-7xl flex-col justify-end px-4 py-14 sm:min-h-[340px] sm:px-6 sm:py-16">
         <div className="max-w-3xl">
           {kicker ? (
