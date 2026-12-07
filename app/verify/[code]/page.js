@@ -2,7 +2,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { loadRecords, fmtDate, isExpired } from '../../../lib/dashboard/store';
-import { VerificationCertificate } from '../../../components/VerificationCertificate';
+import { VerificationCertificate, printVerificationResult } from '../../../components/VerificationCertificate';
 
 function VerifyInner() {
   const params = useParams();
@@ -43,7 +43,7 @@ function VerifyInner() {
         <div>
           {isExpired(rec) && <p><strong>Note: this certificate has expired</strong> (expiry {fmtDate(rec.expiryDate)}).</p>}
           <VerificationCertificate record={rec} />
-          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => window.print()}>Print</button></p>
+          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => printVerificationResult()}>Print</button></p>
         </div>
       )}
     </div>
