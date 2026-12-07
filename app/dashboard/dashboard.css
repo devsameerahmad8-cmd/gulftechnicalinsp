@@ -101,17 +101,17 @@
 /* Front header: pale gradient, shield left, divider, title + sub.
    No saturated top band: in the photo the header is pale right up to
    the 0.35mm border; the old ::before band made the top too heavy. */
-.dash-scope .ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.55mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
-.dash-scope .ih-shield { height: 11.7mm; width: 11.4mm; flex-shrink: 0; position: relative; z-index: 1; margin-top: 1.25mm; margin-right: 1.15mm; }
-.dash-scope .ih-head-div { width: 0.25mm; height: 10.5mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.3mm; margin-right: 1.85mm; }
-.dash-scope .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 4.0mm; }
+.dash-scope .ih-head { position: relative; flex: 0 0 13.15mm; flex-shrink: 0; display: flex; align-items: flex-start; padding: 0 3mm 0 5.05mm; background: linear-gradient(180deg, #e9f2fc 0%, #f8fafc 50%, #eef5fd 100%); border-bottom: 0.25mm solid #0f5ce8; overflow: hidden; }
+.dash-scope .ih-shield { height: 13.15mm; width: 11.7mm; flex-shrink: 0; position: relative; z-index: 1; margin-top: -0.3mm; margin-right: 1.28mm; } /* 2026-12-07: ref shield ink is 11.14 x 12.64mm at x 5.67..16.81, y 0.48..13.12 (nearly full header height); the 11.7mm img rendered ink only 10.91 x 11.17mm starting 1.95mm down. File ink fills 0.024..0.976 x, 0.033..0.994 y of the PNG, so img 11.7 x 13.15mm at margin-top -0.3mm lands the ink exactly on the ref box; -0.3mm only clips transparent PNG top (header overflow hidden). */
+.dash-scope .ih-head-div { width: 0.25mm; height: 8.0mm; background: #0b2a5e; flex-shrink: 0; position: relative; z-index: 1; margin-top: 2.95mm; margin-right: 0.95mm; } /* 2026-12-07: ref divider spans y 3.28..11.27mm (8.0mm), not 2.65..13.15; margin-right 1.85 -> 0.95 so the title glyph lands at 19.68mm like the ref (was 20.64mm). */
+.dash-scope .ih-head-text { position: relative; z-index: 1; min-width: 0; margin-top: 3.8mm; } /* 2026-12-07: title top was 0.2mm low in Chrome (4.85 vs ref 4.65mm); -0.2mm here, sub margin +0.2mm below so the sub stays put. */
 .dash-scope .ih-title { font-family: 'Arial Narrow', 'Liberation Sans Narrow', 'Noto Sans Condensed', Arial, sans-serif; font-size: 10.3pt; font-weight: 900; color: #061d49; letter-spacing: .04em; line-height: 1.15; white-space: nowrap; text-shadow: 0.09mm 0 #061d49, -0.09mm 0 #061d49, 0 0.09mm #061d49, 0 -0.09mm #061d49; } /* 2026-12-07: title BOLD like reference — measured Chrome-print stems 0.42mm vs ref 0.60mm at same cap height; four same-colour shadows fatten each stem ~0.18mm (Arial Narrow Bold alone is too light). NOTE: WeasyPrint ignores text-shadow, so the preview shows the base 0.51mm weight; Chrome print is where the shadow applies. */
-.dash-scope .ih-sub { margin-top: 0.1mm; font-family: Arial, Helvetica, sans-serif; font-size: 5.0pt; font-weight: 700; letter-spacing: .19em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; } /* 2026-12-07: sub was too big in print (cap 1.52mm vs ref 1.14mm, width 53.5 vs 47.6mm); ref sub is regular-width bold, 5.0pt Arial matches */
+.dash-scope .ih-sub { margin-top: 0.3mm; font-family: Arial, Helvetica, sans-serif; font-size: 5.0pt; font-weight: 700; letter-spacing: .21em; color: #0b2a5e; text-align: left; padding-left: 3.4mm; line-height: 1.2; white-space: nowrap; } /* 2026-12-07: ref sub is 48.57mm wide, cap 1.09mm, left edge 23.02mm; the render was 46.78mm wide (letter-spacing .19em too tight) — .21em brings it to ~48.1mm. Left edge follows the title (stack fix above). */
 .dash-scope .ih-sub span { color: #0f5ce8; letter-spacing: 0; }
 .dash-scope .ih-topwave { position: absolute; left: 46mm; top: 0; width: 39.6mm; height: 13.15mm; z-index: 0; }
 
 /* Front body: fields left (blue bar), faint shield watermark, photo right. */
-.dash-scope .ih-body { position: relative; flex: 0 0 19.2mm; /* 2026-12-07: was 19.3mm; banner top sat ~0.1mm low vs the reference (44.96mm) */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
+.dash-scope .ih-body { position: relative; flex: 0 0 19.8mm; /* 2026-12-07: ref body is 20.02mm tall (divider 13.66 to bottom border 33.68); was 19.2mm, then 18.55mm in a first attempt that fixed the banner top but left the expiry row 1.6mm above the banner. 19.8mm + bottom 11.4mm matches the ref's section heights and keeps the photo's ~1mm clearance. */ flex-shrink: 0; display: flex; gap: 2mm; padding: 0 3mm 0 2.4mm; min-height: 0; }
 .dash-scope .ih-watermark { position: absolute; left: 55.25mm; top: 10.6mm; width: 13.1mm; height: 13.7mm; transform: translate(-50%, -50%); opacity: .22; z-index: 0; pointer-events: none; }
 .dash-scope .ih-fields { position: relative; z-index: 1; flex: 1; min-width: 0; border-left: 0.5mm solid #0f5ce8; padding: 2.3mm 0 0 1.5mm; display: flex; flex-direction: column; justify-content: flex-start; gap: 1.1mm; }
 .dash-scope .ih-field { display: flex; align-items: baseline; gap: 1.5mm; min-width: 0; }
@@ -132,7 +132,7 @@
 .dash-scope .ih-photo img, .dash-scope .ih-photo svg { width: 100%; height: 100%; object-fit: cover; }
 
 /* Front bottom row: QR left, certificate dates middle, examiner right. */
-.dash-scope .ih-bottom { flex: 0 0 12.6mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; }
+.dash-scope .ih-bottom { flex: 0 0 11.4mm; flex-shrink: 0; display: flex; align-items: center; gap: 2.5mm; padding: 0 3mm; border-top: 0.2mm solid #bcd8f5; } /* 2026-12-07: ref bottom row is 11.41mm tall (border 33.68 to banner top 45.09); was 12.6mm. Content needs only ~10.6mm (QR 10.6mm, cert rows 10.6mm), so 11.4mm fits and lands the expiry row 0.07mm above the banner like the ref. */
 .dash-scope .ih-qr { flex-shrink: 0; border: 0.3mm solid #0a63d0; border-radius: 1.2mm; background: #fff; overflow: hidden; }
 .dash-scope .ih-qr-wrap { position: relative; width: 11.3mm; height: 10.6mm; }
 .dash-scope .ih-qr-wrap > img { width: 100%; height: 100%; object-fit: fill; }
