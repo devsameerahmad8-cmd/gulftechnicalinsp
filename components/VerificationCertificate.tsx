@@ -130,7 +130,17 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
   const sigSrc = examinerSigSrc(record);
 
   return (
-    <div className="relative overflow-hidden rounded-md border-[1.5px] border-[#16233a] bg-white shadow-sm">
+    <>
+      {/* Print: only this result card prints — no page header, form,
+          buttons, footer or blank pages. The card is the whole print. */}
+      <style>{`@media print {
+  @page { size: A4; margin: 12mm; }
+  body * { visibility: hidden !important; }
+  .verification-print-area, .verification-print-area * { visibility: visible !important; }
+  .verification-print-area { position: absolute !important; left: 0; right: 0; top: 0; width: 100%; max-width: 170mm; margin: 0 auto !important; }
+  .verification-print-watermark { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}`}</style>
+    <div className="verification-print-area relative overflow-hidden rounded-md border-[1.5px] border-[#16233a] bg-white shadow-sm">
       <Corner />
       <Corner flip />
 
@@ -138,7 +148,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
           all content — low opacity so no text is hidden. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        className="verification-print-watermark pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage: "url(/card-logos/gti-shield.png)",
           backgroundRepeat: "repeat",
@@ -168,7 +178,10 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
             className="mx-auto h-[132px] w-[112px] rounded-lg border border-navy/15 object-cover"
           />
         ) : (
-          <div className="mx-auto grid h-[132px] w-[112px] place-items-center rounded-lg bg-navy text-3xl font-bold text-white">
+          <div
+            className="mx-auto grid h-[132px] w-[112px] place-items-center rounded-lg bg-navy text-3xl font-bold text-white"
+            style={{ printColorAdjust: "exact" }}
+          >
             {initials(record.name)}
           </div>
         )}
@@ -203,34 +216,29 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
           </p>
         ) : null}
 
-        {/* Signatures + QR */}
-        <div className="mx-auto mt-7 flex max-w-xl items-end justify-between gap-4 border-t border-navy/20 pt-5">
-          <div className="flex-1 text-left">
-            <div className="h-9" aria-hidden="true" />
-            <div className="border-t border-navy/30 pt-1">
-              <p className="text-xs font-bold text-navy">General Manager</p>
+        {/* One signature only — the record's examiner. No second
+            General Manager / Cluster Director signature alongside it. */}
+        <div className="mx-auto mt-7 flex max-w-xl items-end justify-between gap-6 border-t border-navy/20 pt-5">
+          <div className="text-left">
+            {sigSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={sigSrc}
+                alt={`Signature of ${record.examiner}`}
+                className="h-9 object-contain"
+              />
+            ) : (
+              <p className="font-serif text-2xl text-navy italic">{record.examiner || "—"}</p>
+            )}
+            <div className="mt-1 border-t border-navy/30 pt-1">
+              <p className="text-xs font-bold text-navy">{record.examiner || "—"}</p>
+              <p className="text-[11px] font-medium text-muted">Examiner</p>
             </div>
           </div>
           <div className="shrink-0 text-center">
             <Qr text={url} size={104} />
             <p className="mt-2 text-xs font-bold text-navy">{code}</p>
             <p className="text-[11px] font-medium text-muted">Scan to verify</p>
-          </div>
-          <div className="flex-1 text-right">
-            {sigSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={sigSrc}
-                alt={`Signature of ${record.examiner}`}
-                className="ml-auto h-9 object-contain"
-              />
-            ) : (
-              <p className="font-serif text-2xl text-navy italic">{record.examiner || "—"}</p>
-            )}
-            <div className="border-t border-navy/30 pt-1">
-              <p className="text-xs font-bold text-navy">{record.examiner || "—"}</p>
-              <p className="text-[11px] font-medium text-muted">Cluster Director</p>
-            </div>
           </div>
         </div>
 
@@ -247,5 +255,6 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
         </p>
       </div>
     </div>
+    </>
   );
 }
