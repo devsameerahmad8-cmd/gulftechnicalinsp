@@ -186,7 +186,7 @@
 .dash-scope .ihb-contact svg { width: 2.6mm; height: 2.6mm; flex-shrink: 0; stroke: #fff; fill: none; }
 .dash-scope .ihb-contact-text { display: flex; flex-direction: column; min-width: 0; }
 .dash-scope .ihb-contact-text span { font-size: 4.4pt; }
-.dash-scope .ihb-contact-text span.ihb-contact-value-phone { font-size: 5.5pt; }
+.dash-scope .ihb-contact-text span.ihb-contact-value-phone { font-size: 4.8pt; }
 .dash-scope .ihb-contact:nth-child(1) { flex: 1.18; }
 .dash-scope .ihb-contact:nth-child(2) { flex: 1; }
 .dash-scope .ihb-contact:nth-child(3) { flex: 1.21; }
@@ -209,7 +209,7 @@
 .dash-scope .ihb-statement-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 .dash-scope .ihb-statement-box p, .dash-scope .ihb-statement-box .ihb-notgov { position: relative; z-index: 1; }
 .ihb-statement-box p { margin: 0; font-size: 5.5pt; line-height: 1.15; letter-spacing: .01em; color: #080808; font-weight: 700; }
-.dash-scope .ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 6.4pt; padding: 0.6mm 3mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
+.dash-scope .ihb-notgov { align-self: center; background: #0b3676; color: #fff; font-weight: 800; font-size: 7.0pt; padding: 0.4mm 1mm; border-radius: 3mm; white-space: nowrap; line-height: 1; }
 
 /* Print: front page 1, back page 2, each exactly one card-sized page. */
 .dash-scope .card-print .idcard-haris { page-break-after: always; break-after: page; }
