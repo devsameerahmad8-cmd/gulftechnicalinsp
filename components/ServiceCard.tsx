@@ -28,7 +28,7 @@ export function ServiceCard({
   return (
     <Link
       href={href}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_12px_36px_rgba(11,42,74,0.08)] transition hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(11,42,74,0.16)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-[0_12px_36px_rgba(11,42,74,0.08)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(11,42,74,0.16)]"
     >
       <span className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-amber via-sky to-navy" aria-hidden="true" />
       <div className="relative h-44 overflow-hidden sm:h-48">
@@ -42,7 +42,9 @@ export function ServiceCard({
         <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-navy/5 to-transparent" />
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <IconBadge name={icon} />
+        <span className="inline-block w-fit transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.04]">
+          <IconBadge name={icon} />
+        </span>
         <Title className="mt-5 text-2xl font-bold text-navy">{label}</Title>
         <p className="mt-3 text-sm leading-7 font-medium text-muted">{copy}</p>
         {items && items.length > 0 ? (

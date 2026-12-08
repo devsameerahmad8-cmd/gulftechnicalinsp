@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { HeroBackground } from "@/components/HeroBackground";
 import { Icon, IconBadge, type IconName } from "@/components/Icons";
 import { ServiceCard } from "@/components/ServiceCard";
+import { Reveal } from "@/components/Reveal";
 import { company, serviceLinks, telHref, whatsAppHref } from "@/lib/site";
 
 const steps: { title: string; copy: string; icon: IconName }[] = [
@@ -198,8 +199,10 @@ export default function HomePage() {
         <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Our Services</h2>
         <span className="mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-amber to-sky" aria-hidden="true" />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {serviceLinks.map((service) => (
-            <ServiceCard key={service.href} {...service} />
+          {serviceLinks.map((service, index) => (
+            <Reveal key={service.href} delay={(index % 3) * 90} className="h-full">
+              <ServiceCard {...service} />
+            </Reveal>
           ))}
         </div>
         <div className="mt-10 text-center">
@@ -228,7 +231,8 @@ export default function HomePage() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               Benefits of choosing Gulf Technical Inspection for your lifting equipment inspections
             </h2>
-            <ul className="mt-6 space-y-5">
+            <Reveal>
+              <ul className="mt-6 space-y-5">
               <li>
                 <h3 className="text-base font-bold text-navy">Tailored Solutions</h3>
                 <p className="mt-1 text-base leading-8 font-medium text-muted">
@@ -266,6 +270,7 @@ export default function HomePage() {
                 </p>
               </li>
             </ul>
+            </Reveal>
             <Link
               href="/about"
               className="mt-7 inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
@@ -311,9 +316,10 @@ export default function HomePage() {
               />
             </div>
           </div>
-          <ol className="grid gap-4">
-            {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-sm">
+          <Reveal>
+            <ol className="grid gap-4">
+              {steps.map((step, index) => (
+                <li key={step.title} className="lift flex gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-sm">
                 <IconBadge name={step.icon} />
                 <div>
                   <p className="text-xs font-bold tracking-[0.22em] text-amber uppercase">0{index + 1}</p>
@@ -323,6 +329,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          </Reveal>
         </div>
       </section>
 
@@ -374,11 +381,11 @@ export default function HomePage() {
             and standards thereby reducing risk, improving performance and maintaining the integrity of assets.
           </p>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {clientLogos.map((logo) => (
-              <div
-                key={logo.src}
-                className="group flex flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl bg-white px-3 pt-6 pb-4 shadow-lg shadow-navy-deep/40 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:ring-amber/60"
-              >
+            {clientLogos.map((logo, index) => (
+              <Reveal key={logo.src} delay={(index % 4) * 80} className="h-full">
+                <div
+                  className="group flex h-full flex-col items-center justify-between gap-3 overflow-hidden rounded-2xl bg-white px-3 pt-6 pb-4 shadow-lg shadow-navy-deep/40 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:ring-amber/60"
+                >
                 <span className="block h-1 w-10 rounded-full bg-gradient-to-r from-amber to-sky opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true" />
                 <Image
                   src={logo.src}
@@ -388,7 +395,8 @@ export default function HomePage() {
                   className={`max-h-16 w-auto max-w-full object-contain sm:max-h-20 ${"tone" in logo && logo.tone ? logo.tone : ""}`}
                 />
                 <p className="text-center text-xs leading-5 font-bold tracking-wide text-navy/80">{logo.name}</p>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -412,11 +420,11 @@ export default function HomePage() {
               </p>
             </div>
             <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:gap-6 lg:grid-cols-2">
-              {clientReviews.map((review) => (
-                <article
-                  key={review.name}
-                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 shadow-md shadow-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 sm:p-8"
-                >
+              {clientReviews.map((review, index) => (
+                <Reveal key={review.name} delay={(index % 2) * 90} className="h-full">
+                  <article
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 shadow-md shadow-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 sm:p-8"
+                  >
                   <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-sky to-amber" aria-hidden="true" />
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-navy text-2xl font-extrabold text-amber shadow-md" aria-hidden="true">
                     &ldquo;
@@ -435,6 +443,7 @@ export default function HomePage() {
                     <p className="mt-1 text-xs font-semibold tracking-wide text-sky uppercase">{review.company}</p>
                   ) : null}
                 </article>
+                </Reveal>
               ))}
             </div>
           </div>
