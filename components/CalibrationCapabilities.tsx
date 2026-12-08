@@ -187,10 +187,10 @@ const ICONS: Record<string, () => React.ReactNode> = {
 };
 
 /**
- * Rich capability cards: white card inside a thick blue-to-green
+ * Rich capability cards: white card inside a thick GTI navy-to-gold
  * gradient border, GTI's own coloured icon on top, bold centred
- * name in two lines — the rich look of the reference, GTI's own
- * icons and styling. 4 / 3 / 4 across on desktop, like the reference.
+ * name in two lines — GTI's own navy and gold styling.
+ * 4 / 3 / 4 across on desktop, like the reference.
  */
 export function CalibrationCapabilities({ items }: { items: string[] }) {
   return (
@@ -202,7 +202,7 @@ export function CalibrationCapabilities({ items }: { items: string[] }) {
         return (
           <div
             key={item}
-            className="rounded-sm bg-gradient-to-br from-[#0b7cc4] via-[#0a8a9e] to-[#00a651] p-[5px] shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+            className="rounded-sm bg-gradient-to-br from-[#0b2a4a] via-[#071e36] to-[#e0892f] p-[5px] shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="flex h-full min-h-[185px] flex-col items-center justify-center gap-3 bg-white px-3 py-6 text-center">
               <Icon />
