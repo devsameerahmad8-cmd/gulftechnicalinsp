@@ -14,7 +14,9 @@ export default function RecordPage() {
   const [msg, setMsg] = useState('');
   const [copied, setCopied] = useState(false);
   const [printTarget, setPrintTarget] = useState(null); // 'card' (front + back) | 'certificate' | null
+  const [pdfBusy, setPdfBusy] = useState(false);
   const autoPrinted = useRef(false);
+  const cardRef = useRef(null);
   const isNew = search.get('new') === '1';
   useEffect(() => {
     loadRecords().then((list) => setRec(list.find((r) => r.id === params.id) || null));
@@ -67,6 +69,21 @@ export default function RecordPage() {
     setTimeout(tick, 200);
   }
 
+  async function downloadPdf() {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    setMsg('Preparing PDF…');
+    try {
+      const { downloadCardPdf } = await import('../../../../lib/dashboard/card-pdf');
+      const code = String(rec.certNo || 'card').replace(/[^\w.-]+/g, '');
+      await downloadCardPdf(cardRef.current, 'gti-card-' + code + '.pdf');
+      setMsg('PDF downloaded — front, then back.');
+    } catch (err) {
+      setMsg('Could not build the PDF. ' + ((err && err.message) || 'Try Print Card — front & back.'));
+    }
+    setPdfBusy(false);
+  }
+
   function copyLink() {
     if (navigator.clipboard) navigator.clipboard.writeText(verificationUrl(rec));
     setCopied(true);
@@ -99,6 +116,7 @@ export default function RecordPage() {
               <button className="btn" type="button" onClick={() => setView('card')}>View Card</button>
               <button className="btn ghost" type="button" onClick={() => setView('certificate')}>View Certificate</button>
               <button className="btn ghost" type="button" onClick={() => doPrint('card')}>Print Card — front &amp; back</button>
+              <button className="btn ghost" type="button" disabled={pdfBusy} onClick={downloadPdf}>{pdfBusy ? 'Preparing PDF…' : 'Download PDF'}</button>
               <Link className="btn ghost" href="/dashboard/cards">All Cards</Link>
             </div>
           </div>
@@ -108,6 +126,7 @@ export default function RecordPage() {
           <button className={view === 'card' ? 'btn' : 'btn ghost'} onClick={() => setView('card')}>Card</button>
           <button className={view === 'certificate' ? 'btn' : 'btn ghost'} onClick={() => setView('certificate')}>Certificate</button>
           <button className="btn ghost" onClick={() => doPrint('card')}>Print Card — front &amp; back</button>
+          <button className="btn ghost" type="button" disabled={pdfBusy} onClick={downloadPdf}>{pdfBusy ? 'Preparing PDF…' : 'Download PDF'}</button>
           <button className="btn ghost" onClick={() => doPrint('certificate')}>Download / Print Certificate</button>
           <Link className="btn ghost" href={'/dashboard/records/' + rec.id + '/edit'}>Edit</Link>
           <button className="btn danger" onClick={onDelete}>Delete</button>
@@ -133,19 +152,18 @@ export default function RecordPage() {
           {msg && <p style={{ marginTop: 10 }}>{msg}</p>}
         </div>
 
-        {view === 'card'
-          ? (isWelder(rec) ? <WelderCardView rec={rec} /> : <CardView rec={rec} />)
-          : (isWelder(rec) ? <WelderCertificateView rec={rec} /> : <CertificateView rec={rec} />)}
-        {view === 'card' && (
+        <div ref={cardRef} className={view === 'card' ? 'record-card-faces' : 'record-card-faces record-card-faces-parked'}>
+          {isWelder(rec) ? <WelderCardView rec={rec} uid="s" /> : <CardView rec={rec} uid="s" />}
           <div style={{ marginTop: 16 }}>
-            <h2 style={{ fontSize: 17, margin: '0 0 8px' }}>Back of the card</h2>
-            <CardBackView rec={rec} />
+            <h2 className="no-print" style={{ fontSize: 17, margin: '0 0 8px' }}>Back of the card</h2>
+            <CardBackView rec={rec} uid="sb" />
           </div>
-        )}
+        </div>
+        {view === 'certificate' && (isWelder(rec) ? <WelderCertificateView rec={rec} /> : <CertificateView rec={rec} />)}
         <p className="lead no-print" style={{ marginTop: 16 }}>
           {view === 'card'
-            ? 'This is the Card — front above, back below. It has no signature. Print Card gives you both sides.'
-            : 'This is the Certificate. The examiner\u2019s signature stays permanently on it.'}
+            ? 'This is the Card — front above, back below. The examiner signature is on the front. Download PDF or Print Card gives you both sides.'
+            : 'This is the Certificate. The examiner\u2019s signature stays permanently on it. Download PDF still saves the card.'}
         </p>
       </div>
 

@@ -32,7 +32,7 @@ export default function CardsPage() {
       <header className="page-head">
         <div>
           <div className="page-title">
-            <img src="/card-logos/gti-shield.png" alt="GTI shield" className="page-shield" width="44" height="44" />
+            <img src="/card-logos/gti-shield.webp" alt="GTI shield" className="page-shield" width="44" height="44" />
             <h1>Cards</h1>
           </div>
           <p className="lead">Operator cards — one per saved person. Open a card to print the front and back.</p>

@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "firebase": "^13.4.0",
+    "jspdf": "^2.5.2",
+    "modern-screenshot": "^4.6.0",
     "next": "16.4.6",
+    "qrcode": "1.5.4",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "qrcode": "1.5.4"
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

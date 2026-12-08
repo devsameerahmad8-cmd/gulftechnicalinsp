@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../../lib/dashboard/store';
 import { getSession } from '../../lib/dashboard/session';
+import { CardView, CardBackView } from './Outputs';
 
 const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea'];
 
@@ -39,7 +40,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     name: '', iqama: '', employeeNo: 'NA', company: '', companyShort: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
     issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
-    modelLevel: '', photo: null, createdBy: '',
+    modelLevel: '', photo: null, examinerSignature: '', createdBy: '',
   };
   const [form, setForm] = useState(() => {
     const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
@@ -52,6 +53,10 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
+  const [sigMsg, setSigMsg] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfMsg, setPdfMsg] = useState('');
+  const cardRef = useRef(null);
   // Double-click guard: while a save is in flight the button is disabled,
   // so one entry can never be saved twice (that made a duplicate card).
   const [saving, setSaving] = useState(false);
@@ -109,6 +114,48 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     };
     reader.onerror = () => setPhotoMsg('Could not read that image.');
     reader.readAsDataURL(file);
+  }
+
+  function onSignature(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { setSigMsg('Please choose an image file.'); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 480 / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        set('examinerSignature', canvas.toDataURL('image/png'));
+        setSigMsg(scale < 1 ? 'Signature resized to fit the card.' : '');
+      };
+      img.onerror = () => setSigMsg('Could not read that image.');
+      img.src = dataUrl;
+    };
+    reader.onerror = () => setSigMsg('Could not read that image.');
+    reader.readAsDataURL(file);
+  }
+
+  const previewRec = { ...form, employeeNo: form.employeeNo || 'NA' };
+
+  async function downloadPdf() {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    setPdfMsg('');
+    try {
+      const { downloadCardPdf } = await import('../../lib/dashboard/card-pdf');
+      const code = (form.certNo || 'card').replace(/[^\w.-]+/g, '');
+      await downloadCardPdf(cardRef.current, 'gti-card-' + code + '.pdf');
+      setPdfMsg('PDF downloaded — front, then back.');
+    } catch (err) {
+      setPdfMsg('Could not build the PDF. ' + ((err && err.message) || 'Use Print on the saved card if this keeps happening.'));
+    }
+    setPdfBusy(false);
   }
 
   function submit(e) {
@@ -192,6 +239,7 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
       </label>
       <label>Company short name
         <input type="text" value={form.companyShort || ''} placeholder="Optional, e.g. EPTC" onChange={(e) => set('companyShort', e.target.value)} />
+        <span style={{ fontWeight: 400, color: '#667085' }}>Shown on the card only when the full company name is too long for one line.</span>
       </label>
       {showCompany && (
         <label>Add new company
@@ -229,12 +277,37 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
         </label>
       )}
 
+      <label className="full">Examiner signature (optional)
+        <span style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          {form.examinerSignature
+            ? <img src={form.examinerSignature} alt="Examiner signature preview" style={{ height: 42, width: 'auto', maxWidth: 160, objectFit: 'contain' }} />
+            : null}
+          <input type="file" accept="image/*" onChange={onSignature} style={{ border: 0, padding: 0 }} />
+          {form.examinerSignature && <button type="button" className="btn ghost" onClick={() => { set('examinerSignature', ''); setSigMsg(''); }}>Remove signature</button>}
+        </span>
+        {sigMsg && <span style={{ fontWeight: 400, color: '#667085' }}>{sigMsg}</span>}
+        {!form.examinerSignature && <span style={{ fontWeight: 400, color: '#667085' }}>If you leave this empty, Mehtab Ur Rahman and Ziad keep their saved signatures. Any other name is written in script.</span>}
+      </label>
+
       <label>Created by (your name)
         <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
         {lockedBy
           ? <span style={{ fontWeight: 400, color: '#667085' }}>Signed in as {lockedBy} — new cards are saved under your name.</span>
           : <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>}
       </label>
+
+      <div className="full card-live">
+        <h2>Card</h2>
+        <p className="card-live-note">Front and back fill in from the fields above. Download PDF saves both sides at card size (85.6 × 54 mm).</p>
+        <div className="btn-row" style={{ marginBottom: 0 }}>
+          <button className="btn" type="button" disabled={pdfBusy} onClick={downloadPdf}>{pdfBusy ? 'Preparing PDF…' : 'Download PDF'}</button>
+        </div>
+        {pdfMsg && <p className="card-live-note">{pdfMsg}</p>}
+        <div className="card-live-faces" ref={cardRef}>
+          <CardView rec={previewRec} uid="form" />
+          <CardBackView rec={previewRec} uid="formb" />
+        </div>
+      </div>
 
       <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>
     </form>
