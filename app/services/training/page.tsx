@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { ServiceAside } from "@/components/ServiceAside";
+import { TrainingCategories } from "@/components/TrainingCategories";
 
 export const metadata: Metadata = {
   title: "Training Services",
@@ -12,27 +13,11 @@ export const metadata: Metadata = {
  * Training page — content word by word from Times United
  * (tuvinsp.com/training/), swapping only the company name to
  * Gulf Technical Inspection. GTI layout only; no TU layout or design.
- * All 16 training categories, in TU's order.
+ * All 16 training categories, in TU's order, as a rich card grid
+ * with GTI's own icons and a READ MORE button on every card.
+ * Each READ MORE opens that category's own page
+ * (/services/training/<slug>-courses) with TU's course list.
  */
-const courses = [
-  "Health & Safety",
-  "First Aid",
-  "Fire Safety",
-  "Food Safety",
-  "Risk Assessment",
-  "Height & Rescue",
-  "Manual Handling",
-  "Lead Auditor",
-  "Accident Investigation",
-  "Working in Confined Spaces",
-  "Teaching & Training",
-  "Environmental Protection",
-  "Rigging & Slinging",
-  "Scaffolding Safety",
-  "Operator Training",
-  "Auditing & Inspection",
-];
-
 export default function TrainingPage() {
   return (
     <>
@@ -65,14 +50,9 @@ export default function TrainingPage() {
               We can provide your business with the most relevant training for your needs and help you to keep your workers competent and safe. Whether you&rsquo;re looking for off-the shelf or tailor-made, online instructor led, on or off-site training, we can help you can stay fully and legally compliant.
             </p>
           </div>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2">
-            {courses.map((course, index) => (
-              <li key={course} className="flex gap-3 rounded-xl border border-navy/10 bg-white px-4 py-3 text-sm font-medium text-navy shadow-sm">
-                <span className="font-bold text-sky">{index + 1}.</span>
-                {course}
-              </li>
-            ))}
-          </ol>
+          <div className="mt-10">
+            <TrainingCategories />
+          </div>
           <Link href="/contact" className="mt-8 inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-amber hover:text-navy-deep">
             Get a quote
           </Link>
