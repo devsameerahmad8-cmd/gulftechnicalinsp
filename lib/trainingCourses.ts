@@ -57,10 +57,10 @@ export const trainingCourses: SubTopic[] = [
   },
   {
     slug: "train-the-trainer-courses",
-    title: "Train the Trainer Courses",
+    title: "Operator Training Courses",
     sections: [
       {
-        title: "Train the Trainer Courses",
+        title: "Operator Training Courses",
         items: [
           "Mobile Crane Operator Training",
           "Mobile Elevated Work Platform (MEWP) Operator Training",
