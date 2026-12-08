@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceDetail } from "@/components/ServiceDetail";
-import { ServiceList } from "@/components/ServiceList";
+import { IsoStandards } from "@/components/IsoStandards";
 
 export const metadata: Metadata = {
   title: "ISO Certification",
@@ -11,6 +11,11 @@ export const metadata: Metadata = {
  * (tuvinsp.com/certification/), swapping only the company name to
  * Gulf Technical Inspection. GTI layout only; no TU layout or design.
  * Standards are in TU's order, including "ISO/IEC 27001:2013".
+ * The 6 standards show as rich navy/gold cards with a READ MORE
+ * each (like TU's reference grid), GTI's own icons — see
+ * components/IsoStandards.tsx. Each READ MORE opens that
+ * standard's own page, whose content is word by word from
+ * tuvinsp.com/certification/<slug>/ (see lib/isoStandards.ts).
  */
 const points = [
   {
@@ -35,15 +40,6 @@ const points = [
   },
 ];
 
-const standards = [
-  "ISO 9001:2015 Certification",
-  "ISO 14001:2015 Certification",
-  "ISO 45001:2018 Certification",
-  "ISO/IEC 27001:2013 Certification",
-  "ISO 50001:2018 Certification",
-  "ISO 22000:2018 Certification",
-];
-
 export default function IsoPage() {
   return (
     <ServiceDetail
@@ -54,14 +50,7 @@ export default function IsoPage() {
       lede="Gulf Technical Inspection is not just a service provider; we are your dedicated partner in achieving and maintaining ISO certifications that propel your organization towards excellence. Join us on this transformative journey, and let's build a future where your business thrives on the global stage. Contact us today to embark on your path to ISO certification success."
       points={points}
       pointsHeading="Why Choose Gulf Technical Inspection for ISO Certification?"
-      panel={<ServiceList items={standards} links={{
-        "ISO 9001:2015 Certification": "/services/iso/iso-9001-2015",
-        "ISO 14001:2015 Certification": "/services/iso/iso-14001-2015",
-        "ISO 45001:2018 Certification": "/services/iso/iso-45001-2018",
-        "ISO/IEC 27001:2013 Certification": "/services/iso/iso-iec-27001-2013",
-        "ISO 50001:2018 Certification": "/services/iso/iso-50001-2018",
-        "ISO 22000:2018 Certification": "/services/iso/iso-22000-2018",
-      }} />}
+      panel={<IsoStandards />}
     />
   );
 }
