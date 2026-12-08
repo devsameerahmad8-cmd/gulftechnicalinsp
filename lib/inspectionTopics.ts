@@ -27,39 +27,50 @@ export const inspectionTopics: InspectionTopic[] = [
     image: "/images/lifting-exam.jpg",
     alt: "A surveyor checking a crane hook and chain",
     intro:
-      "A thorough examination is the record that says a crane, hoist, or lifting accessory is still fit to lift its stated load. How often that visit is due depends on the type of gear and how it is used. Most items are looked at within twelve months, and many accessories within six.",
+      "Having a valid report of Thorough Examination is a statutory legal requirement. All your lifting equipment needs to be inspected at least every 12 months depending on the type and use ensuring your equipment is in safe working order. Regular LOLER and PUWER inspections can reduce downtime of your equipment keeping your operations running safely and efficiently.",
     sections: [
       {
-        title: "What the examination covers",
+        title: "What is LOLER?",
         paragraphs: [
-          "Lifting rules from several older regimes sit together in one visit: the machine, the accessories, and the way the lift is set up. If you already keep test records, the surveyor works from those and from the gear in front of them.",
-          "The same equipment can also fall under the rules for work equipment in general. The report says which scope was used, so the file is clear about what was checked.",
+          "LOLER brought together several pre-existing sets of legal requirements relating to lifting gear, combining them into a single, co-ordinated statutory inspection regime. LOLER effectively incorporates the Construction (Lifting Operations) Regulations 1961, the Lifting Plant and Equipment (Records of Test and Examination) Regulations 1992 and aspects of the Docks Regulations 1988. Those with an understanding of the legal requirements of the above mandatory regimes may therefore already be familiar with some aspects of the LOLER regulations.",
         ],
       },
       {
-        title: "What the visit is for",
+        title: "What is the purpose of LOLER?",
         paragraphs: [
-          "The point is the people who operate the gear and the people who stand near it. A lift that is the wrong tool, poorly kept, or past its mark is written down before it becomes an incident.",
+          "LOLER\u2019s principal purpose is to safeguard those operating or being in the proximity of any lifting equipment used in a working environment. In today\u2019s increasingly litigious society, employers must safeguard themselves from potential legal action resulting from the use of faulty, unsuitable or poorly maintained equipment. If they do not, any resulting penalties may be severe. We can advise further on examination and inspection criteria and the methods used to carry out the mandatory LOLER inspections.",
+          "It should be noted that although LOLER is the principal safeguarding mechanism relating to lifting equipment, such equipment may also be subject to the Provision and Use of Work Equipment Regulations 1998 (PUWER).",
         ],
       },
       {
-        title: "What the equipment must still do",
+        title: "How does LOLER work?",
+        paragraphs: [
+          "LOLER requires that any lifting equipment used or provided in a working environment must be:",
+        ],
         items: [
-          "Be strong enough, and the right design, for the load it is marked to lift.",
-          "Be installed so a falling object or a moving part is not left in someone’s path.",
-          "Be examined on a set interval by someone trained for that class of gear.",
-          "Carry a clear mark of its safe working load and any limit the operator needs.",
+          "Sufficiently robust and well-designed and fit for purpose to lift its specified load.",
+          "Installed and located in such a way as to minimise potential risks to health and safety. This would include, for example, any danger from falling objects or the accidental contact of lifting equipment with workers.",
+          "Subjected to regular and ongoing inspection and thorough examination by suitably trained and qualified personnel.",
+          "Adequately and clearly marked with sufficient information to ensure the safe and correct use of the equipment.",
         ],
       },
       {
-        title: "How often",
+        title: "Are there additional requirements?",
         paragraphs: [
-          "Accessories are commonly due every six months. Other lifting equipment is commonly due every twelve months, unless the use or the maker’s instruction shortens that. The client should be able to show that the examinations are actually being done.",
+          "Yes: LOLER lays down mandatory thorough examination periods for different equipment. These may, for example, mean compulsory examination of accessories every 6 months and other equipment covered by LOLER, every twelve months. Employers should also be able to demonstrate that they are actively complying with LOLER\u2019s mandatory examinations.",
+        ],
+      },
+      {
+        title: "Contact Us",
+        paragraphs: [
+          "All testing and inspection services, either under LOLER or for individual requirements, can be completed on-site or at one of our testing facilities. To make the process as simple as possible for you, all results can be accessed on our online portal after tests or inspections have taken place.",
+          "At Gulf Technical Inspection, we take pride in being your trusted partner for PUWER inspections. Elevate your safety standards and regulatory compliance by choosing our experienced team for all your inspection needs. Your safety and compliance with PUWER laws are our top priorities.",
+          "Contact info@gulftechnicalinspection.com or Call +966 50 962 4697",
         ],
       },
     ],
-    equipmentTitle: "Gear we examine under this scope",
-    equipmentLede: "Lifting machines and the accessories that hang from them, including:",
+    equipmentTitle: "Under LOLER and PUWER, We Offer LOLER Inspections For...",
+    equipmentLede: "All types of lifting equipment and lifting accessories, including:",
     equipment: [
       { title: "Tower lights", image: "/images/gear/tower-light.gif" },
       { title: "Rough terrain cranes", image: "/images/gear/rough-crane.gif" },
