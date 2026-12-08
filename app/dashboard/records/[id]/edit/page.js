@@ -19,9 +19,7 @@ export default function EditRecord() {
       <EntryForm
         initial={rec}
         submitLabel="Save changes"
-        onSubmit={(form) => {
-          updateRecord(rec.id, form).then(() => router.push('/dashboard/records/' + rec.id));
-        }}
+        onSubmit={(form) => updateRecord(rec.id, form).then(() => router.push('/dashboard/records/' + rec.id))}
       />
       <p style={{ marginTop: 16 }}><Link href={'/dashboard/records/' + rec.id}>Cancel — back to record</Link></p>
     </div>

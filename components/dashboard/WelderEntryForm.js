@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../../lib/dashboard/store';
+import { getSession } from '../../lib/dashboard/session';
 
 /**
  * Welder-only entry form — separate from the operator EntryForm, modelled
@@ -40,9 +41,12 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
     positionsQualified: 'F.H OH - FILLET', electrodeClass: 'E7018 R',
     fNo: '4', jointType: 'T (Plate To Pipe)', testMethod: 'Mechanical',
     placeOfIssue: '', issueDate: todayStr(), expiryDate: addMonthsStr(todayStr(), 6),
-    status: 'Enabled', photo: null,
+    status: 'Enabled', photo: null, createdBy: '',
   };
-  const [form, setForm] = useState(() => ({ ...defaults, ...(initial || {}) }));
+  const [form, setForm] = useState(() => {
+    const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
+    return { ...defaults, ...(initial || {}), createdBy: ((initial || {}).createdBy || remembered) };
+  });
   const [companies, setCompanies] = useState([]);
   const [inspectors, setInspectors] = useState([]);
   const [newCompany, setNewCompany] = useState('');
@@ -51,6 +55,22 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
   const [expiryTouched, setExpiryTouched] = useState(false);
+  // Double-click guard: while a save is in flight the button is disabled,
+  // so one entry can never be saved twice (that made a duplicate card).
+  const [saving, setSaving] = useState(false);
+  // An employee is signed in under their own login name: "Created by" is
+  // locked to that name, so their cards always land under them in the CEO
+  // dashboard. The CEO still types the name by hand.
+  const [lockedBy, setLockedBy] = useState(null);
+
+  useEffect(() => {
+    getSession().then((s) => {
+      if (s && s.role === 'employee') {
+        setLockedBy(s.name);
+        setForm((f) => ({ ...f, createdBy: s.name }));
+      }
+    });
+  }, []);
 
   useEffect(() => {
     loadCompanies().then(setCompanies);
@@ -96,16 +116,23 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
 
   function submit(e) {
     e.preventDefault();
+    if (saving) return;
+    setSaving(true);
+    try { window.localStorage.setItem('gti-created-by', (form.createdBy || '').trim()); } catch { /* ignore */ }
     const symbol = String(form.symbolId || '').trim();
-    onSubmit({
-      ...form,
-      trade: 'Welder',
-      recordType: 'welder',
-      certNo: symbol,
-      referenceId: symbol,
-      employeeNo: 'NA',
-      city: 'Dammam',
-    });
+    try {
+      const r = onSubmit({
+        ...form,
+        createdBy: lockedBy || form.createdBy,
+        trade: 'Welder',
+        recordType: 'welder',
+        certNo: symbol,
+        referenceId: symbol,
+        employeeNo: 'NA',
+        city: 'Dammam',
+      });
+      if (r && typeof r.then === 'function') r.catch(() => setSaving(false));
+    } catch { setSaving(false); }
   }
 
   const cardNo = form.symbolId ? 'GTI-' + String(form.symbolId).trim() : 'GTI-…';
@@ -242,7 +269,14 @@ export default function WelderEntryForm({ initial, submitLabel, onSubmit }) {
         {!form.photo && <span style={{ fontWeight: 400, color: '#667085' }}>If no photo is added, the card shows the silhouette placeholder.</span>}
       </label>
 
-      <div className="full"><button className="btn" type="submit">{submitLabel || 'Save'}</button></div>
+      <label>Created by (your name)
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
+        {lockedBy
+          ? <span style={{ fontWeight: 400, color: '#667085' }}>Signed in as {lockedBy} — new cards are saved under your name.</span>
+          : <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>}
+      </label>
+
+      <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>
     </form>
   );
 }

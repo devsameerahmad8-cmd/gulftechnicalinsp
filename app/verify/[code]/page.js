@@ -1,8 +1,8 @@
 'use client';
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { loadRecords, fmtDate, isExpired, verificationCode } from '../../../lib/dashboard/store';
-import { VerificationCertificate } from '../../../components/VerificationCertificate';
+import { loadRecords, fmtDate, isExpired } from '../../../lib/dashboard/store';
+import { VerificationCertificate, printVerificationResult } from '../../../components/VerificationCertificate';
 
 function VerifyInner() {
   const params = useParams();
@@ -11,7 +11,7 @@ function VerifyInner() {
   const [code, setCode] = useState('');
   useEffect(() => {
     const wanted = decodeURIComponent(params.code || '').trim().toUpperCase();
-    loadRecords().then((list) => {
+    loadRecords({ publicRead: true }).then((list) => {
       const found = list.find((r) =>
         verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
       ) || null;
@@ -19,10 +19,10 @@ function VerifyInner() {
     });
   }, [params.code]);
 
-  if (rec === undefined) return <div className="verify-shell"><h1>Verifying…</h1><p>Looking up this certificate.</p></div>;
+  if (rec === undefined) return <div><h1>Verifying…</h1><p>Looking up this certificate.</p></div>;
 
   return (
-    <div className="verify-shell">
+    <div>
       <h1>Certificate Verification</h1>
       <p className="lead">Gulf Technical Inspection — scan the QR code on a Card or Certificate, or open its verification link, to see the result here. No login needed.</p>
       <form className="form" style={{ display: 'block', maxWidth: 760, marginBottom: 20 }} onSubmit={(e) => { e.preventDefault(); if (code.trim()) router.push('/verify/' + encodeURIComponent(code.trim().toUpperCase())); }}>
@@ -43,7 +43,7 @@ function VerifyInner() {
         <div>
           {isExpired(rec) && <p><strong>Note: this certificate has expired</strong> (expiry {fmtDate(rec.expiryDate)}).</p>}
           <VerificationCertificate record={rec} />
-          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => window.print()}>Print</button></p>
+          <p style={{ marginTop: 16 }}><button className="btn" type="button" onClick={() => printVerificationResult()}>Print</button></p>
         </div>
       )}
     </div>
@@ -52,7 +52,7 @@ function VerifyInner() {
 
 export default function VerifyPage() {
   return (
-    <Suspense fallback={<div className="verify-shell"><h1>Verifying…</h1><p>Looking up this certificate.</p></div>}>
+    <Suspense fallback={<div><h1>Verifying…</h1><p>Looking up this certificate.</p></div>}>
       <VerifyInner />
     </Suspense>
   );

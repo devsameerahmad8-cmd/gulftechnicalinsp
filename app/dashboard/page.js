@@ -1,10 +1,16 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, fmtDate, isExpired } from '../../lib/dashboard/store';
+import { loadRecords, fmtDate, isExpired, hasCertificate } from '../../lib/dashboard/store';
 import { loadTodos } from '../../lib/dashboard/todos';
 
 const DAY = 24 * 60 * 60 * 1000;
+
+const ICON_CARD = (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v3h16V7H4Zm0 5v5h9v-5H4Z"/></svg>);
+const ICON_PERSON = (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4 0-7 2-7 4.5V20h14v-2.5C19 15 16 13 12 13Z"/></svg>);
+const ICON_PEOPLE = (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3ZM1 19v-1.5C1 15 4 13.5 8 13.5c1.2 0 2.3.2 3.2.7A6.4 6.4 0 0 0 9 19H1Zm14-5.5c4 0 7 1.5 7 3.5V19h-8a6.4 6.4 0 0 1-2.2-4.8c.9-.5 2-.7 3.2-.7Z"/></svg>);
+const ICON_DOC = (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>);
+const ICON_ID = (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm2 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2c-1.7 0-3 1-3 2.5V15h6v-1.5C8 12 6.7 11 5 11Zm7-3h6v2h-6V8Zm0 4h6v2h-6v-2Z"/></svg>);
 
 function daysToExpiry(rec) {
   if (!rec.expiryDate) return null;
@@ -18,40 +24,11 @@ function statusOf(rec) {
   return 'Valid';
 }
 
-function topCounts(list, field, n) {
-  const counts = {};
-  list.forEach((r) => {
-    const k = (r[field] || '—').trim() || '—';
-    counts[k] = (counts[k] || 0) + 1;
-  });
-  return Object.entries(counts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, n);
-}
-
-function MiniBars({ items, total }) {
-  if (!items.length) return <p className="stat-note">No data yet.</p>;
-  const max = Math.max(...items.map(([, n]) => n), 1);
-  return (
-    <div className="mini-bars">
-      {items.map(([label, n], i) => (
-        <div className="mini-bar-row" key={label}>
-          <span className="mini-bar-label">{label}</span>
-          <span className="mini-bar-track">
-            <span className={i === 0 ? 'mini-bar-fill sand' : 'mini-bar-fill'} style={{ width: Math.max(6, (n / max) * 100) + '%' }} />
-          </span>
-          <strong>{n}</strong>
-        </div>
-      ))}
-      {total > 0 && <div className="mini-bar-total">Total {total}</div>}
-    </div>
-  );
-}
-
 export default function Dashboard() {
   const [records, setRecords] = useState(null);
   const [todos, setTodos] = useState([]);
   const [loadError, setLoadError] = useState(false);
+  const [period, setPeriod] = useState('month');
 
   useEffect(() => {
     Promise.all([loadRecords(), loadTodos().catch(() => [])])
@@ -62,7 +39,7 @@ export default function Dashboard() {
   if (records === null) {
     return (
       <div>
-        <h1>Welcome Back</h1>
+        <h1>Dashboard</h1>
         <p className="lead">Gulf Technical Inspection — cards and certificates, at a glance.</p>
         <p>Loading your dashboard…</p>
       </div>
@@ -77,25 +54,55 @@ export default function Dashboard() {
 
   const inspectors = [...new Set(records.map((r) => (r.examiner || '').trim()).filter(Boolean))];
   const companies = [...new Set(records.map((r) => (r.company || '').trim()).filter(Boolean))];
-  const hasCertificatePdf = records.some((r) => r.certificatePdf && (r.certificatePdf.name || r.certificatePdf.dataUrl));
 
-  const checklist = [
-    { label: 'Create your first card', done: total > 0, href: '/dashboard/cards' },
-    { label: 'Add an inspector', done: inspectors.length > 0, href: '/dashboard/inspectors' },
-    { label: 'Add a company', done: companies.length > 0, href: '/dashboard/companies' },
-    { label: 'Upload a certificate', done: hasCertificatePdf, href: '/dashboard/certificates' },
+
+  const cityTiles = [
+    { name: 'Jeddah', slug: 'jeddah', cls: 'tile-grey' },
+    { name: 'Riyadh', slug: 'riyadh', cls: 'tile-blue' },
+    { name: 'Neom', slug: 'neom', cls: 'tile-red' },
+    { name: 'Jizan', slug: 'jizan', cls: 'tile-pink' },
+    { name: 'RedSea', slug: 'redsea', cls: 'tile-cyan' },
+    { name: 'Dammam', slug: 'dammam', cls: 'tile-orangered' },
   ];
-  const doneSteps = checklist.filter((c) => c.done).length;
-  const setupPct = Math.round((doneSteps / checklist.length) * 100);
+  const normCity = (c) => (c || '').trim().toLowerCase().replace(/\s+/g, '');
+  const cityCount = (name) => records.filter((r) => normCity(r.city) === normCity(name)).length;
+  const certsUploaded = records.filter(hasCertificate).length;
 
-  const byCity = topCounts(records, 'city', 5);
-  const byTrade = topCounts(records, 'trade', 5);
-  const byExaminer = topCounts(records, 'examiner', 5);
-  const byCompany = topCounts(records, 'company', 5);
-  const topCity = byCity[0];
-  const topTrade = byTrade[0];
-  const topExaminer = byExaminer[0];
-  const topCompany = byCompany[0];
+  // One-click result: Today / This week / This month, Asia/Karachi.
+  // Cards = records saved. Certificates = records with a certificate file.
+  const karachiDate = (iso) => {
+    if (!iso) return '';
+    try { return new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' }); }
+    catch { return (iso || '').slice(0, 10); }
+  };
+  const todayStr = karachiDate(new Date().toISOString());
+  const todayDate = new Date(todayStr + 'T00:00:00Z');
+  const dow = todayDate.getUTCDay(); // 0 Sun … 6 Sat
+  const weekStart = new Date(todayDate.getTime() - (((dow + 6) % 7) * DAY));
+  const weekStartStr = weekStart.toISOString().slice(0, 10);
+  const weekEnd = new Date(weekStart.getTime() + 6 * DAY);
+  const weekEndStr = weekEnd.toISOString().slice(0, 10);
+  const monthStr = todayStr.slice(0, 7);
+  const byPerson = {};
+  records.forEach((r) => {
+    const who = (r.createdBy || '').trim() || 'Not named';
+    const created = karachiDate(r.createdAt);
+    const cert = hasCertificate(r);
+    if (!byPerson[who]) byPerson[who] = { name: who, today: { cards: 0, certs: 0 }, week: { cards: 0, certs: 0 }, month: { cards: 0, certs: 0 } };
+    const p = byPerson[who];
+    if (created === todayStr) { p.today.cards += 1; if (cert) p.today.certs += 1; }
+    if (created >= weekStartStr && created <= weekEndStr) { p.week.cards += 1; if (cert) p.week.certs += 1; }
+    if (created.slice(0, 7) === monthStr) { p.month.cards += 1; if (cert) p.month.certs += 1; }
+  });
+  const periodRows = Object.values(byPerson)
+    .map((pp) => ({ name: pp.name, cards: pp[period].cards, certs: pp[period].certs }))
+    .sort((a, b) => (b.cards - a.cards) || a.name.localeCompare(b.name));
+  const periodTotals = periodRows.reduce((t, r) => ({ cards: t.cards + r.cards, certs: t.certs + r.certs }), { cards: 0, certs: 0 });
+  const periodLabel = period === 'today'
+    ? new Date(todayStr + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : period === 'week'
+      ? 'Monday ' + fmtDate(weekStartStr) + ' \u2013 Sunday ' + fmtDate(weekEndStr)
+      : new Date(todayStr + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   const soonest = [...expiringSoon].sort((a, b) => (a.expiryDate || '').localeCompare(b.expiryDate || '')).slice(0, 5);
   const recent = [...records].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, 5);
@@ -106,38 +113,50 @@ export default function Dashboard() {
   const gaugeFill = (validPct / 100) * arcLen;
 
   return (
-    <div>
-      <div className="dash-head">
+    <div className="dash-home">
+      <div className="tiles-topbar">
         <div>
-          <h1>Welcome Back</h1>
-          <p className="lead">Gulf Technical Inspection — cards and certificates, at a glance.</p>
+          <h1>Dashboard</h1>
+          <p>Gulf Technical Inspection — cards and certificates, at a glance.</p>
+          <p className="tiles-role">Employee view — generate cards and certificates, and see your own result below.</p>
         </div>
-        <div className="btn-row dash-actions">
-          <Link className="btn" href="/dashboard/new">+ New Entry</Link>
-          <Link className="btn ghost" href="/dashboard/cards">View Cards</Link>
-          <Link className="btn ghost" href="/dashboard/certificates">View Certificates</Link>
-          <Link className="btn ghost todo-btn" href="/dashboard/todos"><span className="nav-todo-check">✓</span> Todo List {openTodos > 0 && <span className="todo-badge">{openTodos} open</span>}</Link>
-        </div>
+        <div className="crumb">Home &gt; Dashboard</div>
+      </div>
+      <div className="tiles-row">
+        <Link className="tile tile-cyan" href="/dashboard/cards">
+          <span className="tile-body"><b>{total}</b><span className="tile-label">Cards Issued</span><span className="tile-icon">{ICON_CARD}</span></span>
+          <span className="tile-more">More info ›</span>
+        </Link>
+        <Link className="tile tile-green" href="/dashboard/inspectors">
+          <span className="tile-body"><b>{inspectors.length}</b><span className="tile-label">Inspectors</span><span className="tile-icon">{ICON_PERSON}</span></span>
+          <span className="tile-more">More info ›</span>
+        </Link>
+        <Link className="tile tile-orange" href="/dashboard/companies">
+          <span className="tile-body"><b>{companies.length}</b><span className="tile-label">Companies Registered</span><span className="tile-icon">{ICON_PEOPLE}</span></span>
+          <span className="tile-more">More info ›</span>
+        </Link>
+        <Link className="tile tile-red" href="/dashboard/certificates">
+          <span className="tile-body"><b>{certsUploaded}</b><span className="tile-label">Certificates Uploaded</span><span className="tile-icon">{ICON_DOC}</span></span>
+          <span className="tile-more">More info ›</span>
+        </Link>
+      </div>
+      <div className="tiles-cities">
+        {cityTiles.map((c) => (
+          <Link key={c.slug} className={'tile ' + c.cls} href={'/dashboard' + '/cities/' + c.slug}>
+            <span className="tile-body"><b>{cityCount(c.name)}</b><span className="tile-label">{c.name} Cards</span><span className="tile-icon">{ICON_ID}</span></span>
+            <span className="tile-more">Manage {c.name} ›</span>
+          </Link>
+        ))}
+      </div>
+      <div className="btn-row dash-actions">
+        <Link className="btn" href="/dashboard/new">+ New Entry</Link>
+        <Link className="btn ghost" href="/dashboard/cards">View Cards</Link>
+        <Link className="btn ghost" href="/dashboard/certificates">View Certificates</Link>
+        <Link className="btn ghost todo-btn" href="/dashboard/todos"><span className="nav-todo-check">✓</span> Todo List {openTodos > 0 && <span className="todo-badge">{openTodos} open</span>}</Link>
       </div>
       {loadError && <p className="login-error" style={{ marginBottom: 16 }}>Could not reach the saved data — showing an empty dashboard. Check your connection and refresh.</p>}
 
-      <div className="grid2 dash-top">
-        <div className="panel">
-          <h2>Getting Started</h2>
-          <p className="panel-note">Finish the setup below to get the most from your dashboard.</p>
-          <div className="progress-track"><span className="progress-fill" style={{ width: setupPct + '%' }} /></div>
-          <p className="panel-note"><strong>{setupPct}%</strong> complete — {doneSteps} of {checklist.length} steps done.</p>
-          <ul className="check-list">
-            {checklist.map((c) => (
-              <li key={c.label} className={c.done ? 'done' : ''}>
-                <span className="check-mark">{c.done ? '✓' : '○'}</span>
-                <Link href={c.href}>{c.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="panel">
+      <div className="panel dash-top">
           <h2>Certificates Valid</h2>
           <div className="gauge-wrap">
             <svg className="gauge" viewBox="0 0 180 100" width="180" height="100" aria-label={validPct + '% of certificates valid'}>
@@ -152,31 +171,47 @@ export default function Dashboard() {
             <div><b>{expired.length}</b><span>Expired</span></div>
           </div>
         </div>
-      </div>
 
-      <div className="stats dash-stats">
-        <div className="stat">
-          <b>{total}</b><span>Cards Issued</span>
-          <MiniBars items={byCity} total={total} />
-          <p className="stat-note">{topCity ? `${topCity[0]} — ${topCity[1]} of ${total} total` : 'No cards yet.'}</p>
+      <div className="panel dash-recent">
+        <h2>Your result — cards &amp; certificates</h2>
+        <p className="panel-note">How many cards and certificates each person created. Cards = records saved. Certificates = records with a certificate file uploaded. Names come from “Created by” on new entries — records saved before this change show as “Not named”.</p>
+        <div className="period-tabs" role="tablist" aria-label="Period">
+          <button type="button" role="tab" aria-selected={period === 'today'} className={period === 'today' ? 'active' : ''} onClick={() => setPeriod('today')}>Today</button>
+          <button type="button" role="tab" aria-selected={period === 'week'} className={period === 'week' ? 'active' : ''} onClick={() => setPeriod('week')}>This week</button>
+          <button type="button" role="tab" aria-selected={period === 'month'} className={period === 'month' ? 'active' : ''} onClick={() => setPeriod('month')}>This month</button>
         </div>
-        <div className="stat">
-          <b>{total}</b><span>Certificates</span>
-          <MiniBars items={byTrade} total={total} />
-          <p className="stat-note">{topTrade ? `${topTrade[0]} — ${topTrade[1]} of ${total} total` : 'No certificates yet.'}</p>
+        <p className="panel-note"><strong>{periodLabel}</strong></p>
+        <div className="tiles-row period-tiles">
+          <div className="tile tile-cyan">
+            <span className="tile-body"><b>{periodTotals.cards}</b><span className="tile-label">Cards created &mdash; {period === 'today' ? 'today' : period === 'week' ? 'this week' : 'this month'}</span><span className="tile-icon">{ICON_CARD}</span></span>
+          </div>
+          <div className="tile tile-red">
+            <span className="tile-body"><b>{periodTotals.certs}</b><span className="tile-label">Certificates created &mdash; {period === 'today' ? 'today' : period === 'week' ? 'this week' : 'this month'}</span><span className="tile-icon">{ICON_DOC}</span></span>
+          </div>
         </div>
-        <div className="stat">
-          <b>{inspectors.length}</b><span>Inspectors</span>
-          <MiniBars items={byExaminer} total={total} />
-          <p className="stat-note">{topExaminer ? `${topExaminer[0]} — ${topExaminer[1]} card${topExaminer[1] === 1 ? '' : 's'}` : 'No inspectors yet.'}</p>
-        </div>
-        <div className="stat">
-          <b>{companies.length}</b><span>Companies</span>
-          <MiniBars items={byCompany} total={total} />
-          <p className="stat-note">{topCompany ? `${topCompany[0]} — ${topCompany[1]} card${topCompany[1] === 1 ? '' : 's'}` : 'No companies yet.'}</p>
-        </div>
+        {periodRows.length === 0 && <p>No records yet.</p>}
+        {periodRows.length > 0 && (
+          <table className="list result-table">
+            <thead>
+              <tr><th>Employee</th><th>Cards created</th><th>Certificates created</th></tr>
+            </thead>
+            <tbody>
+              {periodRows.map((pp) => (
+                <tr key={pp.name}>
+                  <td>{pp.name}</td>
+                  <td>{pp.cards}</td>
+                  <td>{pp.certs}</td>
+                </tr>
+              ))}
+              <tr className="total-row">
+                <td><strong>Total</strong></td>
+                <td><strong>{periodTotals.cards}</strong></td>
+                <td><strong>{periodTotals.certs}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        )}
       </div>
-
       <div className="grid2">
         <div className="panel">
           <h2>Expiring in next 30 days</h2>

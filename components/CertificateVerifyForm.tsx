@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db, firebaseConfigured } from "@/lib/firebase";
 import { Icon } from "@/components/Icons";
-import { VerificationCertificate, type VerificationRecord } from "@/components/VerificationCertificate";
+import { VerificationCertificate, printVerificationResult, type VerificationRecord } from "@/components/VerificationCertificate";
 
 type Result = "idle" | "loading" | "found" | "missing" | "error" | "not-configured";
 
@@ -171,7 +171,7 @@ export function CertificateVerifyForm() {
           <VerificationCertificate record={record} />
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => printVerificationResult()}
             className="mt-4 rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-deep"
           >
             Print

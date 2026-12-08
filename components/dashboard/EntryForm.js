@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadCompanies, loadInspectors, addCompany, addInspector } from '../../lib/dashboard/store';
+import { getSession } from '../../lib/dashboard/session';
 
 const CITIES = ['Dammam', 'Riyadh', 'Jeddah', 'Jubail', 'Neom', 'Jizan', 'RedSea'];
 
@@ -38,9 +39,12 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
     name: '', iqama: '', employeeNo: 'NA', company: '', companyShort: '', trade: '',
     certNo: '', stickerNo: '', referenceId: '',
     issueDate: '', expiryDate: '', examiner: 'Mehtab Ur Rahman', city: 'Dammam',
-    modelLevel: '', photo: null,
+    modelLevel: '', photo: null, createdBy: '',
   };
-  const [form, setForm] = useState(() => ({ ...defaults, ...(initial || {}) }));
+  const [form, setForm] = useState(() => {
+    const remembered = typeof window !== 'undefined' ? (window.localStorage.getItem('gti-created-by') || '') : '';
+    return { ...defaults, ...(initial || {}), createdBy: ((initial || {}).createdBy || remembered) };
+  });
   const [companies, setCompanies] = useState([]);
   const [inspectors, setInspectors] = useState([]);
   const [newCompany, setNewCompany] = useState('');
@@ -48,6 +52,22 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
   const [showCompany, setShowCompany] = useState(false);
   const [showInspector, setShowInspector] = useState(false);
   const [photoMsg, setPhotoMsg] = useState('');
+  // Double-click guard: while a save is in flight the button is disabled,
+  // so one entry can never be saved twice (that made a duplicate card).
+  const [saving, setSaving] = useState(false);
+  // An employee is signed in under their own login name: "Created by" is
+  // locked to that name, so their cards always land under them in the CEO
+  // dashboard. The CEO still types the name by hand.
+  const [lockedBy, setLockedBy] = useState(null);
+
+  useEffect(() => {
+    getSession().then((s) => {
+      if (s && s.role === 'employee') {
+        setLockedBy(s.name);
+        setForm((f) => ({ ...f, createdBy: s.name }));
+      }
+    });
+  }, []);
   // A trade that is not in the list (e.g. typed before the dropdown
   // existed) opens with the custom-trade box shown, so it is never lost.
   const [showTrade, setShowTrade] = useState(() => {
@@ -93,7 +113,14 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
 
   function submit(e) {
     e.preventDefault();
-    onSubmit(form);
+    if (saving) return;
+    setSaving(true);
+    const payload = lockedBy ? { ...form, createdBy: lockedBy } : form;
+    try { window.localStorage.setItem('gti-created-by', (payload.createdBy || '').trim()); } catch { /* ignore */ }
+    try {
+      const r = onSubmit(payload);
+      if (r && typeof r.then === 'function') r.catch(() => setSaving(false));
+    } catch { setSaving(false); }
   }
 
   return (
@@ -202,7 +229,14 @@ export default function EntryForm({ initial, submitLabel, onSubmit }) {
         </label>
       )}
 
-      <div className="full"><button className="btn" type="submit">{submitLabel || 'Save'}</button></div>
+      <label>Created by (your name)
+        <input type="text" value={form.createdBy} placeholder="e.g. Mehtab" disabled={!!lockedBy} onChange={(e) => set('createdBy', e.target.value)} />
+        {lockedBy
+          ? <span style={{ fontWeight: 400, color: '#667085' }}>Signed in as {lockedBy} — new cards are saved under your name.</span>
+          : <span style={{ fontWeight: 400, color: '#667085' }}>So the dashboard can show how many cards and certificates you created.</span>}
+      </label>
+
+      <div className="full"><button className="btn" type="submit" disabled={saving}>{saving ? 'Saving\u2026' : (submitLabel || 'Save')}</button></div>
     </form>
   );
 }
