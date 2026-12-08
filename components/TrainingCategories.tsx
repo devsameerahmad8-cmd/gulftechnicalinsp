@@ -237,8 +237,9 @@ const ICONS: Record<string, () => React.ReactNode> = {
 };
 
 /**
- * Rich category cards: white card inside a thick blue-to-green
- * gradient border, GTI's own coloured icon on top, bold centred
+ * Rich category cards: white card inside a thick GTI navy-to-gold
+ * gradient border (#002855 / #003A77 navy to #a27b35 / #C9A227 gold),
+ * GTI's own coloured icon on top, bold centred
  * title, and a READ MORE button — the rich look of the reference,
  * GTI's own icons and styling. 4 across on desktop, like the
  * reference. Every READ MORE opens that category's own page.
@@ -252,7 +253,7 @@ export function TrainingCategories() {
         return (
           <div
             key={category.slug}
-            className="rounded-sm bg-gradient-to-br from-[#0b7cc4] via-[#0a8a9e] to-[#00a651] p-[5px] shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+            className="rounded-sm bg-[linear-gradient(135deg,#002855,#003A77,#a27b35,#C9A227)] p-[5px] shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="flex h-full min-h-[240px] flex-col items-center justify-between gap-3 bg-white px-3 py-6 text-center">
               <div className="flex flex-col items-center gap-3">
@@ -269,7 +270,7 @@ export function TrainingCategories() {
               </div>
               <Link
                 href={`/services/training/${category.slug}`}
-                className="rounded-sm border-2 border-[#0b7cc4] px-4 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#0b7cc4] uppercase transition hover:bg-navy hover:border-navy hover:text-white"
+                className="rounded-sm border-2 border-[#0b2a4a] px-4 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#0b2a4a] uppercase transition hover:bg-navy hover:border-navy hover:text-white"
               >
                 Read more
               </Link>
