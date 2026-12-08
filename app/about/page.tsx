@@ -11,8 +11,10 @@ export const metadata: Metadata = {
  * About Us page — content word by word from Times United
  * (tuvinsp.com/about-us/), swapping only the company name to
  * Gulf Technical Inspection. GTI layout only; no TU layout or design.
- * TU's "Prioritizing Safety and Compliance" heading has no body text
- * on the live page, so it is not shown here.
+ * Includes TU's Mission and Vision sections and the
+ * "Prioritizing Safety and Compliance" section, all word for word.
+ * TU's Legal Notice (about TU not being affiliated with TÜV) is
+ * TU-specific and is not carried over.
  */
 const intro = [
   "Welcome to Gulf Technical Inspection, a distinguished leader in the realm of Third Party Inspection, Testing, Calibration, Management Systems Auditing, Certifications, and Training. With a steadfast commitment to excellence, we have carved a niche as one of the foremost quality service providers, catering to Government, Semi-Government entities, private sectors, and discerning individuals seeking unparalleled Quality Control and Quality Assurance compliance.",
@@ -31,12 +33,24 @@ const sections = [
     copy: "In the dynamic landscape of rapidly developing markets, we concentrate on strategic growth areas, empowering our customers to enhance performance, identify opportunities, and mitigate risks, both onshore and offshore. Our commitment extends to providing essential health, safety, and compliance support services, forming the cornerstone of our business.",
   },
   {
+    title: "Prioritizing Safety and Compliance",
+    copy: "At Gulf Technical Inspection, our highest priority is the reduction, if not elimination, of risks. By upholding rigorous standards, we aim to elevate industry benchmarks and offer the best possible service to our valued customers.",
+  },
+  {
     title: "Customer Satisfaction at the Core",
     copy: "Customer satisfaction is paramount to our ethos. A significant majority of our clientele has chosen to partner with us for many years, finding peace of mind in our unwavering commitment to delivering exceptional services. Our expertise spans across diverse industries, including oil & gas, automotive, telecommunication, construction, transportation, energy, marine, manufacturing, medical, warehousing, logistics, and more.",
   },
   {
     title: "Unrivaled Independence and Expertise",
     copy: "As an independent entity, our clients benefit from the assurance of efficient, high-quality inspections conducted by our fully trained and competent inspectors. Gulf Technical Inspection is your dedicated partner in ensuring compliance, instilling confidence, and fostering excellence in quality across industries.",
+  },
+  {
+    title: "Our Mission",
+    copy: "Our mission at Gulf Technical Inspection is to deliver unparalleled quality services, leveraging our expertise in third-party inspection, testing, calibration and management systems auditing. We are committed to ensuring the highest standards of safety, compliance, and performance across diverse sectors. Through continuous innovation, ethical practices, and a customer-centric approach, we aim to be the preferred choice for organizations and individuals seeking reliable and efficient quality control solutions. Our mission is to contribute to the success and longevity of our clients by mitigating risks, improving performance, and upholding the integrity of assets in accordance with international standards.",
+  },
+  {
+    title: "Our Vision",
+    copy: "To be the preeminent global provider of inspection, verification, training and quality assurance services, setting the standard for excellence and innovation in every industry we serve. We aspire to be recognized as the trusted partner, driving positive change and contributing to a safer, more reliable, and sustainable world.",
   },
 ];
 
