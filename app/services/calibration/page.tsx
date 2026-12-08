@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceDetail } from "@/components/ServiceDetail";
-import { ServiceList } from "@/components/ServiceList";
+import { CalibrationCapabilities } from "@/components/CalibrationCapabilities";
 
 export const metadata: Metadata = {
   title: "Calibration",
@@ -54,7 +54,7 @@ export default function CalibrationPage() {
             Our team of highly skilled field technicians meticulously calibrates a diverse range of equipment, including surface plates, ovens, testing machines, and hardness testers, ensuring precision and accuracy in the field.
           </p>
           <p className="font-semibold text-navy">Our calibration capabilities cover a wide range of disciplines, including:</p>
-          <ServiceList items={capabilities} />
+          <CalibrationCapabilities items={capabilities} />
         </div>
       }
     />
