@@ -54,7 +54,14 @@ export default function IsoPage() {
       lede="Gulf Technical Inspection is not just a service provider; we are your dedicated partner in achieving and maintaining ISO certifications that propel your organization towards excellence. Join us on this transformative journey, and let's build a future where your business thrives on the global stage. Contact us today to embark on your path to ISO certification success."
       points={points}
       pointsHeading="Why Choose Gulf Technical Inspection for ISO Certification?"
-      panel={<ServiceList items={standards} />}
+      panel={<ServiceList items={standards} links={{
+        "ISO 9001:2015 Certification": "/services/iso/iso-9001-2015",
+        "ISO 14001:2015 Certification": "/services/iso/iso-14001-2015",
+        "ISO 45001:2018 Certification": "/services/iso/iso-45001-2018",
+        "ISO/IEC 27001:2013 Certification": "/services/iso/iso-iec-27001-2013",
+        "ISO 50001:2018 Certification": "/services/iso/iso-50001-2018",
+        "ISO 22000:2018 Certification": "/services/iso/iso-22000-2018",
+      }} />}
     />
   );
 }

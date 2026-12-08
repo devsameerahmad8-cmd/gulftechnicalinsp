@@ -62,7 +62,15 @@ export default function TestingPage() {
           <p className="text-base leading-8 font-medium text-muted">
             At Gulf Technical Inspection, we offer a comprehensive suite of testing services designed to ensure the integrity, quality, and compliance of your assets across various industries. Our commitment to excellence and accuracy positions us as a trusted partner for organizations and individuals seeking reliable testing solutions. Explore our range of testing services tailored to meet your unique needs:
           </p>
-          <ServiceList items={disciplines} />
+          <ServiceList items={disciplines} links={{
+            "Construction Material Testing": "/services/testing/construction-material-testing",
+            "Non-Destructive Testing": "/services/testing/non-destructive-testing",
+            "Façade / AAMA Testing": "/services/testing/facade-aama-testing",
+            "Pull Out Load Testing": "/services/testing/pull-out-load-testing",
+            "Torque Testing": "/services/testing/torque-testing",
+            "Electrical Safety Testing": "/services/testing/electrical-safety-testing",
+            "Painting/Coating Thickness Testing": "/services/testing/painting-thickness-testing",
+          }} />
           <p className="text-base leading-8 font-medium text-muted">
             Choose Gulf Technical Inspection for testing services that deliver confidence, reliability, and peace of mind. Contact us today to discuss your testing needs and let us ensure the quality and integrity of your assets. At Gulf Technical Inspection, we take pride in being your trusted partner for testing services in Saudi Arabia.
           </p>

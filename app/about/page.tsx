@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IconBadge, type IconName } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
@@ -8,46 +7,36 @@ export const metadata: Metadata = {
   description: "Who Gulf Technical Inspection is, and the values behind the work.",
 };
 
-const pillars = [
-  {
-    title: "Who we are",
-    copy: "We inspect plant and lifting equipment, issue training records, and give technical advice. The aim is the same on every job: your operation stays inside the rules that apply to it.",
-  },
-  {
-    title: "Our mission",
-    copy: "Offer inspection that keeps people safe, helps the work move, and meets what the client asked for. Accuracy and a steady standard of reporting come before speed.",
-  },
-  {
-    title: "Our vision",
-    copy: "Be the desk teams in the Gulf call when an asset has to be safe, reliable, and documented. New tools are welcome when they make the finding clearer.",
-  },
+/*
+ * About Us page — content word by word from Times United
+ * (tuvinsp.com/about-us/), swapping only the company name to
+ * Gulf Technical Inspection. GTI layout only; no TU layout or design.
+ * TU's "Prioritizing Safety and Compliance" heading has no body text
+ * on the live page, so it is not shown here.
+ */
+const intro = [
+  "Welcome to Gulf Technical Inspection, a distinguished leader in the realm of Third Party Inspection, Testing, Calibration, Management Systems Auditing, Certifications, and Training. With a steadfast commitment to excellence, we have carved a niche as one of the foremost quality service providers, catering to Government, Semi-Government entities, private sectors, and discerning individuals seeking unparalleled Quality Control and Quality Assurance compliance.",
+  "Gulf Technical Inspection has consistently maintained its position among the region\u2019s prominent quality service providers for Third Party Inspection, Testing, Calibration and Management Systems Auditing, Certifications and Training to Government, Semi-Government entities as well as the private sector along with individuals who seek top-notch Quality Control and Quality Assurance compliance according to international standards in different fields. As a trusted partner we offer innovative solutions that go beyond simple compliance to regulations and standards thereby reducing risk, improving performance and maintaining the integrity of assets",
+  "We\u2019re focusing on a number of strategic growth areas in rapidly developing markets, enabling our customers to improve their performance, identify opportunities and reduce risks across both onshore and offshore. Not forgetting the essential health, safety and compliance support services on which our business is built. Our highest priority is reducing, if not eliminating, risk thereby raising standards and providing the best possible service to our customers.",
+  "Customer satisfaction is paramount. The overwhelming majority of our customers continue to use our services and have done so for many years having peace of mind. We inspect equipment for oil & gas, automotive, telecommunication, construction, transportation, energy, marine, manufacturing, medical sector, warehouse, logistics, and many other industries. Our independence means you can rely on an efficient, high-quality inspection with one of our own fully trained and competent inspectors.",
 ];
 
-const values: { title: string; copy: string; icon: IconName }[] = [
+const sections = [
   {
-    title: "Integrity",
-    copy: "We say what we saw, keep client information private, and do not dress up a finding.",
-    icon: "shield",
+    title: "Our Distinct Approach",
+    copy: "At Gulf Technical Inspection, we transcend conventional norms by offering innovative solutions that extend beyond mere compliance with regulations and standards. Our focus is on risk reduction, performance improvement, and the preservation of asset integrity. As your trusted partner, we strive to deliver services that not only meet but exceed international standards in various fields.",
   },
   {
-    title: "Excellence",
-    copy: "Reports are checked before they leave. Detail and a habit of improving the method sit behind that.",
-    icon: "check",
+    title: "Strategic Growth and Market Presence",
+    copy: "In the dynamic landscape of rapidly developing markets, we concentrate on strategic growth areas, empowering our customers to enhance performance, identify opportunities, and mitigate risks, both onshore and offshore. Our commitment extends to providing essential health, safety, and compliance support services, forming the cornerstone of our business.",
   },
   {
-    title: "Safety",
-    copy: "The people on site, our surveyors, and the neighbourhood around the job come first. Procedures are followed, not skipped to save a visit.",
-    icon: "hook",
+    title: "Customer Satisfaction at the Core",
+    copy: "Customer satisfaction is paramount to our ethos. A significant majority of our clientele has chosen to partner with us for many years, finding peace of mind in our unwavering commitment to delivering exceptional services. Our expertise spans across diverse industries, including oil & gas, automotive, telecommunication, construction, transportation, energy, marine, manufacturing, medical, warehousing, logistics, and more.",
   },
   {
-    title: "Reliability",
-    copy: "You get a report you can file and a time you were told. The numbers and the photos match.",
-    icon: "file",
-  },
-  {
-    title: "Innovation",
-    copy: "When a better instrument or a clearer way to write the note exists, we use it. The result still has to be understandable.",
-    icon: "search",
+    title: "Unrivaled Independence and Expertise",
+    copy: "As an independent entity, our clients benefit from the assurance of efficient, high-quality inspections conducted by our fully trained and competent inspectors. Gulf Technical Inspection is your dedicated partner in ensuring compliance, instilling confidence, and fostering excellence in quality across industries.",
   },
 ];
 
@@ -56,39 +45,29 @@ export default function AboutPage() {
     <>
       <PageHero title="About Us" kicker="The practice" image="/images/training.jpg" imageAlt="The team reviewing a drawing" />
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="grid gap-4 md:grid-cols-3">
-          {pillars.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-bold text-navy">{item.title}</h2>
-              <p className="mt-3 text-sm leading-7 font-medium text-muted">{item.copy}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8 grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="rounded-2xl border border-navy/10 bg-sky-soft p-8 sm:p-10">
             <p className="text-xs font-bold tracking-[0.28em] text-sky uppercase">Company overview</p>
-            <h2 className="mt-3 text-3xl font-bold text-navy">Heavy equipment, lifting gear, and the people who use them.</h2>
-            <p className="mt-4 text-base leading-8 font-medium text-muted">
-              The practice covers inspection and training for equipment and for the crews who run it. Performance, dependability, and safety are the three questions on every visit.
-            </p>
+            <p className="mt-4 text-base leading-8 font-medium text-muted">{intro[0]}</p>
           </div>
           <div className="relative min-h-[280px] overflow-hidden rounded-2xl shadow-lg">
             <Image src="/images/hero-yard.jpg" alt="A surveyor on an equipment yard" fill className="object-cover" sizes="40vw" />
           </div>
         </div>
 
-        <div className="mt-12">
-          <h2 className="text-3xl font-bold text-navy">Core values</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => (
-              <article key={value.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
-                <IconBadge name={value.icon} />
-                <h3 className="mt-4 text-xl font-bold text-navy">{value.title}</h3>
-                <p className="mt-2 text-sm leading-7 font-medium text-muted">{value.copy}</p>
-              </article>
-            ))}
-          </div>
+        <div className="mx-auto mt-10 max-w-3xl space-y-4 text-base leading-8 font-medium text-muted">
+          {intro.slice(1).map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {sections.map((section) => (
+            <article key={section.title} className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+              <h2 className="text-2xl font-bold text-navy">{section.title}</h2>
+              <p className="mt-3 text-sm leading-7 font-medium text-muted">{section.copy}</p>
+            </article>
+          ))}
         </div>
       </section>
     </>

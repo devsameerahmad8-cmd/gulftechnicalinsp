@@ -31,7 +31,10 @@ const importantLinks = [
 ];
 
 const policyLinks = [
-  { href: "/contact#complaints", label: "Complaints" },
+  { href: "/complaint-and-appeal", label: "Complaints" },
+  { href: "/policies/quality-policy", label: "Quality Policy" },
+  { href: "/policies/confidentiality-policy-statement", label: "Confidentiality Policy" },
+  { href: "/policies/impartiality-policy", label: "Impartiality Policy" },
   { href: "/verification", label: "Certificate verification" },
   { href: "/contact", label: "Duty desk" },
 ];

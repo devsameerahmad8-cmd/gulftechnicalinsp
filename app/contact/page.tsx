@@ -103,6 +103,11 @@ export default function ContactPage() {
               Complaints, feedback, and ordinary questions all come to the same desk. Tell us what happened, which site or certificate is involved, and how we can reach you.
             </p>
             <p className="mt-3 text-base leading-8 font-medium text-muted">
+              <a href="/complaint-and-appeal" className="font-bold text-sky">
+                Read our complaint and appeal procedure
+              </a>
+            </p>
+            <p className="mt-3 text-base leading-8 font-medium text-muted">
               Call{" "}
               <a
                 href={whatsAppHref(company.phones[0])}
