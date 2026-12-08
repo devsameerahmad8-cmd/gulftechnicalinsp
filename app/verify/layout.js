@@ -10,7 +10,7 @@ export default function VerifyLayout({ children }) {
     <div className="dash-scope">
       <Suspense
         fallback={
-          <div>
+          <div className="verify-shell">
             <h1>Verifying…</h1>
             <p>Looking up this certificate.</p>
           </div>

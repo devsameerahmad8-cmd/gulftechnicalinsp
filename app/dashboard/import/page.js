@@ -44,7 +44,7 @@ export default function ImportPage() {
       if (!row.name || !row.certNo) { skipped += 1; continue; }
       await addRecord({
         name: row.name, iqama: row.iqama || '', employeeNo: row.employeeNo || 'NA',
-        company: row.company || '', trade: row.trade || '', certNo: row.certNo,
+        company: row.company || '', companyShort: row.companyShort || '', trade: row.trade || '', certNo: row.certNo,
         stickerNo: row.stickerNo || '', referenceId: row.referenceId || row.certNo,
         issueDate: row.issueDate || '', expiryDate: row.expiryDate || '',
         examiner: row.examiner || 'Mehtab Ur Rahman', city: row.city || 'Dammam',
@@ -66,7 +66,7 @@ export default function ImportPage() {
       <div className="panel" style={{ maxWidth: 760 }}>
         <h2>CSV format</h2>
         <p><code>name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city</code></p>
-        <p>Dates are YYYY-MM-DD. Name and certificate number are required in every row.</p>
+        <p>Dates are YYYY-MM-DD. Name and certificate number are required in every row. An optional <code>companyShort</code> column (for example EPTC) is used on the card only when the full company name is too long for one line.</p>
         <label>Choose a CSV file
           <input type="file" accept=".csv,text/csv" onChange={onFile} style={{ display: 'block', marginTop: 8 }} />
         </label>

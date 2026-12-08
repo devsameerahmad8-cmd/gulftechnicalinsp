@@ -203,7 +203,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
         aria-hidden="true"
         className="verification-print-watermark pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: "url(/card-logos/gti-shield.png)",
+          backgroundImage: "url(/card-logos/gti-shield.webp)",
           backgroundRepeat: "repeat",
           backgroundSize: "120px 120px",
           printColorAdjust: "exact",
@@ -212,7 +212,7 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
 
       {/* GTI header, centred like the reference */}
       <div className="relative z-10 flex flex-col items-center px-10 pt-7 text-center">
-        <LogoImg src="/card-logos/gti-shield-ref.png" alt="GTI shield" className="h-12 w-12 object-contain" />
+        <LogoImg src="/card-logos/gti-shield-ref.webp" alt="GTI shield" className="h-12 w-12 object-contain" />
         <p className="mt-2 text-lg font-extrabold tracking-wide text-navy sm:text-xl">
           GULF TECHNICAL INSPECTION
         </p>
@@ -295,11 +295,11 @@ export function VerificationCertificate({ record }: { record: VerificationRecord
 
         {/* Accreditation logos */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
-          <LogoImg src="/card-logos/iadc-trans.png" alt="IADC" className="h-8 object-contain" />
-          <LogoImg src="/card-logos/ias-trans.png" alt="IAS Accredited" className="h-8 object-contain" />
-          <LogoImg src="/card-logos/iaf-trans.png" alt="IAF — International Accreditation Forum" className="h-8 object-contain" />
-          <LogoImg src="/card-logos/leea-trans.png" alt="LEEA" className="h-8 object-contain" />
-          <LogoImg src="/card-logos/vision-2030-trans.png" alt="Vision 2030" className="h-8 object-contain" />
+          <LogoImg src="/card-logos/iadc-trans.webp" alt="IADC" className="h-8 object-contain" />
+          <LogoImg src="/card-logos/ias-trans.webp" alt="IAS Accredited" className="h-8 object-contain" />
+          <LogoImg src="/card-logos/iaf-trans.webp" alt="IAF — International Accreditation Forum" className="h-8 object-contain" />
+          <LogoImg src="/card-logos/leea-trans.webp" alt="LEEA" className="h-8 object-contain" />
+          <LogoImg src="/card-logos/vision-2030-trans.webp" alt="Vision 2030" className="h-8 object-contain" />
         </div>
         <p className="mt-4 text-center text-[11px] font-medium text-muted">
           gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;info@gulftechnicalinspection.com&nbsp;&nbsp;•&nbsp;&nbsp;+966 50 962 4697

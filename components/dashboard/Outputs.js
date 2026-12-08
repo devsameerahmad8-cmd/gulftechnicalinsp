@@ -19,13 +19,14 @@ function QrWithLogo({ text, size = 200 }) {
   // link) — scanning just opens the verification page.
   const [qrSrc, setQrSrc] = useState('');
   useEffect(() => {
-    QRCode.toDataURL(text, { width: size, margin: 1 }).then(setQrSrc).catch(() => setQrSrc(''));
+    // Level H so the centre shield can sit on the code and it still scans.
+    QRCode.toDataURL(text, { width: size, margin: 1, errorCorrectionLevel: 'H' }).then(setQrSrc).catch(() => setQrSrc(''));
   }, [text, size]);
   if (!qrSrc) return <div className="ih-qr-wrap ih-qr-missing">QR</div>;
   return (
     <div className="ih-qr-wrap">
       <img src={qrSrc} alt={'QR code for ' + text} />
-      <span className="ih-qr-centre"><img src="/card-logos/gti-shield.png" alt="" aria-hidden="true" /></span>
+      <span className="ih-qr-centre"><img src="/card-logos/gti-shield-ref.webp" alt="" aria-hidden="true" /></span>
     </div>
   );
 }
@@ -155,7 +156,20 @@ function TradeBannerSvg({ uid = 'a' }) {
 // strip y755-839, 5.5mm) — the traced SVG waves were never as close as
 // the photo itself. Decorative only; no text sits on them.
 function BottomWave({ back }) {
-  return (<img className={'ih-wave' + (back ? ' ih-wave-back' : '')} src={back ? '/card-logos/wave-back.png' : '/card-logos/wave-front.png'} alt="" aria-hidden="true" />);
+  return (<img className={'ih-wave' + (back ? ' ih-wave-back' : '')} src={back ? '/card-logos/wave-back.webp' : '/card-logos/wave-front.webp'} alt="" aria-hidden="true" />);
+}
+
+/** Full company name when it fits one line; otherwise the short name, then initials. */
+function companyLine(rec) {
+  const full = String((rec && rec.company) || '').trim();
+  const short = String((rec && rec.companyShort) || '').trim();
+  if (!full && !short) return '—';
+  if (!full) return short;
+  if (full.length <= 36) return full;
+  if (short) return short;
+  const skip = new Set(['a', 'an', 'the', 'of', 'and', 'for', 'co', 'company', 'ltd', 'llc', 'limited', 'inc', 'corp', 'corporation']);
+  const initials = full.split(/[^A-Za-z0-9]+/).filter((w) => w && !skip.has(w.toLowerCase())).map((w) => w[0].toUpperCase()).join('');
+  return initials || full;
 }
 
 export function CardView({ rec, uid = 'a' }) {
@@ -163,7 +177,7 @@ export function CardView({ rec, uid = 'a' }) {
   return (
     <div className="idcard-haris idcard-haris-front">
       <div className="ih-head">
-        <img src="/card-logos/gti-shield-ref.png" alt="GTI shield" className="ih-shield" />
+        <img src="/card-logos/gti-shield-ref.webp" alt="GTI shield" className="ih-shield" />
         <div className="ih-head-div" />
         <div className="ih-head-text">
           <div className="ih-title">GULF TECHNICAL INSPECTION (GTI)</div>
@@ -172,12 +186,12 @@ export function CardView({ rec, uid = 'a' }) {
         <TopWave uid={uid} />
       </div>
       <div className="ih-body">
-        <img src="/card-logos/gti-shield-ref.png" alt="" aria-hidden="true" className="ih-watermark" />
+        <img src="/card-logos/gti-shield-ref.webp" alt="" aria-hidden="true" className="ih-watermark" />
         <div className="ih-fields">
           <div className="ih-field"><span className="ih-label">Name:</span><span className="ih-value ih-value-name">{rec.name}</span></div>
           <div className="ih-field"><span className="ih-label">Iqama / Passport / ID No.:</span><span className="ih-value">{rec.iqama}</span></div>
           <div className="ih-field"><span className="ih-label">Employee No.:</span><span className="ih-value">{rec.employeeNo || 'NA'}</span></div>
-          <div className="ih-field"><span className="ih-label">Co. Name:</span><span className="ih-value">{rec.company}</span></div>
+          <div className="ih-field"><span className="ih-label">Co. Name:</span><span className="ih-value">{companyLine(rec)}</span></div>
         </div>
         <div className="ih-photo">
           {rec.photo
@@ -281,11 +295,11 @@ export function CardBackView({ rec, uid = 'a' }) {
     <div className="idcard-haris idcard-haris-back">
       <p className="ihb-top">The holder of this card has successfully completed the training session in <strong>{trade}</strong>.</p>
       <div className="ihb-logos">
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea-trans.png" alt="LEEA" label="LEEA" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias-trans.png" alt="IAS Accredited Training Agency" label="IAS" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf-trans.png" alt="IAF — International Accreditation Forum" label="IAF" /></div>
-        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc-trans.png" alt="IADC" label="IADC" /></div>
-        <div className="ihb-logo-cell ihb-logo-vision"><LogoImg src="/card-logos/vision-2030-trans.png" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/leea-trans.webp" alt="LEEA" label="LEEA" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/ias-trans.webp" alt="IAS Accredited Training Agency" label="IAS" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iaf-trans.webp" alt="IAF — International Accreditation Forum" label="IAF" /></div>
+        <div className="ihb-logo-cell"><LogoImg src="/card-logos/iadc-trans.webp" alt="IADC" label="IADC" /></div>
+        <div className="ihb-logo-cell ihb-logo-vision"><LogoImg src="/card-logos/vision-2030-trans.webp" alt="Vision 2030 — Kingdom of Saudi Arabia" label="VISION 2030" /></div>
       </div>
       <div className="ihb-contacts">
         <div className="ihb-contact"><ContactIcon kind="web" /><span className="ihb-contact-text"><strong>Website:</strong><span>gulftechnicalinspection.com</span></span></div>
@@ -391,11 +405,11 @@ function CertShell({ rec, title, tradeLine, details }) {
       <div className="cert-frame2" />
       <div className="cert-top">
         <div className="cert-brand">
-          <img src="/card-logos/gti-shield-ref.png" alt="Gulf Technical Inspection" />
+          <img src="/card-logos/gti-shield-ref.webp" alt="Gulf Technical Inspection" />
           <div className="cert-brand-name">GULF TECHNICAL<br />INSPECTION</div>
         </div>
         <div className="cert-topright">
-          <img src="/card-logos/leea-trans.png" alt="LEEA" className="cert-leea" />
+          <img src="/card-logos/leea-trans.webp" alt="LEEA" className="cert-leea" />
           <div className="cert-email">Email: info@gulftechnicalinspection.com</div>
           <div className="cert-qr">
             <QrWithLogo text={verificationUrl(rec)} size={120} />
