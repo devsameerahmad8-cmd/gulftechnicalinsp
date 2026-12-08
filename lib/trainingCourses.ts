@@ -281,10 +281,14 @@ export const trainingCourses: SubTopic[] = [
     sections: [
       {
         title: "Auditing & Inspection Courses",
-        paragraphs: [
-          "Gulf Technical Inspection has the experience, knowledge and technical expertise to improve your productivity and performance through training; helping you to reduce your risks and build a responsible, safe and sustainable business. Covering quality, health & safety & environmental and social accountability, our extensive training portfolio includes solutions that give your people the insight, knowledge and practical learnings they need to progress.",
-          "For course details and booking for Auditing & Inspection, contact Gulf Technical Inspection — email info@gulftechnicalinspection.com or call +966 50 962 4697.",
+        items: [
+          "Level 3 International Award in Health and Safety Auditing and Inspection",
+          "Level 3 International Award in Effective Auditing and Inspection",
         ],
+      },
+      {
+        title: "How training is delivered",
+        items: ["Virtual Live Classrooms", "Online Classes", "Face to Face Classes", "In-Company Trainings"],
       },
     ],
   },
