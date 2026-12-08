@@ -42,11 +42,10 @@ function EnvironmentalIcon() {
 function SafetyIcon() {
   return (
     <svg viewBox="0 0 64 64" className={ICON} aria-hidden="true">
-      {/* hard hat with a shield check */}
-      <path d="M12 40a20 20 0 0 1 8-16 20 20 0 0 1 24 0 20 20 0 0 1 8 16v4H12z" fill="#f59e0b" stroke="#0b2a4a" strokeWidth="2.5" strokeLinejoin="round" />
-      <rect x="8" y="40" width="48" height="7" rx="3" fill="#0b7cc4" stroke="#0b2a4a" strokeWidth="2.5" />
-      <path d="M28 24v-8h8v8" fill="#fde68a" stroke="#0b2a4a" strokeWidth="2" />
-      <path d="M44 48l3 3 5-6" fill="none" stroke="#00a651" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* hard hat: dome, wide brim, raised centre ridge front-to-back */}
+      <path d="M12 46a20 20 0 0 1 40 0z" fill="#f59e0b" stroke="#0b2a4a" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M26 46V26c0-9 12-9 12 0v20z" fill="#fde68a" stroke="#0b2a4a" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="6" y="46" width="52" height="7" rx="3.5" fill="#0b7cc4" stroke="#0b2a4a" strokeWidth="2.5" />
     </svg>
   );
 }
