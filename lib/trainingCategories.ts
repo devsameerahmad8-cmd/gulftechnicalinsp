@@ -6,11 +6,14 @@
  * word for word from each TU category page.
  *
  * `slug` is the GTI sub-page slug under /services/training/.
- * Three categories have NO separate TU page that could be found
+ * Two categories have NO separate TU page that could be found
  * (checked tuvinsp.com search and the /training/<slug>-courses/
- * pattern — 404): Height & Rescue, Environmental Protection and
- * Auditing & Inspection. Their pages show the TU training-hub
- * intro plus GTI contact instead — no course list is invented.
+ * pattern — 404): Height & Rescue and Environmental Protection.
+ * Their pages show the TU training-hub intro plus GTI contact
+ * instead — no course list is invented. (Auditing & Inspection
+ * DOES have a TU page — tuvinsp.com/training/auditing-and-
+ * inspection/ — and its two Level 3 courses are in
+ * lib/trainingCourses.ts.)
  */
 
 export interface TrainingCategory {
