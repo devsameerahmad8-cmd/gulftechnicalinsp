@@ -1,5 +1,21 @@
 import type { ReactNode, SVGProps } from "react";
 
+/**
+ * GTI icon set — every service pictogram below is hand-drawn for GTI
+ * (Dec 2026) in this file: Inspection (clipboard), Training (users),
+ * Personal Certification (badge), ISO Certification (shield),
+ * Calibration (gauge), Testing (flask), and the six inspection
+ * disciplines (forklift, scaffold, harness, elevator, vessel,
+ * container). None is copied from Times United or any other site:
+ * each is an original composition (magnifier on the clipboard,
+ * three-person training group, star rosette, double-outline shield,
+ * ticked gauge dial, flask + test tube, forklift carrying a crate,
+ * X-braced scaffold, harness as equipment, elevator doors with
+ * direction arrows, vertical vessel with its own gauge, container
+ * with an open door). The remaining names (phone, mail, pin, check,
+ * file, clock, building, search, user, message, anchor, bolt, hook)
+ * are generic single-purpose UI symbols, not service pictograms.
+ */
 export type IconName =
   | "phone"
   | "whatsapp"
@@ -89,19 +105,29 @@ const paths: Record<IconName, ReactNode> = {
   ),
   clipboard: (
     <>
-      <rect x="6" y="4" width="12" height="16" rx="2" />
-      <path d="M9 4.5h6V7H9zM9 11h6M9 15h4" />
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 2.8h6v3.2H9zM9 10.5h6M9 14h4" />
+      <circle cx="16.5" cy="17" r="3.2" />
+      <path d="m18.8 19.3 2.2 2.2" />
     </>
   ),
   users: (
     <>
-      <circle cx="9" cy="8" r="3" />
-      <circle cx="16.5" cy="9" r="2.2" />
-      <path d="M3.5 19c.7-3 3-4.5 5.5-4.5S14.3 16 15 19" />
-      <path d="M14.2 14.7c1.5-.4 3 .2 4 1.5.6.8 1 1.7 1.2 2.8" />
+      <circle cx="5.8" cy="8" r="2.4" />
+      <circle cx="12" cy="6.8" r="2.8" />
+      <circle cx="18.2" cy="8" r="2.4" />
+      <path d="M2.6 19.5c.6-3 1.9-4.6 3.2-4.6s2.7 1.6 3.2 4.6" />
+      <path d="M8.2 19.5c.7-3.4 2.1-5.2 3.8-5.2s3.1 1.8 3.8 5.2" />
+      <path d="M15 19.5c.5-3 1.9-4.6 3.2-4.6s2.6 1.6 3.2 4.6" />
     </>
   ),
-  shield: <path d="M12 3 5 6v6c0 4.2 2.8 7.2 7 9 4.2-1.8 7-4.8 7-9V6l-7-3z" />,
+  shield: (
+    <>
+      <path d="M12 2.5 19.5 5.5v6c0 4.8-3.2 8.2-7.5 9.7-4.3-1.5-7.5-4.9-7.5-9.7v-6z" />
+      <path d="M12 6.2l3.8 1.8v3.4c0 2.6-1.6 4.4-3.8 5.4-2.2-1-3.8-2.8-3.8-5.4V8z" />
+      <path d="m10 12.2 1.4 1.4 2.6-2.8" />
+    </>
+  ),
   file: (
     <>
       <path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
@@ -149,63 +175,91 @@ const paths: Record<IconName, ReactNode> = {
   message: <path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3v-3H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />,
   badge: (
     <>
-      <circle cx="12" cy="8.5" r="4.5" />
-      <path d="M8.2 12.2 7 20.5 12 18l5 2.5-1.2-8.3" />
+      <circle cx="12" cy="8.5" r="5.5" />
+      <path d="M12 5.6l1.7 3.4 3.7.5-2.7 2.6.7 3.7-3.4-1.8-3.4 1.8.7-3.7-2.7-2.6 3.7-.5z" />
+      <path d="M8.8 13.2 7.2 21l2.6-1.4L12 21l2.2-1.4L16.8 21l-1.6-7.8" />
     </>
   ),
   gauge: (
     <>
-      <path d="M5 16a7 7 0 1 1 14 0" />
-      <path d="M12 16 15.2 11" />
-      <circle cx="12" cy="16" r="1" />
+      <path d="M4.5 15.5a7.5 7.5 0 1 1 15 0" />
+      <path d="M12 8v1.8M6.3 11.2l1.6.9M17.7 11.2l-1.6.9" />
+      <path d="M12 15.5 16.2 10.8" />
+      <circle cx="12" cy="15.5" r="1.3" />
+      <path d="M3 19.5h18" />
     </>
   ),
   flask: (
     <>
-      <path d="M9 3h6M10 3v5.5L6 19.2A2 2 0 0 0 7.8 22h8.4a2 2 0 0 0 1.8-2.8L14 8.5V3" />
-      <path d="M8.2 14.5h7.6" />
+      <path d="M10 3h4M11 3v5.2L6.6 16.4A2.6 2.6 0 0 0 8.9 20.5h6.2a2.6 2.6 0 0 0 2.3-4.1L13 8.2V3" />
+      <path d="M8.3 14h7.4" />
+      <circle cx="10.6" cy="17" r="1" />
+      <circle cx="13.6" cy="18" r="0.8" />
+      <rect x="18.6" y="8" width="3.4" height="9" rx="1.7" />
+      <path d="M18.6 13.5h3.4" />
     </>
   ),
   forklift: (
     <>
-      <path d="M4 16V10h7v6" />
-      <path d="M11 12h3.2V7.5H19" />
-      <path d="M16.2 7.5V16" />
-      <circle cx="6.2" cy="17.2" r="1.5" />
-      <circle cx="14.2" cy="17.2" r="1.5" />
+      <path d="M17.5 3v15M20 3v15" />
+      <path d="M17.5 14.5H22" />
+      <rect x="18.2" y="9.5" width="4.6" height="5" rx="0.6" />
+      <path d="M3.5 13.5h11l1.8-5.5H9" />
+      <path d="M9 8V5.5h5.5" />
+      <path d="M3.5 13.5V16h13" />
+      <circle cx="7" cy="18" r="2" />
+      <circle cx="14" cy="18" r="2" />
     </>
   ),
   scaffold: (
     <>
       <path d="M6 3.5v17M18 3.5v17" />
-      <path d="M6 8h12M6 12.5h12M6 17h12" />
+      <path d="M6 8h12M6 14h12" />
+      <path d="M6 8l12 6M18 8L6 14" />
+      <path d="M4.5 20.5h15" />
+      <path d="M4 20.5v1.5M20 20.5v1.5" />
+      <path d="M18 3.5 21.5 5 18 6.5" />
     </>
   ),
   harness: (
     <>
-      <circle cx="12" cy="5" r="2" />
-      <path d="M9 9.5h6l1 4.5-2.2 1.2V20M9 9.5 8 14l2.2 1.2V20" />
-      <path d="M9.2 12.2h5.6" />
+      <circle cx="12" cy="3.8" r="2.2" />
+      <path d="M10.4 5.8 7.5 12M13.6 5.8l2.9 6.2" />
+      <path d="M7.5 12h9" />
+      <path d="M8.6 9.5h6.8" />
+      <rect x="10.4" y="11" width="3.2" height="2.6" rx="0.8" />
+      <path d="M8.2 14.6 7 20.5M15.8 14.6 17 20.5" />
+      <path d="M7 20.5h3.4M13.6 20.5H17" />
     </>
   ),
   elevator: (
     <>
-      <rect x="7" y="3" width="10" height="18" rx="1.2" />
-      <path d="M12 8v3.2M10.4 9.2 12 7.6l1.6 1.6" />
-      <path d="M9.2 16.5h5.6" />
+      <rect x="6" y="3.5" width="12" height="17" rx="1.2" />
+      <path d="M10 3.5v17M14 3.5v17" />
+      <path d="M9.3 9.5l2.7-2.7 2.7 2.7" />
+      <path d="M9.3 15.5l2.7 2.7 2.7-2.7" />
+      <path d="M12 3.5V1.8" />
     </>
   ),
   vessel: (
     <>
-      <path d="M4 13a3.5 3.5 0 0 1 3.5-3.5h9a3.5 3.5 0 0 1 0 7h-9A3.5 3.5 0 0 1 4 13z" />
-      <path d="M8 16.5v2.2M16 16.5v2.2M17.5 9.5V6.2H20" />
+      <path d="M8 9a4 4 0 0 1 8 0v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" />
+      <path d="M8 13h8M8 16.5h8" />
+      <path d="M4 13h4M16 13h3.5" />
+      <path d="M10 20v1.8M14 20v1.8" />
+      <circle cx="19" cy="5" r="2.6" />
+      <path d="M19 5l1.5-1.5" />
+      <path d="M17.5 7.2 16 9.5" />
     </>
   ),
   container: (
     <>
-      <rect x="3" y="6" width="18" height="12" rx="1" />
-      <path d="M7.5 6v12M12 6v12M16.5 6v12" />
-      <path d="M3 9.2H1.8M22.2 9.2H21M3 14.8H1.8M22.2 14.8H21" />
+      <rect x="2.5" y="6" width="15" height="12" rx="1" />
+      <path d="M6.5 6v12M10.5 6v12M14.5 6v12" />
+      <path d="M17.5 6l4-2.2v14.4l-4 2.2z" />
+      <path d="M19.6 4.6v13.8" />
+      <circle cx="4.5" cy="8" r="0.9" />
+      <circle cx="4.5" cy="16" r="0.9" />
     </>
   ),
 };
