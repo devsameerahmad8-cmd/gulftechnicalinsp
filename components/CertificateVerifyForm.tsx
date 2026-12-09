@@ -110,10 +110,14 @@ export function CertificateVerifyForm() {
               })}
             </div>
           </fieldset>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {/* Both fields stay visible together for every certificate type,
+              side by side at any screen width — Equipment Certification
+              shows the Certification / card number field AND the Sticker
+              number field next to each other, as on desktop. */}
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             <label>
-              <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
-                <Icon name="file" className="h-4 w-4 text-sky" />
+              <span className="mb-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-navy">
+                <Icon name="file" className="h-4 w-4 shrink-0 text-sky" />
                 Certification / card number
               </span>
               <input
@@ -124,8 +128,8 @@ export function CertificateVerifyForm() {
               />
             </label>
             <label>
-              <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-navy">
-                <Icon name="badge" className="h-4 w-4 text-sky" />
+              <span className="mb-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-navy">
+                <Icon name="badge" className="h-4 w-4 shrink-0 text-sky" />
                 Sticker number
               </span>
               <input
