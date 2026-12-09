@@ -12,8 +12,8 @@ export const metadata: Metadata = {
  * Gulf Technical Inspection. GTI layout only; no TU layout or design.
  * Standards are in TU's order, including "ISO/IEC 27001:2013".
  * The 6 standards show as rich navy/gold cards with a READ MORE
- * each (like TU's reference grid), GTI's own icons — see
- * components/IsoStandards.tsx. Each READ MORE opens that
+ * each (like TU's reference grid), each card showing its own
+ * standard's badge — see components/IsoStandards.tsx. Each READ MORE opens that
  * standard's own page, whose content is word by word from
  * tuvinsp.com/certification/<slug>/ (see lib/isoStandards.ts).
  */
