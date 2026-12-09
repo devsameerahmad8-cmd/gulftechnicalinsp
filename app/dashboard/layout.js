@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { headers, cookies } from 'next/headers';
+import { verifyAdminCookie } from '../../lib/dashboard/auth';
 import './dashboard.css';
 
 // Dashboard pages are signed-in and read live Firestore data, so this
@@ -186,6 +187,7 @@ async function DashboardShell({ children }) {
   const bare = pathname === '/dashboard/login';
   const cookieStore = await cookies();
   const signedIn = Boolean(cookieStore.get('gti_session')?.value);
+  const isAdmin = verifyAdminCookie(cookieStore.get('gti_session')?.value);
   if (bare) {
     return <>{children}</>;
   }
@@ -242,6 +244,12 @@ async function DashboardShell({ children }) {
                   ))}
                 </div>
               ))}
+              {isAdmin && (
+                <div className="nav-group">
+                  <div className="nav-group-label">TEAM</div>
+                  <Link href="/dashboard/team" className="nav-link">Team &amp; accounts</Link>
+                </div>
+              )}
             </nav>
             <div className="sidebar-foot">
               <div>+966 50 962 4697</div>
