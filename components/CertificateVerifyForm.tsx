@@ -70,7 +70,9 @@ export function CertificateVerifyForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void lookup(code, sticker);
+    // The sticker field only exists for Equipment; never let a stale
+    // sticker value affect a lookup for another type.
+    void lookup(code, kind === "equipment" ? sticker : "");
   }
 
   // No deep link: opening /verification (with or without ?code=) shows an
@@ -83,8 +85,8 @@ export function CertificateVerifyForm() {
         <h3 className="text-2xl font-bold tracking-tight text-navy">Certificate verification</h3>
         <p className="mt-2 text-sm leading-7 font-medium text-muted">
           Scan the QR code on a GTI card or certificate to open this page, then enter the certificate number
-          and/or the sticker number below. This is a live lookup against the GTI card and certificate register —
-          no login needed.
+          {kind === "equipment" ? " and/or the sticker number " : " "}below. This is a live lookup against the
+          GTI card and certificate register — no login needed.
         </p>
         <form onSubmit={onSubmit} className="mt-6">
           <fieldset>
@@ -97,11 +99,16 @@ export function CertificateVerifyForm() {
                     key={type.id}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setKind(type.id)}
+                    onClick={() => {
+                      setKind(type.id);
+                      // A sticker typed for Equipment must not leak into a
+                      // lookup for another type once the field is hidden.
+                      if (type.id !== "equipment") setSticker("");
+                    }}
                     className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
                       selected
                         ? "border-sky bg-sky-soft text-navy shadow-sm"
-                        : "border-navy/15 bg-mist text-navy/80 hover:border-sky/40 hover:text-navy"
+                        : "border-navy/15 bg-white text-navy/80 hover:border-sky/40 hover:text-navy"
                     }`}
                   >
                     {type.label}
@@ -110,11 +117,11 @@ export function CertificateVerifyForm() {
               })}
             </div>
           </fieldset>
-          {/* Both fields stay visible together for every certificate type,
-              side by side at any screen width — Equipment Certification
-              shows the Certification / card number field AND the Sticker
-              number field next to each other, as on desktop. */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
+          {/* The Sticker number field shows ONLY for Equipment
+              Certification. For Operator, Training and NDT, only the
+              Certification / card number field shows. With Equipment,
+              both fields stay side by side at any screen width. */}
+          <div className={`mt-6 grid gap-3 sm:gap-4 ${kind === "equipment" ? "grid-cols-2" : "grid-cols-1"}`}>
             <label>
               <span className="mb-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-navy">
                 <Icon name="file" className="h-4 w-4 shrink-0 text-sky" />
@@ -127,18 +134,20 @@ export function CertificateVerifyForm() {
                 className={fieldClass}
               />
             </label>
-            <label>
-              <span className="mb-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-navy">
-                <Icon name="badge" className="h-4 w-4 shrink-0 text-sky" />
-                Sticker number
-              </span>
-              <input
-                value={sticker}
-                onChange={(event) => setSticker(event.target.value)}
-                placeholder="ST-1180"
-                className={fieldClass}
-              />
-            </label>
+            {kind === "equipment" ? (
+              <label>
+                <span className="mb-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-navy">
+                  <Icon name="badge" className="h-4 w-4 shrink-0 text-sky" />
+                  Sticker number
+                </span>
+                <input
+                  value={sticker}
+                  onChange={(event) => setSticker(event.target.value)}
+                  placeholder="ST-1180"
+                  className={fieldClass}
+                />
+              </label>
+            ) : null}
           </div>
           <div className="mt-4">
             <button
