@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * ISO standard cards — rich 3 x 2 grid like the Times United
- * Management System Certifications screenshot, but GTI's own
- * styling. Each card's icon is its own standard's badge, so the
- * icon represents the service it sits next to:
+ * ISO standard cards — GTI's own layout, not a grid: a featured
+ * navy band for ISO 9001, then alternating horizontal rows, each
+ * with its own standard's badge, a small number, the bold name,
+ * and a READ MORE link. Each card's icon is its own standard's
+ * badge, so the icon represents the service it sits next to:
  *
  * - ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 use the
  *   website footer's own badge logos
@@ -72,33 +73,51 @@ const STANDARDS: {
 ];
 
 /**
- * Rich standard cards: white card inside a thick GTI navy-to-gold
- * gradient border (#002855 / #003A77 navy to #a27b35 / #C9A227 gold),
- * the standard's own badge, bold name, and a READ MORE button — the
- * rich look of the Times United reference, GTI's own badges and
- * styling. 3 across on desktop, 2 rows of 3, like the reference.
- * Every READ MORE opens that standard's own page.
+ * GTI's own standards layout: no uniform grid. The first
+ * standard is a full-width navy feature band; the rest are
+ * horizontal rows that alternate the badge left / right, each
+ * with its number, bold name and a READ MORE link at the far
+ * end. Every READ MORE opens that standard's own page.
  */
 export function IsoStandards() {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
-      {STANDARDS.map(({ title, lines, href, badge, badgeAlt }) => {
+    <div className="space-y-4">
+      {STANDARDS.map(({ title, lines, href, badge, badgeAlt }, index) => {
         const [first, second] = lines;
+        const featured = index === 0;
+        const flip = index % 2 === 1;
         return (
           <div
             key={title}
-            className="rounded-sm bg-[linear-gradient(135deg,#002855,#003A77,#a27b35,#C9A227)] p-[5px] shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
+            className={
+              featured
+                ? "rounded-2xl bg-navy p-5 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
+                : "rounded-2xl border border-navy/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
+            }
           >
-            <div className="flex h-full min-h-[250px] flex-col items-center justify-between gap-3 bg-white px-3 py-6 text-center">
-              <div className="flex flex-col items-center gap-3">
+            <div
+              className={`flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 ${
+                flip ? "sm:flex-row-reverse sm:text-right" : "sm:text-left"
+              }`}
+            >
+              <div className="shrink-0 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-navy/10">
                 <Image
                   src={badge}
                   alt={badgeAlt}
-                  width={64}
-                  height={64}
-                  className="h-16 w-16"
+                  width={featured ? 88 : 72}
+                  height={featured ? 88 : 72}
+                  className={featured ? "h-20 w-20 sm:h-[88px] sm:w-[88px]" : "h-16 w-16 sm:h-[72px] sm:w-[72px]"}
                 />
-                <p className="text-base leading-snug font-extrabold text-[#0b2a4a] sm:text-lg">
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="text-xs font-bold tracking-[0.22em] text-amber uppercase">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p
+                  className={`mt-1 text-lg leading-snug font-extrabold sm:text-xl ${
+                    featured ? "text-white" : "text-[#0b2a4a]"
+                  }`}
+                >
                   {first}
                   {second ? (
                     <>
@@ -110,9 +129,13 @@ export function IsoStandards() {
               </div>
               <Link
                 href={href}
-                className="rounded-sm border-2 border-[#0b2a4a] px-4 py-1.5 text-[11px] font-bold tracking-[0.14em] text-[#0b2a4a] uppercase transition hover:bg-navy hover:border-navy hover:text-white"
+                className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-bold whitespace-nowrap underline decoration-2 underline-offset-4 transition ${
+                  featured
+                    ? "text-[#C9A227] decoration-[#C9A227]/60 hover:text-white"
+                    : "text-[#0b2a4a] decoration-amber hover:text-amber"
+                }`}
               >
-                Read more
+                Read More <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>

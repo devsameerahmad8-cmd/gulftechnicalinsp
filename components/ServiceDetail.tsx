@@ -11,6 +11,7 @@ export function ServiceDetail({
   pointsHeading,
   active,
   panel,
+  panelAfterPoints = false,
   image,
   imageAlt = "",
 }: {
@@ -20,6 +21,8 @@ export function ServiceDetail({
   pointsHeading?: string;
   active: string;
   panel?: ReactNode;
+  /** When true, the panel renders after the points instead of before them. */
+  panelAfterPoints?: boolean;
   image?: string;
   imageAlt?: string;
 }) {
@@ -39,7 +42,7 @@ export function ServiceDetail({
               <Image src={image} alt={imageAlt} fill className="object-cover" sizes="(min-width: 1024px) 60vw, 100vw" />
             </div>
           ) : null}
-          {panel}
+          {panel && !panelAfterPoints ? panel : null}
           {points.length > 0 ? (
             <>
               {pointsHeading ? (
@@ -59,6 +62,7 @@ export function ServiceDetail({
               </div>
             </>
           ) : null}
+          {panel && panelAfterPoints ? panel : null}
           <Link
             href="/contact"
             className="inline-flex rounded-lg bg-navy px-6 py-3 text-sm font-bold text-white shadow-md shadow-navy/20 transition hover:bg-amber hover:text-navy-deep"

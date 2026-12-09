@@ -11,9 +11,10 @@ export const metadata: Metadata = {
  * (tuvinsp.com/certification/), swapping only the company name to
  * Gulf Technical Inspection. GTI layout only; no TU layout or design.
  * Standards are in TU's order, including "ISO/IEC 27001:2013".
- * The 6 standards show as rich navy/gold cards with a READ MORE
- * each (like TU's reference grid), each card showing its own
- * standard's badge — see components/IsoStandards.tsx. Each READ MORE opens that
+ * The 6 standards show as GTI's own layout — a featured navy band
+ * for ISO 9001, then alternating horizontal rows — after the
+ * Why Choose section, each card showing its own standard's badge
+ * (see components/IsoStandards.tsx). Each READ MORE opens that
  * standard's own page, whose content is word by word from
  * tuvinsp.com/certification/<slug>/ (see lib/isoStandards.ts).
  */
@@ -51,6 +52,7 @@ export default function IsoPage() {
       points={points}
       pointsHeading="Why Choose Gulf Technical Inspection for ISO Certification?"
       panel={<IsoStandards />}
+      panelAfterPoints
     />
   );
 }
