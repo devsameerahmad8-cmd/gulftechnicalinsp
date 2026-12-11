@@ -3,7 +3,11 @@ import { ServiceDetail } from "@/components/ServiceDetail";
 import { CalibrationCapabilities } from "@/components/CalibrationCapabilities";
 
 export const metadata: Metadata = {
-  title: "Calibration",
+  title: "Calibration Services in Saudi Arabia",
+  description:
+    "Calibration of dimensional, pressure, temperature, torque, flow, force, mass, vacuum, electrical and humidity instruments in Saudi Arabia.",
+  alternates: { canonical: "/services/calibration" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/calibration" },
 };
 
 /*

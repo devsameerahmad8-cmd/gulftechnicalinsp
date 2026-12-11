@@ -14,7 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const standard = findIsoStandard(slug);
-  return { title: standard?.title ?? "ISO Certification" };
+  return {
+    title: standard?.title ?? "ISO Certification",
+    alternates: { canonical: `/services/iso/${slug}` },
+  };
 }
 
 export default async function IsoStandardPage({ params }: { params: Promise<{ slug: string }> }) {

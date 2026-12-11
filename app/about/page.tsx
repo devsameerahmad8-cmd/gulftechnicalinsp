@@ -4,7 +4,8 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Who Gulf Technical Inspection is, and the values behind the work.",
+  description: "Who Gulf Technical Inspection is, and the values behind the work — third-party inspection, testing, calibration and training in Saudi Arabia.",
+  alternates: { canonical: "/about" },
 };
 
 /*

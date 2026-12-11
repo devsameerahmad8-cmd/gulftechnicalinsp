@@ -5,6 +5,9 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Careers",
+  description:
+    "Careers at Gulf Technical Inspection — join the inspection, testing, calibration and training teams in Saudi Arabia.",
+  alternates: { canonical: "/about/careers" },
 };
 
 const pillars = [

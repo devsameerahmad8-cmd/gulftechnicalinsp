@@ -3,7 +3,11 @@ import { ServiceDetail } from "@/components/ServiceDetail";
 import { IsoStandards } from "@/components/IsoStandards";
 
 export const metadata: Metadata = {
-  title: "ISO Certification",
+  title: "ISO Certification in Saudi Arabia",
+  description:
+    "ISO 9001, ISO 14001, ISO 45001, ISO 22000, ISO 50001 and ISO/IEC 27001 certification services in Saudi Arabia.",
+  alternates: { canonical: "/services/iso" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/iso" },
 };
 
 /*

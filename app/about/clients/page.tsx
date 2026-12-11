@@ -5,6 +5,9 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Our Clients",
+  description:
+    "Clients of Gulf Technical Inspection — government, semi-government and private-sector teams across Saudi Arabia.",
+  alternates: { canonical: "/about/clients" },
 };
 
 export default function ClientsPage() {

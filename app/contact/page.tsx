@@ -7,7 +7,8 @@ import { company, whatsAppHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Call Gulf Technical Inspection or send a note to the duty desk.",
+  description: "Call Gulf Technical Inspection or send a note to the duty desk — Dammam, Riyadh, Jeddah, Jubail, Saudi Arabia.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

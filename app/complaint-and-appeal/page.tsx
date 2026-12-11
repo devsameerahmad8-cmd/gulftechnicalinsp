@@ -4,6 +4,9 @@ import { findPolicyPage } from "@/lib/policyPages";
 
 export const metadata: Metadata = {
   title: "Complaint and Appeal",
+  description:
+    "Raise a complaint or appeal with Gulf Technical Inspection — how to contact the duty desk and what happens next.",
+  alternates: { canonical: "/complaint-and-appeal" },
 };
 
 export default function ComplaintAndAppealPage() {

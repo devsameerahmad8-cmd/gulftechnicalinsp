@@ -6,7 +6,11 @@ import { ServiceAside } from "@/components/ServiceAside";
 import { TrainingCategories } from "@/components/TrainingCategories";
 
 export const metadata: Metadata = {
-  title: "Training Services",
+  title: "Training Services in Saudi Arabia",
+  description:
+    "Health and safety, first aid, fire safety, food safety, risk assessment, scaffolding, rigging and lead auditor training courses in Saudi Arabia.",
+  alternates: { canonical: "/services/training" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/training" },
 };
 
 /*

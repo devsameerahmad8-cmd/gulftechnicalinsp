@@ -5,7 +5,11 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { serviceLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Inspection, Testing, Calibration & Training Services in Saudi Arabia",
+  description:
+    "Third-party inspection, testing, calibration, ISO certification, training and personal certification across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
+  alternates: { canonical: "/services" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services" },
 };
 
 export default function ServicesPage() {

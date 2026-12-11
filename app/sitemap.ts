@@ -23,11 +23,6 @@ const staticPaths = [
   { path: "/services/iso", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/services/calibration", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/services/testing", priority: 0.9, changeFrequency: "monthly" as const },
-  {
-    path: "/services/certificate-verification",
-    priority: 0.7,
-    changeFrequency: "monthly" as const,
-  },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/about/clients", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/about/careers", priority: 0.7, changeFrequency: "monthly" as const },

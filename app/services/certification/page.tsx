@@ -6,7 +6,11 @@ import { ServiceAside } from "@/components/ServiceAside";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Personal Certification",
+  title: "Personal Certification in Saudi Arabia",
+  description:
+    "Personal certification for operators, riggers, inspectors and safety personnel in Saudi Arabia.",
+  alternates: { canonical: "/services/certification" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/certification" },
 };
 
 /*

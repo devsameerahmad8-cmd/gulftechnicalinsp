@@ -4,7 +4,11 @@ import { TestingDisciplines } from "@/components/TestingDisciplines";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Testing",
+  title: "Testing Services in Saudi Arabia",
+  description:
+    "Construction material testing, non-destructive testing, façade, pull-out load, torque, electrical safety and coating thickness testing in Saudi Arabia.",
+  alternates: { canonical: "/services/testing" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/testing" },
 };
 
 /*

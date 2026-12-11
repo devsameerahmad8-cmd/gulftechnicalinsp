@@ -18,7 +18,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = findPolicyPage(slug);
-  return { title: page?.title ?? "Policies" };
+  return {
+    title: page?.title ?? "Policies",
+    alternates: { canonical: `/policies/${slug}` },
+  };
 }
 
 export default async function PolicyPage({ params }: { params: Promise<{ slug: string }> }) {

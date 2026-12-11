@@ -14,7 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const course = findTrainingCourse(slug);
-  return { title: course?.title ?? "Training" };
+  return {
+    title: course?.title ?? "Training",
+    alternates: { canonical: `/services/training/${slug}` },
+  };
 }
 
 export default async function TrainingCoursePage({ params }: { params: Promise<{ slug: string }> }) {

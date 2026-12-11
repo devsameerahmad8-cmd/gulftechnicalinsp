@@ -14,7 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const topic = findTestingTopic(slug);
-  return { title: topic?.title ?? "Testing" };
+  return {
+    title: topic?.title ?? "Testing",
+    alternates: { canonical: `/services/testing/${slug}` },
+  };
 }
 
 export default async function TestingTopicPage({ params }: { params: Promise<{ slug: string }> }) {

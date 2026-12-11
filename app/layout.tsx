@@ -19,9 +19,6 @@ export const metadata: Metadata = {
   },
   description:
     "Third-party inspection, testing, calibration, ISO certification, training & personal certification across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     url: "https://www.gulftechnicalinspection.com/",
@@ -61,7 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Suspense fallback={<>{children}</>}>
+        {/* NOTE: fallback must stay empty. An earlier fallback rendered
+            {children} again, so the whole page (including its H1) appeared
+            twice in the raw HTML served to search engines. */}
+        <Suspense fallback={null}>
           <SiteChrome>{children}</SiteChrome>
         </Suspense>
       </body>

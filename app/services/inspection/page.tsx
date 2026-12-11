@@ -8,7 +8,11 @@ import { ServiceAside } from "@/components/ServiceAside";
 import { inspectionTopics } from "@/lib/inspectionTopics";
 
 export const metadata: Metadata = {
-  title: "Inspection",
+  title: "Third-Party Inspection Services in Saudi Arabia",
+  description:
+    "Third-party inspection of cranes, lifting gear, pressure systems and welded plant across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
+  alternates: { canonical: "/services/inspection" },
+  openGraph: { url: "https://www.gulftechnicalinspection.com/services/inspection" },
 };
 
 const reasons = [

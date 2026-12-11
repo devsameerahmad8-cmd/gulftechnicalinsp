@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "Verification",
   description: "Look up a card or certificate issued by Gulf Technical Inspection.",
+  alternates: { canonical: "/verification" },
 };
 
 export default function VerificationPage() {

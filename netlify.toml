@@ -1,0 +1,11 @@
+# Netlify hosts a stale duplicate of this site at
+# gulftechnicalinsp.netlify.app, which Google indexed instead of the real
+# domain. If this repo is deployed on Netlify, send every request to the
+# canonical domain so the duplicate disappears from search results.
+# (The production site lives on Vercel at www.gulftechnicalinspection.com;
+# this file has no effect there.)
+[[redirects]]
+  from = "/*"
+  to = "https://www.gulftechnicalinspection.com/:splat"
+  status = 301
+  force = true
