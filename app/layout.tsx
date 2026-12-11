@@ -12,12 +12,39 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.gulftechnicalinspection.com"),
   title: {
-    default: "Gulf Technical Inspection",
+    default: "Third Party Inspection Company | Gulf Technical Inspection",
     template: "%s · Gulf Technical Inspection",
   },
   description:
-    "Inspection, training, and technical consultancy for industrial teams across Saudi Arabia.",
+    "Third-party inspection, testing, calibration, ISO certification, training & personal certification across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://www.gulftechnicalinspection.com/",
+    siteName: "Gulf Technical Inspection",
+    title: "Third Party Inspection Company | Gulf Technical Inspection",
+    description:
+      "Third-party inspection, testing, calibration, ISO certification, training & personal certification across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
+    images: [
+      {
+        url: "/images/hero-yard.jpg",
+        width: 1800,
+        height: 1012,
+        alt: "Gulf Technical Inspection at work in Saudi Arabia",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Third Party Inspection Company | Gulf Technical Inspection",
+    description:
+      "Third-party inspection, testing, calibration, ISO certification, training & personal certification across Saudi Arabia — Dammam, Riyadh, Jeddah, Jubail.",
+    images: ["/images/hero-yard.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
