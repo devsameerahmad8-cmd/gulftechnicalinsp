@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { headers, cookies } from 'next/headers';
-import { verifyAdminCookie } from '../../lib/dashboard/auth';
+import { verifyAdminCookie, verifySessionCookie } from '../../lib/dashboard/auth';
 import './dashboard.css';
 
 // Dashboard pages are signed-in and read live Firestore data, so this
@@ -188,6 +188,14 @@ async function DashboardShell({ children }) {
   const cookieStore = await cookies();
   const signedIn = Boolean(cookieStore.get('gti_session')?.value);
   const isAdmin = verifyAdminCookie(cookieStore.get('gti_session')?.value);
+  // Name of the signed-in account, from the session cookie itself —
+  // the name entered when the login was created. CEO logins have no
+  // stored name, so their email shows instead. Shown in the sidebar
+  // foot on every dashboard page.
+  const _session = verifySessionCookie(cookieStore.get('gti_session')?.value);
+  const accountName = _session
+    ? (_session.role === 'employee' ? (_session.name || _session.email) : _session.email)
+    : '';
   if (bare) {
     return <>{children}</>;
   }
@@ -218,6 +226,7 @@ async function DashboardShell({ children }) {
               <div>+966 50 962 4697</div>
               <div>info@gulftechnicalinspection.com</div>
               <div>Dammam · Riyadh · Jeddah · Jubail</div>
+              {accountName && <div style={{ marginTop: 10 }}>Signed in as {accountName}</div>}
               {signedIn && <div style={{ marginTop: 10 }}><a href="/dashboard/api/logout" style={{ color: '#7fd6bd', fontWeight: 700 }}>Sign out</a></div>}
             </div>
           </aside>
@@ -255,6 +264,7 @@ async function DashboardShell({ children }) {
               <div>+966 50 962 4697</div>
               <div>info@gulftechnicalinspection.com</div>
               <div>Dammam · Riyadh · Jeddah · Jubail</div>
+              {accountName && <div style={{ marginTop: 10 }}>Signed in as {accountName}</div>}
               {signedIn && <div style={{ marginTop: 10 }}><a href="/dashboard/api/logout" style={{ color: '#d9c48f', fontWeight: 700 }}>Sign out</a></div>}
             </div>
           </aside>
