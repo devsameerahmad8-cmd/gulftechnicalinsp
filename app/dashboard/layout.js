@@ -189,12 +189,11 @@ async function DashboardShell({ children }) {
   const signedIn = Boolean(cookieStore.get('gti_session')?.value);
   const isAdmin = verifyAdminCookie(cookieStore.get('gti_session')?.value);
   // Name of the signed-in account, from the session cookie itself —
-  // the name entered when the login was created. CEO logins have no
-  // stored name, so their email shows instead. Shown in the sidebar
-  // foot on every dashboard page.
+  // the name entered when the login was created. The CEO account's name
+  // is Mehtab. Shown in the sidebar foot on every dashboard page.
   const _session = verifySessionCookie(cookieStore.get('gti_session')?.value);
   const accountName = _session
-    ? (_session.role === 'employee' ? (_session.name || _session.email) : _session.email)
+    ? (_session.name || _session.email)
     : '';
   if (bare) {
     return <>{children}</>;
