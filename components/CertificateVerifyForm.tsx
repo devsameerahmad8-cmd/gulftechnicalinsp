@@ -53,6 +53,7 @@ export function CertificateVerifyForm() {
       const queries = [];
       if (certKey) {
         queries.push(query(collection(db, "records"), where("certNo", "==", certKey)));
+        queries.push(query(collection(db, "records"), where("certNo", "==", "GTI-" + certKey)));
         queries.push(query(collection(db, "records"), where("referenceId", "==", certKey)));
       }
       if (stickerKey) {
