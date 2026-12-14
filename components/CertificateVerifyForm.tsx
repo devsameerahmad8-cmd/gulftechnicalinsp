@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore";
 import { db, firebaseConfigured } from "@/lib/firebase";
 import { Icon } from "@/components/Icons";
 import { VerificationCertificate, printVerificationResult, type VerificationRecord } from "@/components/VerificationCertificate";
@@ -48,12 +48,31 @@ export function CertificateVerifyForm() {
     setResult("loading");
     setRecord(null);
     try {
-      const snap = await getDocs(collection(db, "records"));
-      const list = snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<VerificationRecord, "id">) }));
+      // Fast path: query only matching records instead of downloading the
+      // whole register (photos/signatures included) on every lookup.
+      const queries = [];
+      if (certKey) {
+        queries.push(query(collection(db, "records"), where("certNo", "==", certKey)));
+        queries.push(query(collection(db, "records"), where("referenceId", "==", certKey)));
+      }
+      if (stickerKey) {
+        queries.push(query(collection(db, "records"), where("stickerNo", "==", stickerKey)));
+      }
+      const snaps = await Promise.all(queries.map((q) => getDocs(q)));
+      const byId = new Map<string, VerificationRecord>();
+      for (const snap of snaps) {
+        for (const d of snap.docs) {
+          byId.set(d.id, { id: d.id, ...(d.data() as Omit<VerificationRecord, "id">) });
+        }
+      }
+      const list = [...byId.values()];
       // Either field alone finds a record; if both are entered they must
       // match the SAME record.
       const matchesCert = (r: (typeof list)[number]) =>
-        certKey ? normalize(String(r.certNo || "")) === certKey : true;
+        certKey
+          ? normalize(String(r.certNo || "")) === certKey ||
+            String((r as { referenceId?: string }).referenceId || "").trim().toUpperCase() === certKey
+          : true;
       const matchesSticker = (r: (typeof list)[number]) =>
         stickerKey ? String(r.stickerNo || "").trim().toUpperCase() === stickerKey : true;
       const found = list.find((r) => matchesCert(r) && matchesSticker(r)) || null;
