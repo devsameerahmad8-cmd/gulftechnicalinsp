@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    const media = [
+      { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+    ];
+    return [
+      { source: "/videos/:path*", headers: media },
+      { source: "/images/:path*", headers: media },
+      { source: "/card-logos/:path*", headers: media },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

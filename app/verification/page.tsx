@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 export default function VerificationPage() {
   return (
     <>
+      {/* Warm the Firestore connection so Validate answers faster. */}
+      <link rel="preconnect" href="https://firestore.googleapis.com" />
       <PageHero
         title="Verification"
         kicker="Certificate desk"
