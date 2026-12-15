@@ -5,7 +5,7 @@ import { addRecord } from '../../../lib/dashboard/store';
 
 // Example row uses clearly fake values only — never a real person's
 // Iqama or certificate number (audit F12).
-const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city\nDemo Person,0000000000,NA,Demo Company,Bulldozer Operator,DEMO000000,STK-000000,DEMO000000,2026-01-01,2026-12-31,Mehtab Ur Rahman,Dammam';
+const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city\nAhmed Ali,2000000000,NA,Example Company,Bulldozer Operator,IRC2000000,STK-2000000,IRC2000000,2026-12-01,2027-11-30,Mehtab Ur Rahman,Dammam';
 
 function parseCsv(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
