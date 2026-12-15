@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { loadRecords, deleteRecord, fmtDate } from '../../../lib/dashboard/store';
+import { loadRecordsLite, deleteRecord, getRecord, fmtDate } from '../../../lib/dashboard/store';
 
 export default function CertificatesPage() {
   const [records, setRecords] = useState([]);
@@ -9,11 +9,20 @@ export default function CertificatesPage() {
   const [city, setCity] = useState('');
   const [company, setCompany] = useState('');
   const [examiner, setExaminer] = useState('');
-  useEffect(() => { loadRecords().then(setRecords); }, []);
-  function refresh() { loadRecords().then(setRecords); }
+  useEffect(() => { loadRecordsLite().then(setRecords); }, []);
+  function refresh() { loadRecordsLite().then(setRecords); }
   function onDelete(r) {
     if (!window.confirm('Delete this certificate — ' + r.name + ' (' + r.certNo + ')?')) return;
     deleteRecord(r.id).then(refresh);
+  }
+  // Lite list carries only the PDF name; fetch the one record (with the
+  // file) only when someone actually downloads it.
+  async function downloadPdf(r) {
+    const full = await getRecord(r.id, { fresh: true }).catch(() => null);
+    const pdf = full && full.certificatePdf;
+    if (!pdf || !pdf.dataUrl) { window.alert('PDF file is not available in this browser.'); return; }
+    const a = document.createElement('a');
+    a.href = pdf.dataUrl; a.download = pdf.name || 'certificate.pdf'; a.click();
   }
   const cities = [...new Set(records.map((r) => r.city).filter(Boolean))].sort();
   const companies = [...new Set(records.map((r) => r.company).filter(Boolean))].sort();
@@ -62,7 +71,7 @@ export default function CertificatesPage() {
           {filtered.map((r) => (
             <tr key={r.id}>
               <td>{r.name}</td><td>{r.trade}</td><td>{r.company}</td><td>{r.certNo}</td><td>{fmtDate(r.issueDate)}</td><td>{fmtDate(r.expiryDate)}</td>
-              <td>{r.certificatePdf ? <a href={r.certificatePdf.dataUrl} download={r.certificatePdf.name}>PDF</a> : '—'}</td>
+              <td>{r.certificatePdf && r.certificatePdf.name ? <button type="button" className="link-btn" onClick={() => downloadPdf(r)}>PDF</button> : '—'}</td>
               <td>
                 <Link href={'/dashboard/records/' + r.id + '?view=certificate'}>View certificate</Link>
                 {' · '}<Link href={'/dashboard/records/' + r.id + '/edit'}>Edit</Link>
