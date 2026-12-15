@@ -3,7 +3,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { addRecord } from '../../../lib/dashboard/store';
 
-const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city\nAdil Ahmad Janat Gul,2566366080,NA,Energy Planet Trading Company,Bulldozer Operator,IRC2633456,STK-2633456,IRC2633456,2026-12-01,2027-11-30,Mehtab Ur Rahman,Dammam';
+// Example row uses clearly fake values only — never a real person's
+// Iqama or certificate number (audit F12).
+const TEMPLATE = 'name,iqama,employeeNo,company,trade,certNo,stickerNo,referenceId,issueDate,expiryDate,examiner,city\nDemo Person,0000000000,NA,Demo Company,Bulldozer Operator,DEMO000000,STK-000000,DEMO000000,2026-01-01,2026-12-31,Mehtab Ur Rahman,Dammam';
 
 function parseCsv(text) {
   const lines = text.split(/\r?\n/).filter((l) => l.trim() !== '');
