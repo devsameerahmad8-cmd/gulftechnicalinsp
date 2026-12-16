@@ -15,46 +15,6 @@ const types = [
 
 type Kind = (typeof types)[number]["id"];
 
-function normalize(input: string) {
-  // Accept GTI-IRC2633456 or IRC2633456, case-insensitive.
-  return input.trim().toUpperCase().replace(/^GTI-/, "");
-}
-
-
-type RestValue = {
-  stringValue?: string;
-  integerValue?: string;
-  doubleValue?: number;
-  booleanValue?: boolean;
-  nullValue?: null;
-  timestampValue?: string;
-  mapValue?: { fields?: Record<string, RestValue> };
-  arrayValue?: { values?: RestValue[] };
-};
-
-function parseValue(v: RestValue): unknown {
-  if ("stringValue" in v) return v.stringValue;
-  if ("integerValue" in v) return Number(v.integerValue);
-  if ("doubleValue" in v) return v.doubleValue;
-  if ("booleanValue" in v) return v.booleanValue;
-  if ("timestampValue" in v) return v.timestampValue;
-  if ("nullValue" in v) return null;
-  if (v.mapValue) return parseFields(v.mapValue.fields || {});
-  if (v.arrayValue) return (v.arrayValue.values || []).map(parseValue);
-  return null;
-}
-
-function parseFields(fields: Record<string, RestValue>) {
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(fields)) out[k] = parseValue(v);
-  return out;
-}
-
-function parseRecord(doc: { name: string; fields?: Record<string, RestValue> }): VerificationRecord {
-  const id = doc.name.split("/").pop() || "";
-  return { certificatePdf: null, ...parseFields(doc.fields || {}), id } as VerificationRecord;
-}
-
 const fieldClass =
   "w-full rounded-xl border border-navy/15 bg-mist px-4 py-3.5 text-sm font-medium text-navy outline-none placeholder:text-[#8aa0ab] focus:border-sky focus:bg-white";
 
@@ -68,80 +28,32 @@ export function CertificateVerifyForm() {
   const [record, setRecord] = useState<VerificationRecord | null>(null);
 
   async function lookup(certInput: string, stickerInput: string) {
-    const certKey = normalize(certInput);
-    const stickerKey = stickerInput.trim().toUpperCase();
-    if (!certKey && !stickerKey) {
+    if (!certInput.trim() && !stickerInput.trim()) {
       setResult("missing");
-      return;
-    }
-    const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-    const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-    if (!projectId || !apiKey) {
-      setResult("not-configured");
       return;
     }
     setResult("loading");
     setRecord(null);
     try {
-      // One direct Firestore REST query (no Firebase SDK download/init):
-      // OR across certificate number (bare or GTI- prefixed), GR card
-      // number and sticker number, returning only the fields the result
-      // certificate renders — not the stored certificate PDF.
-      const eq = (fieldPath: string, stringValue: string) => ({
-        fieldFilter: { field: { fieldPath }, op: "EQUAL", value: { stringValue } },
+      // Server-side lookup (/api/verify): same inputs and result as
+      // before, but the browser no longer queries Firestore directly and
+      // the response carries only the fields the result displays.
+      const res = await fetch("/api/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: certInput, sticker: stickerInput }),
       });
-      const filters = [
-        ...(certKey
-          ? [eq("certNo", certKey), eq("certNo", "GTI-" + certKey), eq("referenceId", certKey)]
-          : []),
-        ...(stickerKey ? [eq("stickerNo", stickerKey)] : []),
-      ];
-      const fields = [
-        "name", "iqama", "employeeNo", "company", "trade", "certNo",
-        "stickerNo", "referenceId", "issueDate", "expiryDate", "examiner",
-        "examinerSignature", "city", "status", "recordType", "photo",
-        "awsStandard", "testingWoNo", "symbolId", "weldingProcess",
-        "welderType", "wpsNo", "pNo", "diaThickness", "rangeQualified",
-        "testPosition", "positionsQualified", "electrodeClass", "fNo",
-        "jointType", "testMethod", "placeOfIssue",
-      ];
-      const res = await fetch(
-        `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            structuredQuery: {
-              from: [{ collectionId: "records" }],
-              select: { fields: fields.map((fieldPath) => ({ fieldPath })) },
-              where: { compositeFilter: { op: "OR", filters } },
-              limit: 5,
-            },
-          }),
-        },
-      );
+      if (res.status === 503) {
+        setResult("not-configured");
+        return;
+      }
       if (!res.ok) throw new Error("lookup failed");
-      const rows = (await res.json()) as Array<{
-        document?: { name: string; fields?: Record<string, RestValue> };
-      }>;
-      const list = rows
-        .filter((r) => r.document)
-        .map((r) => parseRecord(r.document!));
-      // Either field alone finds a record; if both are entered they must
-      // match the SAME record.
-      const matchesCert = (r: VerificationRecord) =>
-        certKey
-          ? normalize(String(r.certNo || "")) === certKey ||
-            String(r.referenceId || "").trim().toUpperCase() === certKey
-          : true;
-      const matchesSticker = (r: VerificationRecord) =>
-        stickerKey ? String(r.stickerNo || "").trim().toUpperCase() === stickerKey : true;
-      const found = list.find((r) => matchesCert(r) && matchesSticker(r)) || null;
-      if (!found) {
+      const j = (await res.json()) as { record?: VerificationRecord | null };
+      if (!j.record) {
         setResult("missing");
         return;
       }
-      setRecord(found);
+      setRecord(j.record);
       setResult("found");
     } catch {
       setResult("error");

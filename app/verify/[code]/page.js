@@ -1,7 +1,6 @@
 'use client';
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { loadRecords, verificationCode } from '../../../lib/dashboard/store';
 import { VerificationCertificate, printVerificationResult } from '../../../components/VerificationCertificate';
 
 function VerifyInner() {
@@ -10,13 +9,17 @@ function VerifyInner() {
   const [rec, setRec] = useState(undefined); // undefined = loading, null = not found
   const [code, setCode] = useState('');
   useEffect(() => {
-    const wanted = decodeURIComponent(params.code || '').trim().toUpperCase();
-    loadRecords({ publicRead: true }).then((list) => {
-      const found = list.find((r) =>
-        verificationCode(r).toUpperCase() === wanted || r.certNo.toUpperCase() === wanted
-      ) || null;
-      setRec(found);
-    });
+    const wanted = decodeURIComponent(params.code || '').trim();
+    // Server-side lookup: returns only this record's displayed fields,
+    // never the whole register (audit F3).
+    fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: wanted }),
+    })
+      .then((r) => (r.ok ? r.json().catch(() => null) : null))
+      .then((j) => setRec((j && j.record) || null))
+      .catch(() => setRec(null));
   }, [params.code]);
 
   if (rec === undefined) return (
